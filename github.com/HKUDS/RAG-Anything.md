@@ -51,6 +51,13 @@
   </a>
 </div>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/stargazers/stargazer-affiliations.png">
+    <img src="assets/stargazers/stargazer-affiliations.gif" width="900" alt="Selected organizations among the 225 identified from self-reported RAG-Anything stargazer affiliations on GitHub on November 23, 2026. Stars are personal.">
+  </picture>
+</p>
+
 ---
 
 ## 🎉 News
@@ -1003,6 +1010,8 @@ if __name__ == "__main__":
 
 **Content List Format:**
 
+For an image such as `images/figure.png`, pass the document path in `file_path` so ingestion can locate the file beside that document. Page indexes in the content list start at zero. Newly indexed multimodal chunks with a known page display one-based labels such as `[Page 1]` or `[Page 2-3]`.
+
 The `content_list` should follow the standard format with each item being a dictionary containing:
 
 - **Text content**: `{"type": "text", "text": "content text", "page_idx": 0}`
@@ -1086,6 +1095,10 @@ result = await rag.adelete_by_doc_id(
 )
 print(result["status"], result["media_files_deleted"])
 ```
+
+Use `RAGAnything.adelete_by_doc_id` when documents share a caption entity. It retains the entity, its vector and references from the surviving documents. The last owner's deletion removes the entity. New multimodal chunks are scoped to their document ID, including identical figures or tables indexed under different document IDs.
+
+For a legacy index, deletion recovers ownership from registered document chunks. If older documents share the same physical caption chunk ID, rebuild those documents from their sources in a fresh workspace before deleting either one. If a shared-caption refresh fails after core deletion, retry the same document ID. Nodes left by deletions that predate this fix require a separate index repair.
 
 Only an explicit successful core result permits cleanup; a missing or unknown
 result leaves media and completion state intact. Parsed outputs are matched by

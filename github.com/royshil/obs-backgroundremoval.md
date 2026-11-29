@@ -20,9 +20,9 @@ SPDX-License-Identifier: GPL-3.0-or-later
 A plugin for [OBS Studio](https://obsproject.com/) that allows you to replace the background in portrait images and video, as well as enhance low-light scenes.
 
 <p align="center">
-  <a href="https://royshil.github.io/obs-backgroundremoval/">
+    <a href="https://royshil.github.io/obs-backgroundremoval/">
     <b>⬇️ Download & Install OBS Background Removal ⬇️</b>
-  </a>
+    </a>
 </p>
 
 Or, browse versions on [releases page](https://github.com/royshil/obs-backgroundremoval/releases).
@@ -95,26 +95,13 @@ If you are looking for hands-on help or private consultation please select a [sp
 
 GPU support:
 
-- On Windows, we plan to support WinML acceleration.
-- On Mac we support CoreML for acceleration, which is efficient on Apple Silicon. **Note:** This plugin does not support cross-architecture translation (Rosetta2). Intel binaries on Apple Silicon or Apple Silicon binaries on Intel will crash.
-- On Linux CUDA, ROCM (deprecated in ONNX Runtime 1.23.0), and MIGraphX are supported if this plugin is built from source. Ensure your ONNX Runtime installation has CUDA, ROCM, or MIGraphX support. For AMD GPUs, MIGraphX is recommended as ROCM was removed from ONNX Runtime starting with version 1.23.0.
+- On Windows, macOS and Linux, the segmentation model runs on the GPU as OBS shaders, so no inference runtime is needed.
+- On macOS, this plugin does not support cross-architecture translation (Rosetta2). Intel binaries on Apple Silicon or Apple Silicon binaries on Intel will crash.
 - The goal of this plugin is to be available for everyone on every system, even if they don't own a GPU.
-
-Number of CPU threads is controllable through the UI settings. A 2-thread setting works best.
 
 The pretrained model weights used for portrait foreground segmentation are taken from:
 
-- https://github.com/anilsathyan7/Portrait-Segmentation/tree/master/SINet
-- https://github.com/PaddlePaddle/PaddleSeg/tree/release/2.7/contrib/PP-HumanSeg
-- https://github.com/PINTO0309/PINTO_model_zoo/tree/main/082_MediaPipe_Meet_Segmentation
-- https://github.com/PeterL1n/RobustVideoMatting
-- https://github.com/PINTO0309/PINTO_model_zoo/tree/main/384_TCMonoDepth and https://github.com/yu-li/TCMonoDepth
-
-Image enhancement (low light) models are taken from:
-
-- https://github.com/PINTO0309/PINTO_model_zoo/tree/main/213_TBEFN
-- https://github.com/PINTO0309/PINTO_model_zoo/tree/main/372_URetinex-Net
-- https://github.com/PINTO0309/PINTO_model_zoo/tree/main/370_Semantic-Guided-Low-Light-Image-Enhancement
+- https://huggingface.co/onnx-community/mediapipe_selfie_segmentation_landscape
 
 Some more information about how I built it: https://www.morethantechnical.com/2021/04/15/obs-plugin-for-portrait-background-removal-with-onnx-sinet-model/ and https://www.morethantechnical.com/2023/05/20/building-an-obs-background-removal-plugin-a-walkthrough/
 
@@ -123,9 +110,9 @@ Some more information about how I built it: https://www.morethantechnical.com/20
 This video on YouTube will take you through the major parts of the code and explain them.
 
 <div align="center">
-  <a href="https://youtu.be/iFQtcJg0Wsk" target="_blank">
+    <a href="https://youtu.be/iFQtcJg0Wsk" target="_blank">
     <img width="50%" src="https://img.youtube.com/vi/iFQtcJg0Wsk/maxresdefault.jpg"/>
-  </a>
+    </a>
 </div>
 
 ## Download Trends and Star History

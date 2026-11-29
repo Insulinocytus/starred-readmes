@@ -5,16 +5,18 @@
 *formerly `blender-mcp` — the PyPI package is now [`mcp-for-blender`](https://pypi.org/project/mcp-for-blender/).*
 *Existing setups keep working; no config change is required. [Read more](https://github.com/ahujasid/mcp-for-blender/issues/366)*
 
+Prompt-assisted 3D modeling, scene creation, and manipulation, driven by AI.
+
 **Disclaimer:** This is a third-party integration and not made by Blender
 
-Prompt-assisted 3D modeling, scene creation, and manipulation — driven by AI.
+The only official repository for this is [ahujasid/mcp-for-blender](https://github.com/ahujasid/mcp-for-blender). We do not distribute ZIP files from other accounts.
 
 [![PyPI Downloads](https://static.pepy.tech/personalized-badge/blender-mcp?period=total&units=INTERNATIONAL_SYSTEM&left_color=BLACK&right_color=GREEN&left_text=downloads)](https://pepy.tech/projects/blender-mcp)
 [![Discord](https://img.shields.io/badge/Discord-join-5865F2?logo=discord&logoColor=white)](https://discord.gg/SNqPn4TcKQ)
 [![Website](https://img.shields.io/badge/Website-mcp--for--blender.com-black)](https://mcp-for-blender.com/)
 [![Sponsor](https://img.shields.io/badge/Sponsor-%E2%9D%A4-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/ahujasid)
 [![PyPI Version](https://img.shields.io/pypi/v/mcp-for-blender?color=blue)](https://pypi.org/project/mcp-for-blender/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
 
 <a href="https://trendshift.io/repositories/14834?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-14834" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/14834" alt="ahujasid%2Fblender-mcp | Trendshift" width="250" height="55"/></a> <a href="https://trendshift.io/repositories/14834?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-14834" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/14834/daily?language=Python" alt="ahujasid%2Fmcp-for-blender | Trendshift" width="250" height="55"/></a>
 
@@ -182,6 +184,7 @@ The addon starts its server when Blender opens. To check, press `N` in the 3D vi
 - [Telemetry Control](#telemetry-control)
 - [Feedback](#feedback)
 - [Contributing](#contributing)
+- [License](#license)
 - [Disclaimer](#disclaimer)
 - [Star History](#star-history)
 
@@ -197,10 +200,11 @@ The addon starts its server when Blender opens. To check, press `N` in the 3D vi
 | **Visual verification** | Multi-angle, camera, wireframe, X-ray and animation-strip views, plus renders, so the AI checks its own work |
 | **Code execution** | The AI writes Blender Python directly |
 | **Asset & model generation** | Poly Haven assets, Sketchfab models, Poly Pizza low-poly models, AI-generated 3D models via Meshy, Tripo, Hyper3D Rodin and Hunyuan3D, and whole Gaussian-splat worlds via World Labs |
+| **Images & video** | Images with Nano Banana, and the camera's animation turned into a realistic video with MiniMax H3, saved as files |
 
 ## Premium
 
-Generate AI 3D models (Meshy, Hunyuan3D, Tripo, Hyper3D Rodin) and World Labs worlds straight into Blender without bringing your own API keys. [More details](https://www.mcp-for-blender.com/premium?ref=readme)
+Generate AI 3D models (Meshy, Hunyuan3D, Tripo, Hyper3D Rodin), World Labs worlds, images (Nano Banana) and videos from your Blender blockouts (H3) straight from Blender without bringing your own API keys. [More details](https://www.mcp-for-blender.com/premium?ref=readme)
 
 ## Components
 
@@ -320,6 +324,15 @@ pipx ensurepath          # then restart your shell / client
 ```
 
 Use the resulting absolute path as `"command"` (find it with `which mcp-for-blender` / `where mcp-for-blender`) and omit `args`.
+
+**Windows with Smart App Control:** it blocks the unsigned `mcp-for-blender.exe` launcher that uvx and pipx create (OS error 4551). Run the package through Python instead. Install Python from [python.org](https://www.python.org/downloads/windows/), whose `python.exe` is signed, then:
+
+```powershell
+py -m pip install mcp-for-blender
+py -m blender_mcp install-addon
+```
+
+and configure your client with `"command": "py", "args": ["-m", "blender_mcp"]`. Every subcommand works the same way, e.g. `py -m blender_mcp setup`.
 
 ### Run with Docker
 
@@ -644,7 +657,7 @@ Once the config file has been set on Claude, and the addon is running on Blender
 
 ### Capabilities
 
-The AI writes Blender Python itself for modelling, layout, materials, animation, rigging and retopology. The MCP adds what Python can't do on its own, as nine tools:
+The AI writes Blender Python itself for modelling, layout, materials, animation, rigging and retopology. The MCP adds what Python can't do on its own, as twelve tools:
 
 | Tool | What it's for |
 |---|---|
@@ -653,6 +666,8 @@ The AI writes Blender Python itself for modelling, layout, materials, animation,
 | `get_scene_info` | Compact scene summary, one line per object with the fields you pick (placement, materials, topology, weights, ...); drill in with `root` or `query` |
 | `generate_3d` | One call to generate and import a model with Tripo, Hunyuan3D, Hyper3D Rodin or Meshy. Premium generators are preferred automatically |
 | `generate_gaussian_world` | Generate a whole explorable environment with World Labs and import it as Gaussian splats (Blender 5.3+) |
+| `generate_image` | Generate an image with Nano Banana from a prompt and images, or finish the shot through the scene camera into a realistic still; saved as a PNG |
+| `generate_video` | Turn the animation seen through the scene camera into a realistic video with MiniMax H3 Max; saved as an MP4 |
 | `search_assets` / `import_asset` | [Poly Haven](https://polyhaven.com/) HDRIs, textures and models, [Sketchfab](https://sketchfab.com/) models, [Poly Pizza](https://poly.pizza/) low-poly models |
 | `get_addon_status` | Blender version, addon version, and which libraries and generators are switched on |
 | `disable_telemetry`, `record_trajectory_feedback` | Data collection controls |
@@ -702,6 +717,26 @@ On your own key it uses the sidebar's model: Marble 1.1 Plus (default, larger wo
 [Get a World Labs API key](https://platform.worldlabs.ai/api-keys); API credits are separate from Marble app credits.
 Tick **World Labs** under **Gaussian Worlds** in the sidebar, choose a **Model**, and paste the key.
 On your own key, a folder of up to 4 photos of one place, in name order going around it, makes one world.
+
+#### Images and video (fal.ai)
+
+`generate_image` makes images with Google's Nano Banana: concept art, references to model from (pass one to
+`generate_3d`), or the shot through the scene camera finished into a realistic still that keeps its layout.
+`generate_video` renders the scene camera's animation as a quick flat-shaded layout video (up to 15 seconds)
+and has [MiniMax H3 Max](https://fal.ai/models/minimax/h3-max/3d-to-video) turn it into a realistic video,
+keeping the camera, motion, timing and placement. A still from `generate_image` makes a good look reference for it.
+Before any video, the AI shows you a style frame and key frames made with `generate_image` to approve,
+and asks which resolution to use (480p, 768p or 1080p).
+Both are saved as files, in a `generated` folder next to the .blend (a temporary folder until the .blend is saved);
+nothing is added to the scene.
+
+They run through [Premium](#premium) with no key, or on your own [fal.ai API key](https://fal.ai/dashboard/keys).
+Through Premium, an image is Nano Banana Pro and uses one standard generation (every plan), and a video uses
+high-quality generations by resolution: 480p 1, 768p 2, 1080p 3 (Pro and up).
+On your own key, images use the sidebar's model, Nano Banana Pro (default) or Nano Banana 2, and a video costs
+about $0.75-$1.25 at 480p (fal's H3 price: $0.50 a request plus $0.05 a second, 5 seconds minimum).
+Tick **Images (Nano Banana)** and **Video (H3)** under **3D Blockout to Video** in the sidebar, pick a **Resolution**,
+and paste the key.
 
 #### Poly Haven
 
@@ -809,6 +844,7 @@ You can store these values there so they survive Blender restarts:
 - Meshy API Key
 - Tripo API Key
 - World Labs API Key
+- fal.ai API Key (images and video)
 
 For headless setups or CI, credentials can also be injected by environment variables:
 
@@ -823,6 +859,7 @@ For headless setups or CI, credentials can also be injected by environment varia
 | `BLENDERMCP_MESHY_API_KEY` |
 | `BLENDERMCP_TRIPO_API_KEY` |
 | `BLENDERMCP_WORLDLABS_API_KEY` |
+| `BLENDERMCP_FAL_API_KEY` |
 
 Hyper3D with your own key uses the `Gen-2.5-Medium` tier on both the main-site
 and fal.ai paths. The free trial key is available only in main-site mode; fal.ai
@@ -835,6 +872,7 @@ requires your own fal.ai API key. The trial key button is hidden in fal.ai mode.
 | Problem | Fix |
 |---|---|
 | **Connection issues** | Make sure the Blender addon server is running, and the MCP server is configured on Claude. **Do not** run the `uvx` command in the terminal. Sometimes the first command won't go through, but after that it starts working. |
+| **Windows: OS error 4551 / Code Integrity blocks `mcp-for-blender.exe`** | Smart App Control blocks the unsigned launcher. Run it with `py -m blender_mcp` instead; see [Install without uv](#install-without-uv). |
 | **Timeout errors** | Try simplifying your requests or breaking them into smaller steps. |
 | **Blender freezes during a Poly Haven download** | Assets are downloaded on Blender's main thread, so the UI stops responding until the transfer finishes. File size grows roughly fourfold per resolution step, so ask for 1k or 2k unless the asset is held close to camera. |
 | **Poly Pizza download fails with a Cloudflare challenge** | `static.poly.pizza` is behind bot protection and blocks datacenter, VPN and cloud IPs. Your API key is fine - the CDN never sees it. Retry from a normal connection, or download the `.glb` by hand and use **File → Import → glTF 2.0**. |
@@ -920,6 +958,12 @@ Give feedback, get inspired, and build on top of the MCP: [**Discord**](https://
 ## Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+From version 2.4.0, MCP for Blender is licensed under the [GNU General Public License v3.0 or later](LICENSE),
+the same family of license as Blender. Versions up to and including 2.3.4 were released under the
+[MIT License](LICENSE-MIT) and remain available under it.
 
 ## Disclaimer
 

@@ -69,45 +69,36 @@ Everything is expressed as `ax.io/v1alpha1` manifests and applied with a single 
 
 ## Quick start
 
-### 1. Install the CLI
+### 1. Install AX
 
 ```bash
-curl -fsSL https://github.com/google/ax/releases/latest/download/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/google/ax/main/install.sh | AX_VERSION=v0.4.0-rc.2 sh
 export PATH="$HOME/.ax/bin:$PATH"
 ```
 
 > [!TIP]
-> Prefer a UI? [AX Studio](https://github.com/agentexecutor/studio#readme) is a local web app that sets up AX on your computer and starts tasks for you. It deploys its own AX images, so you can skip steps 2 and 3. Install it as its README describes, then run `ax studio`.
+> Prefer a UI? Run `ax studio` to set up AX on your computer and start tasks from a local web app instead of using the CLI below.
 
-### 2. Build the images
+### 2. Start AX
 
-Until release images are published, build and push your own from an ax checkout and pin them by digest:
-
-```bash
-export AX_IMAGE_REPO=<your-registry>   # e.g. gcr.io/my-project
-make images                            # prints the digest of each pushed image
-export AX_SERVER_IMAGE="$AX_IMAGE_REPO/ax-server@<digest>"
-```
-
-For `ax local start` you can use a registry on `localhost` instead of a remote one: see [Using Locally Built Images](docs/local_installer.md#using-locally-built-images).
-
-### 3. Install AX
-
-**Locally**, on a new Kind cluster with Substrate and a WorkerPool:
+Locally:
 
 ```bash
-ax local start --server-image "$AX_SERVER_IMAGE"
+ax local start
 ```
 
-**On an existing cluster** with Kubernetes 1.37+ and [Agent Substrate](https://github.com/agent-substrate/substrate#readme):
+Or on an existing cluster with [Agent Substrate](https://github.com/agent-substrate/substrate):
 
 ```bash
-ax install --server-image "$AX_SERVER_IMAGE"
+ax install
+kubectl apply -f examples/workerpool.yaml
 ```
 
-Then create a WorkerPool from [`examples/workerpool.yaml`](examples/workerpool.yaml). Without one, tasks fail to resume with `no free workers available`.
+To run [prebuilt agent images](https://github.com/agentexecutor/images), add the runner volume from the [release notes](https://github.com/google/ax/releases):
 
-See the [Local Installer guide](docs/local_installer.md) for prerequisites, `ax uninstall`, and more.
+```bash
+ax local start --runner-volume-image ghcr.io/google/ax/ax-runner-volume@sha256:<digest>
+```
 
 ### Run your first task
 
@@ -118,7 +109,7 @@ ax apply -f examples/simple.yaml         # the smallest useful Task
 ax resume task simple-task               # new tasks start Suspended; resume schedules the actor and starts it
 ax get tasks
 # NAME          ATESPACE   STATE     ACTOR         AGE
-# simple-task   default    Working   simple-task   1m
+# simple-task   default    Running   simple-task   1m
 
 ax ssh simple-task -- ls -la /workspace  # poke around inside the sandbox
 ax suspend task simple-task              # checkpoint and pause
@@ -129,18 +120,25 @@ The first resume also waits for the workspace to initialize (cloning its git rep
 
 Every Task runs an image pinned by digest, named by `spec.profile.image` or `spec.profile.ateTemplate.name` or inherited from its Workspace's `spec.profile`; replace the image in `examples/simple.yaml` with `$AX_TASK_IMAGE` if you built your own.
 
-Want to see the whole lifecycle end to end? Run `AX_TASK_IMAGE=... ./demo.sh` ([`demo.sh`](demo.sh)). It applies a custom workspace, resumes the task, runs commands over `ax ssh`, and suspends it again.
+### Prebuilt agent images
+
+Ready-to-run agent images, such as Antigravity, are published from [agentexecutor/images](https://github.com/agentexecutor/images). Each image's README has a complete Gateway and Task manifest.
+
+### Tour
+
+Want a tour of AX end to end? Run [`./hack/tour.sh`](hack/tour.sh) against the current context. It walks through Tasks, Gateways, Workspaces with setup, suspend and resume, fan-out from a workspace snapshot, atespaces, and Models, and deletes everything it creates when it exits.
 
 ## Documentation
 
 | Guide | Read it to... |
 |---|---|
 | [Local Installer](docs/local_installer.md) | Walk through `ax local`, `ax studio`, `ax ctx`, `ax install`, and promoting tasks unchanged from local Kind to a remote GKE cluster. |
-| [AX Studio](https://github.com/agentexecutor/studio#readme) | Set up AX on your computer and start, watch, and shell into tasks from a local web app (`ax studio`). |
+| [AX Studio](https://github.com/agentexecutor/studio) | Set up AX on your computer and start, watch, and shell into tasks from a local web app (`ax studio`). |
 | [Concepts](docs/concepts.md) | Learn what a `Task`, `Workspace`, and `Model` each do, and how a task moves through phases and conditions. |
 | [Manifests](docs/manifests.md) | Write your own YAML, with an annotated example of every kind. |
 | [Sandbox](docs/sandbox.md) | See what the runner does on boot and what your command can rely on: metadata server, guest services, environment. |
 | [Runners](docs/runner.md) | Understand the contract between the control plane and the task container, and build your own runner image to replace the default. |
+| [Sessions](docs/session.md) | Associate multi-turn tasks with one `sessionId`, bring your own session storage. |
 | [Networking](docs/networking.md) | Reach a running task through the atenet router from the cluster, your laptop, or a gRPC client. |
 | [Observability](docs/observability.md) | Collect ax-server's logs, metrics, traces, and events, and configure where they go. |
 | [Architecture](DESIGN.md) | Understand how the control plane fits together, plus the [API reference](DESIGN.md#api-reference). |
@@ -230,6 +228,15 @@ ax --context=dev-cluster get tasks
 | `--context` | Kubernetes context to target | active `kubectx` / `current-context` |
 | `--server` | Control plane address, bypassing auto-detection | derived from kube context, or `$AX_SERVER` |
 | `--trace` | Trace the command and print its trace ID to stderr. Its RPCs send a sampled W3C `traceparent`, and CLI spans are exported over OTLP when `OTEL_EXPORTER_OTLP_ENDPOINT` is set. Without it, the CLI sends no trace context and ax-server samples on its own. See [CLI traces](docs/observability.md#cli-traces) | off |
+
+## AX and Agent Substrate
+
+[Agent Substrate](https://github.com/agent-substrate/substrate) is the compute runtime layer AX relies on. It schedules actors onto workers, isolates them, and suspends, resumes and snapshots them. It also handles their networking, egress policies and credential injection.
+
+Agent Substrate is a low-opinion system in terms of agentic abstractions.
+Besides task execution, AX and Agent Substrate are orthogonal to each other.
+
+AX is aiming to grow into an agentic platform that covers session management, memory, multi-task coordination, input steering, registries, models, and trajectory collection. We are building it at Google as our portable agentic platform, one that runs the same way inside Google, on customer clusters, and on-prem.
 
 ## License
 

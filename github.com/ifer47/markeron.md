@@ -58,7 +58,8 @@ winget install --id 9N6623X973JV --source msstore
 - **Annotate anywhere** — draw over any app, including the taskbar
 - **11 tools** — select, pen, highlighter, laser, arrow, rectangle, ellipse, line, eraser, text, stamp
 - **Stroke styles** — press <kbd>D</kbd> to cycle solid → dashed → dotted (<kbd>Shift</kbd>+<kbd>D</kbd> reverses) for pen, line, arrow, rectangle, and ellipse
-- **Hold to straighten** — while drawing with pen/highlighter, hold still ~0.5s to lock into a straight line and keep dragging to preview (only near-straight strokes snap — loops and elbows keep their shape); hold <kbd>Alt</kbd> to draw a perfect line immediately
+- **Hold to straighten** — while drawing with pen/highlighter, hold still ~0.5s to lock into a straight line and keep dragging to preview (only strokes close to a straight line snap — gentle arcs flatten, while waves, loops and elbows keep their hand-drawn shape); hold <kbd>Alt</kbd> to draw a perfect line immediately
+- **Brush strokes** — pen width follows how fast you write (thin when you race, thick when you dwell), with a short, sharp landing and a long trailing tail, so handwriting looks brushed; toggle it in **Settings → General**
 - **Marquee batch edit** — press <kbd>V</kbd> for Select: box/click select, group drag, corner reshape, top-handle rotate, <kbd>Delete</kbd> to remove
 - **Flexible toolbar** — press <kbd>Space</kbd> to toggle, or enable **always-on** in Settings; compact panel with **Expand** for full options, undo, copy, and whiteboard actions in-panel; **independent floating window** with drawing / click-through toggles
 - **Click-through mode** — interact with apps below while staying in the session; toggle via toolbar buttons, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> (global), or <kbd>X</kbd> while drawing; disabled in whiteboard mode
@@ -184,6 +185,21 @@ In **Settings → General** (toolbar display, click-through, and stroke width �
 - **Auto start** — launch the app automatically at system startup
 
 </details>
+
+## Sponsorship tiers
+
+Thanks to everyone who supports MarkerOn. Tiers only change the label color and avatar ring in the in-app credits list; they do not unlock features.
+
+| Tier | Meaning | Guideline |
+| :--- | :--- | :--- |
+| **Supporter** | Any kind of support | Any amount, or a one-time donation |
+| **Patron** | Sustained or notable support | ¥50 cumulative, or 3 consecutive months |
+| **Guardian** | Long-term or major support | ¥200 cumulative, or 12 consecutive months |
+| **Co-creator** | Code, docs, translation, design, or outreach | Merged PRs or other meaningful contributions |
+
+- Amounts and durations are guidelines and may be adjusted case by case; keeping amounts private is fine too.
+- The list lives in [`src/data/sponsors.json`](./src/data/sponsors.json); co-creators are synced from GitHub Contributors automatically.
+- In the app: Settings → **Credits** at the bottom of the sidebar.
 
 ## Feedback & Issues
 

@@ -263,7 +263,7 @@ Acknowledgments
 
 In alphabetical order:
 
-aschmitz, Olivier Berten, Samyak Bhuta, Erik van Blokland, Petr van Blokland,
+1915rising, aschmitz, Olivier Berten, Samyak Bhuta, Erik van Blokland, Petr van Blokland,
 Jelle Bosma, Sascha Brawer, Tom Byrer, cakirmert, CAOShurong, Antonio Cavedoni,
 ChipLab, Frédéric Coiffier,
 Vincent Connare, David Corbett, Simon Cozens, Dave Crossland,
@@ -277,7 +277,7 @@ Jushuanghui Li, Liang Hai, Peter Lofting, Cosimo Lupo, Olli Meier, Masaya Nakamu
 Dave Opstad, oxura, Laurence Penney,
 Roozbeh Pournader, Garret Rieger, Read Roberts, Colin Rofls, Guido van Rossum,
 Just van Rossum, SAY-5, Andreas Seidel, Georg Seifert, Chris Simpkins, snowyukitty, Miguel Sousa,
-spicysharkco, Adam Twardoch, Adrien Tétar, Vitaly Volkov, Paul Wise, Xie Huanyi.
+spicysharkco, sulaimwn, Adam Twardoch, Adrien Tétar, Vitaly Volkov, Paul Wise, Xie Huanyi.
 
 Copyrights
 ~~~~~~~~~~

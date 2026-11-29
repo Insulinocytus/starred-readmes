@@ -31,6 +31,7 @@ automation and interaction capabilities for Infrastructure as Code (IaC) develop
 <a href="#usage-with-opencode">OpenCode</a>
 </td>
 <td width="33%" valign="top">
+<a href="#download-a-binary">Download a binary</a><br>
 <a href="#install-from-source">Install from source</a><br>
 <a href="#building-the-docker-image-locally">Building the Docker Image locally</a><br>
 <a href="#transport-support">Transport Support</a><br>
@@ -180,7 +181,7 @@ More about using MCP server tools in VS Code's [agent mode documentation](https:
           "--rm",
           "-e", "TFE_TOKEN=${input:tfe_token}",
           "-e", "TFE_ADDRESS=${input:tfe_address}",
-          "hashicorp/terraform-mcp-server:1.4.1"
+          "hashicorp/terraform-mcp-server:1.5.0"
         ]
       }
     },
@@ -242,7 +243,7 @@ Optionally, you can add a similar example (i.e. without the mcp key) to a file c
         "--rm",
         "-e", "TFE_TOKEN=${input:tfe_token}",
         "-e", "TFE_ADDRESS=${input:tfe_address}",
-        "hashicorp/terraform-mcp-server:1.4.1"
+        "hashicorp/terraform-mcp-server:1.5.0"
       ]
     }
   },
@@ -307,7 +308,7 @@ Add this to your Cursor config (`~/.cursor/mcp.json`) or via Settings → Cursor
         "--rm",
         "-e", "TFE_ADDRESS=<<PASTE_TFE_ADDRESS_HERE>>",
         "-e", "TFE_TOKEN=<<PASTE_TFE_TOKEN_HERE>>",
-        "hashicorp/terraform-mcp-server:1.4.1"
+        "hashicorp/terraform-mcp-server:1.5.0"
       ]
     }
   }
@@ -357,7 +358,7 @@ More about using MCP server tools in Claude Desktop [user documentation](https:/
         "--rm",
         "-e", "TFE_ADDRESS=<<PASTE_TFE_ADDRESS_HERE>>",
         "-e", "TFE_TOKEN=<<PASTE_TFE_TOKEN_HERE>>",
-        "hashicorp/terraform-mcp-server:1.4.1"
+        "hashicorp/terraform-mcp-server:1.5.0"
       ]
     }
   }
@@ -478,7 +479,7 @@ More about using and adding MCP servers tools in Bob IDE or Shell [Using MCP in 
         "--rm",
         "-e", "TFE_ADDRESS=<<PASTE_TFE_ADDRESS_HERE>>",
         "-e", "TFE_TOKEN=<<PASTE_TFE_TOKEN_HERE>>",
-        "hashicorp/terraform-mcp-server:1.4.1"
+        "hashicorp/terraform-mcp-server:1.5.0"
       ],
       "disabled": false
     }
@@ -530,7 +531,7 @@ More about using and adding MCP servers in OpenCode [user documentation](https:/
           "--rm",
           "-e", "TFE_ADDRESS",
           "-e", "TFE_TOKEN",
-          "hashicorp/terraform-mcp-server:1.4.1"
+          "hashicorp/terraform-mcp-server:1.5.0"
         ],
         "environment": {
           "TFE_ADDRESS": "{env:TFE_ADDRESS}",
@@ -570,6 +571,10 @@ More about using and adding MCP servers in OpenCode [user documentation](https:/
 ### Kubernetes (Helm)
 
 A Helm chart for deploying the server on Kubernetes is available under [`helm/terraform-mcp-server`](helm/terraform-mcp-server/README.md).
+
+## Download a binary
+
+Prebuilt binaries for Linux, macOS, Windows, FreeBSD and Solaris are published on [releases.hashicorp.com](https://releases.hashicorp.com/terraform-mcp-server/), along with signed SHA256 checksums. Download the zip for your platform, unzip it, and point your MCP client at the `terraform-mcp-server` binary.
 
 ## Install from source
 
@@ -875,7 +880,7 @@ docker run -p 8080:8080 \
   -e MCP_ALLOWED_ORIGINS=https://ide.company.com \
   -e MCP_ORGANIZATION_ALLOWLIST=team-alpha,team-beta \
   -v /path/to/certs:/certs \
-  hashicorp/terraform-mcp-server:1.4.1
+  hashicorp/terraform-mcp-server:1.5.0
 ```
 
 Users then connect with their individual tokens passed via headers, enabling per-user RBAC enforcement.
@@ -917,7 +922,7 @@ tls: failed to verify certificate: x509: certificate signed by unknown authority
 docker run -i --rm \
   -v /path/to/corporate-ca.pem:/etc/ssl/certs/corporate-ca.pem \
   -e SSL_CERT_FILE=/etc/ssl/certs/corporate-ca.pem \
-  hashicorp/terraform-mcp-server:1.4.1
+  hashicorp/terraform-mcp-server:1.5.0
 ```
 
 For MCP client configurations:
@@ -933,7 +938,7 @@ For MCP client configurations:
         "-v", "/path/to/corporate-ca.pem:/etc/ssl/certs/corporate-ca.pem",
         "-e", "SSL_CERT_FILE=/etc/ssl/certs/corporate-ca.pem",
         "-e", "TFE_TOKEN=<>",
-        "hashicorp/terraform-mcp-server:1.4.1"
+        "hashicorp/terraform-mcp-server:1.5.0"
       ]
     }
   }
