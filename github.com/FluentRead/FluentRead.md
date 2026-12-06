@@ -12,7 +12,7 @@ An open-source browser extension for bilingual translation.
 
 </div>
 
-FluentRead is an open-source, privacy-first reading, translation, and language-learning workspace for the web. It displays translations alongside original webpages and brings together local offline AI models, PaddleOCR + LaMa manga & image translation, 17-format document translation with scanned PDF OCR, video & meeting subtitles with local Whisper/Qwen3 ASR, offline dictionaries with AnkiConnect & re-encounter review, a writing assistant, and a keyboard-first global command palette.
+FluentRead is an open-source, privacy-first reading, translation, and language-learning workspace for the web. It displays translations alongside original webpages and brings together local offline AI models, PaddleOCR + LaMa manga & image translation, 19-format document translation (up to 300 MB PDF, native `.doc`/`.ppt`/`.xls`, and scanned PDF OCR), video & meeting subtitles with local Whisper/Qwen3 ASR, offline dictionaries with AnkiConnect & re-encounter review, a writing assistant, and a keyboard-first global command palette.
 
 We began developing FluentRead in January 2024. Since then, FluentRead has remained open source and free to use.
 
@@ -38,7 +38,7 @@ For a closer look, [watch the full official introduction (4+ minutes, in Chinese
 | Global Command Palette & Scenario Onboarding | Press `Alt+K` (customizable) from any page to search and run actions with Chinese/English/Pinyin matching, or jump-start with 5 scenario presets (Academic, Developer, Language Learning, Media & Manga, Cross-border Work). |
 | Local offline AI & translation engines | Free engines, DeepL, OpenAI/Claude/Gemini/DeepSeek, local Ollama / LM Studio, and on-device browser translation, with glossaries, custom prompts, translation styles, and 8 UI languages (`简体中文`, `繁體中文`, English, 日本語, 한국어, Français, Русский, Español). |
 | Manga, image & area translation | PaddleOCR text detection and LaMa background inpainting for seamless continuous manga reading, webpage image translation, and area screenshot translation. |
-| 17-format document translation | Translate PDF (including scanned PDF OCR), ePub, DOCX, PPTX, Markdown, HTML, TXT, SRT/VTT/ASS subtitles, and more — with side-by-side bilingual reading, inline revision editing, and export. |
+| 19-format document translation | Translate PDF (up to 300 MB, including scanned PDF OCR), ePub, Word (`.docx`/`.doc`), PowerPoint (`.pptx`/`.ppt`), Excel (`.xlsx`/`.xls`), LaTeX, Markdown, HTML, TXT, JSON/CSV/TSV, and SRT/VTT/ASS/LRC subtitles — with side-by-side bilingual reading, inline revision editing, and export. |
 | Video & meeting subtitles + local ASR | Bilingual subtitles for YouTube, X, Bilibili, and online meetings, with local Whisper and Qwen3-ASR offline transcription when native captions are unavailable. |
 | AI reading card & learning loop | Contextual meaning, sentence analysis, and follow-up Q&A; built-in offline dictionaries, vocabulary book, AnkiConnect sync, and "Re-encounter" passive review when saved words reappear on the web. |
 | Writing assistant & privacy protection | Input-box translation and polishing directly inside web editors, paired with automatic redaction of sensitive data before cloud translation requests. |
@@ -48,7 +48,7 @@ See the [user guide](https://read.thinkstu.com/en/guide/) for instructions and s
 
 ## Installation
 
-[Chrome](https://chromewebstore.google.com/detail/djnlaiohfaaifbibleebjggkghlmcpcj) · [Edge](https://microsoftedge.microsoft.com/addons/detail/kakgmllfpjldjhcnkghpplmlbnmcoflp) · [Firefox](https://addons.mozilla.org/en-US/firefox/addon/%E6%B5%81%E7%95%85%E9%98%85%E8%AF%BB/) · [Safari](./docs/maintainers/releases.md#本地打包) · [Userscript](https://greasyfork.org/en/scripts/482986) · [Integrations (Obsidian / Zotero / Thunderbird)](./integrations/)
+[Chrome](https://chromewebstore.google.com/detail/djnlaiohfaaifbibleebjggkghlmcpcj) · [Edge](https://microsoftedge.microsoft.com/addons/detail/kakgmllfpjldjhcnkghpplmlbnmcoflp) · [Firefox](https://addons.mozilla.org/en-US/firefox/addon/%E6%B5%81%E7%95%85%E9%98%85%E8%AF%BB/) · [Safari](./docs/maintainers/releases.md#本地打包) · [Userscript](./docs/en/guide/userscript.md) · [Integrations (Obsidian / Zotero / Thunderbird)](./integrations/)
 
 1. Install the extension and refresh the webpage.
 2. Open FluentRead, pick your interface language (8 languages including Simplified & Traditional Chinese), and optionally apply a scenario preset (Academic, Developer, Language Learning, Media & Manga, or Cross-border Work).

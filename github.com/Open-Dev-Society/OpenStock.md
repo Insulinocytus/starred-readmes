@@ -3,15 +3,19 @@
 <p align="center"><sub><a href="#sponsors">SPONSORED BY</a></sub></p>
 
 <p align="center">
-  <a href="https://proxy-seller.com/?partner=0PC6QUN0HW8FI0"><img src="public/assets/images/proxy-seller-banner.png" alt="Proxy-Seller: 220+ GEOs, $0.70/GB, 15% off with promo code RAVI" width="420"></a>
+  <a href="https://openstock-ods.vercel.app/go/proxy-seller?p=readme"><img src="public/assets/images/proxy-seller-banner.png" alt="Proxy-Seller: 220+ GEOs, $0.70/GB, 15% off with promo code RAVI" width="420"></a>
 </p>
 
 <p align="center">
-  <a href="https://www.swiftproxy.net/?ref=OpenStock"><picture><source media="(prefers-color-scheme: dark)" srcset="public/assets/images/swiftproxy-logo.png"><img src="public/assets/images/swiftproxy-banner.png" alt="Swiftproxy: 90M+ residential IPs across 220+ locations, 10% off with code PROXY90" width="300"></picture></a>
+  <a href="https://openstock-ods.vercel.app/go/swiftproxy?p=readme"><picture><source media="(prefers-color-scheme: dark)" srcset="public/assets/images/swiftproxy-logo.png"><img src="public/assets/images/swiftproxy-banner.png" alt="Swiftproxy: 90M+ residential IPs across 220+ locations, 10% off with code PROXY90" width="300"></picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/diip3sh/orbit"><picture><source media="(prefers-color-scheme: dark)" srcset="public/assets/icons/orbit.png"><img src="public/assets/icons/orbit-black.png" alt="" height="20"></picture></a> <a href="https://github.com/diip3sh/orbit"><b>Orbit</b></a>. Free, open-source macOS screen recorder, screenshot tool and video editor: auto-zoom, smooth cursor, backgrounds, web recordings and AI agent recording.
+  <a href="https://openstock-ods.vercel.app/go/ipstar?p=readme"><picture><source media="(prefers-color-scheme: dark)" srcset="public/assets/images/ipstar-logo.png"><img src="public/assets/images/ipstar-logo-dark.png" alt="IPStar: 90M+ clean residential IPs across 190+ countries, SOCKS5 and HTTP(S)" width="200"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://openstock-ods.vercel.app/go/orbit?p=readme"><picture><source media="(prefers-color-scheme: dark)" srcset="public/assets/icons/orbit.png"><img src="public/assets/icons/orbit-black.png" alt="" height="20"></picture></a> <a href="https://openstock-ods.vercel.app/go/orbit?p=readme"><b>Orbit</b></a>. Free, open-source macOS screen recorder, screenshot tool and video editor: auto-zoom, smooth cursor, backgrounds, web recordings and AI agent recording.
 </p>
 
 <p align="center">
@@ -208,6 +212,7 @@ then run `docker compose pull && docker compose up -d`. The prebuilt image runs 
 [![Deploy on RepoCloud](https://d16t0pc4846x52.cloudfront.net/deploylobe.svg)](https://repocloud.io/details/OpenStock/)
 [![Deploy to ZopDay](https://zop.dev/deploytozopday-inkhard.svg)](https://zop.dev/zopday/app/deploy?repo=https://github.com/Open-Dev-Society/OpenStock&port=3000&name=openstock&utm_source=github&utm_medium=one_click&utm_content=openstock)
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/openstock-1?utm_medium=integration&utm_source=template&utm_campaign=generic)
+[![Self-host on Simafri](https://www.simafri.com/assets/img/self-host-on-simafri.svg)](https://www.simafri.com/en/guides/self-host-openstock/)
 
 ### Railway <a name="deploy-on-railway"></a>
 
@@ -463,5 +468,5 @@ Sponsorships are paid through GitHub Sponsors to [@ravixalgorithm](https://githu
 
 Can't sponsor right now? Pick a [good first issue](https://github.com/Open-Dev-Society/OpenStock/issues?q=is%3Aopen+label%3A%22good+first+issue%22), star the repo, or share OpenStock with someone who pays too much for a terminal.
 
-**Current sponsors** are shown at the [top of this README](#readme): [Proxy-Seller](https://proxy-seller.com/?partner=0PC6QUN0HW8FI0) · [Swiftproxy](https://www.swiftproxy.net/?ref=OpenStock) · [Orbit](https://github.com/diip3sh/orbit)
+**Current sponsors** are shown at the [top of this README](#readme): [Proxy-Seller](https://openstock-ods.vercel.app/go/proxy-seller?p=readme) · [Swiftproxy](https://openstock-ods.vercel.app/go/swiftproxy?p=readme) · [IPStar](https://openstock-ods.vercel.app/go/ipstar?p=readme) · [Orbit](https://openstock-ods.vercel.app/go/orbit?p=readme)
 **Previously backed by:** [Atlas Cloud](https://www.atlascloud.ai) · [Siray.ai](https://www.siray.ai/) (2026) · [RapidProxy](https://www.rapidproxy.io) (2026)

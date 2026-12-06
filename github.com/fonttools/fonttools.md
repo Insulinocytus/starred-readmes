@@ -264,19 +264,19 @@ Acknowledgments
 In alphabetical order:
 
 1915rising, aschmitz, Olivier Berten, Samyak Bhuta, Erik van Blokland, Petr van Blokland,
-Jelle Bosma, Sascha Brawer, Tom Byrer, cakirmert, CAOShurong, Antonio Cavedoni,
+Jelle Bosma, Boulea7, Sascha Brawer, Tom Byrer, cakirmert, CAOShurong, Antonio Cavedoni,
 ChipLab, Frédéric Coiffier,
 Vincent Connare, David Corbett, Simon Cozens, Dave Crossland,
 Zihan Dai, Simon Daniels,
-Peter Dekkers, Behdad Esfahbod, Behnam Esfahbod, Hannes Famira,
+Peter Dekkers, echo666939, Behdad Esfahbod, Behnam Esfahbod, Hannes Famira,
 Luis Figueroa, Sam Fishman,
 Matt Fontaine, Takaaki Fuji, Rob Hagemans, Yannis Haralambous, Greg Hitchcock,
 Jeremie Hornus, Khaled Hosny, John Hudson, Denis Moyogo Jacquerye, Jack Jansen,
 Tom Kacvinsky, Jens Kutilek, Antoine Leca, Werner Lemberg, Tal Leming,
 Jushuanghui Li, Liang Hai, Peter Lofting, Cosimo Lupo, Olli Meier, Masaya Nakamura,
 Dave Opstad, oxura, Laurence Penney,
-Roozbeh Pournader, Garret Rieger, Read Roberts, Colin Rofls, Guido van Rossum,
-Just van Rossum, SAY-5, Andreas Seidel, Georg Seifert, Chris Simpkins, snowyukitty, Miguel Sousa,
+Roozbeh Pournader, Uday Raj, Garret Rieger, Read Roberts, Colin Rofls, Guido van Rossum,
+Just van Rossum, SAY-5, Andreas Seidel, Georg Seifert, Chris Simpkins, snowyukitty, Ruturaj Sonkamble, Miguel Sousa,
 spicysharkco, sulaimwn, Adam Twardoch, Adrien Tétar, Vitaly Volkov, Paul Wise, Xie Huanyi.
 
 Copyrights

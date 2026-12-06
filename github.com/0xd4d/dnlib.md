@@ -51,6 +51,8 @@ To get the assembly, use its Assembly property:
 
 If it's an obfuscated Unity/Mono assembly, you need to create a `ModuleCreationOptions` instance and write `CLRRuntimeReaderKind.Mono` to `ModuleCreationOptions.Runtime` and pass in this `ModuleCreationOptions` instance to one of the `ModuleDefMD.Load(...)` methods.
 
+A module loaded from a file is memory mapped. `module.Dispose()` unmaps it, so don't use the module or anything that came from it after that, eg. a type or resource that you moved to another module, or a `DataReader`. Reading unmapped memory crashes the process, and some reads silently return no data (eg. a resource is written with 0 bytes). The mapped memory is also unmapped when the module is garbage collected, so keep the module alive while you use a `DataReader` that you got from it. A module loaded from a `byte[]` isn't memory mapped: using it after `Dispose()` still gives wrong results, but it can't crash the process.
+
 Saving a .NET assembly/module
 -----------------------------
 
@@ -199,9 +201,9 @@ Exported methods should not be generic.
 The method's calling convention should be changed to eg. stdcall, or cdecl, by adding an optional modifier to `MethodDef.MethodSig.RetType`. It must be a `System.Runtime.CompilerServices.CallConvCdecl`, `System.Runtime.CompilerServices.CallConvStdcall`, `System.Runtime.CompilerServices.CallConvThiscall`, or a `System.Runtime.CompilerServices.CallConvFastcall`, eg.:
 
 ```C#
-var type = method.MethodSigOrThrow.RetType;
+var type = method.MethodSig.RetType;
 type = new CModOptSig(module.CorLibTypes.GetTypeRef("System.Runtime.CompilerServices", "CallConvCdecl"), type);
-method.MethodSigOrThrow.RetType = type;
+method.MethodSig.RetType = type;
 ```
 
 Requirements:
@@ -419,9 +421,43 @@ All assemblies that you yourself open should be added to the assembly resolver c
 ```C#
     ModuleDefMD mod = ModuleDefMD.Load(...);
     mod.Context = modCtx;	// Use the previously created (and shared) context
-    // This code assumes you're using the default assembly resolver
-    ((AssemblyResolver)mod.Context.AssemblyResolver).AddToCache(mod);
+    // AssemblyResolver and DotNetAssemblyResolver are ICachingAssemblyResolvers
+    ((ICachingAssemblyResolver)mod.Context.AssemblyResolver).AddToCache(mod);
 ```
+
+`AssemblyResolver` resolves like .NET Framework and Mono (GAC, framework redirects, the app's directory). .NET (.NET Core, .NET 5 and later) resolves differently: the .NET host finds the app's frameworks (`app.runtimeconfig.json`, roll forward) and makes a list of the app's and the frameworks' assemblies (`*.deps.json`), and the runtime finds an assembly by its simple name in that list. `DotNetAssemblyResolver` does the same. `AssemblyResolverFactory` creates the right resolver for an assembly: if it's in a .NET app's directory, it resolves like that app, else its target framework decides (a .NET library uses the installed frameworks of its .NET version, a .NET Standard library the latest installed .NET).
+
+```C#
+    // A DLL that you don't know is a .NET Framework or a .NET assembly. The factory reads the loaded module
+    // (not the file again), adds it to the resolver's cache and sets its Context.
+    ModuleDefMD mod = ModuleDefMD.Load(filename);
+    AssemblyResolverFactory.SetModuleContext(mod);
+
+    // Or: all assemblies of a .NET app resolve like the app (app.dll is next to app.runtimeconfig.json).
+    // Add the modules you load to the cache, else a reference to one of them loads a second copy.
+    ICachingAssemblyResolver asmResolver = AssemblyResolverFactory.CreateForApp(@"C:\path\to\app.dll");
+    ModuleDefMD appMod = ModuleDefMD.Load(@"C:\path\to\app.dll", asmResolver.DefaultModuleContext);
+    asmResolver.AddToCache(appMod);
+```
+
+`AssemblyResolverFactory.Create(filename)` and `CreateForApp(filename)` only differ in the app search: `Create` searches the file's directory for the app it belongs to (eg. a plugin DLL in an app's directory), `CreateForApp` uses the file itself as the app (or its app host's app).
+
+A .NET Framework app can have a config file (`app.exe.config`) that redirects assembly references to other versions (`<bindingRedirect>`), tells where an assembly's file is (`<codeBase>`) and adds directories (`<probing>`). `AssemblyResolver` uses the app's directory and its config file for all references if it knows the app: `AssemblyResolverFactory` sets it if the file is a .NET Framework EXE (or with `CreateForApp`), or call `SetApplication()`:
+
+```C#
+    AssemblyResolver asmResolver = new AssemblyResolver();
+    asmResolver.DefaultModuleContext = new ModuleContext(asmResolver);
+    // Sets ApplicationBase (the directory), ConfigurationFile (app.exe.config) and
+    // Is64BitProcess (the GAC has 32-bit and 64-bit directories)
+    asmResolver.SetApplication(@"C:\path\to\app.exe");
+    // A reference of a DLL in another directory (eg. a plugin) is now also found in the app's directory
+    ModuleDefMD pluginMod = ModuleDefMD.Load(@"C:\path\to\plugins\plugin.dll", asmResolver.DefaultModuleContext);
+    asmResolver.AddToCache(pluginMod);
+```
+
+Without an app, only the directory of the module that has the reference is searched (and the GAC). A reference without a public key token is a reference to any version of the assembly (the CLR doesn't check the version of an assembly without a strong name). Set `FindExactMatch` if only the assembly that the CLR would load should be found; by default, another version is found if that one doesn't exist.
+
+Create one assembly resolver per app. The assembly resolver automatically inserts resolved assemblies into its cache. If every assembly gets its own assembly resolver, you'll likely get the same assembly loaded in each assembly resolver and you're wasting memory.
 
 Resolving types, methods, etc from metadata tokens
 --------------------------------------------------

@@ -56,8 +56,11 @@ winget install --id 9N6623X973JV --source msstore
 
 - **Lightweight & fast** — ~1.5 MB installer (Rust + Canvas), minimal memory; runs quietly in the system tray (no extra daemons or telemetry)
 - **Annotate anywhere** — draw over any app, including the taskbar
+- **Screenshot & pin** — press <kbd>Alt</kbd> + <kbd>S</kbd> to freeze the screen and select a region, then copy it or pin it above other apps; press <kbd>Alt</kbd> + <kbd>D</kbd> to pin an image from the clipboard
+- **Live pins** — scroll over a pin to zoom around the pointer, <kbd>Ctrl</kbd>/<kbd>Command</kbd> + scroll to change opacity, <kbd>L</kbd> to lock its position, and <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>0</kbd> to reset the view
 - **11 tools** — select, pen, highlighter, laser, arrow, rectangle, ellipse, line, eraser, text, stamp
 - **Stroke styles** — press <kbd>D</kbd> to cycle solid → dashed → dotted (<kbd>Shift</kbd>+<kbd>D</kbd> reverses) for pen, line, arrow, rectangle, and ellipse
+- **Solid fill** — press <kbd>F</kbd> to toggle a solid fill on rectangles and ellipses, e.g. to cover content on screen; with a selection, edits the selected shapes
 - **Hold to straighten** — while drawing with pen/highlighter, hold still ~0.5s to lock into a straight line and keep dragging to preview (only strokes close to a straight line snap — gentle arcs flatten, while waves, loops and elbows keep their hand-drawn shape); hold <kbd>Alt</kbd> to draw a perfect line immediately
 - **Brush strokes** — pen width follows how fast you write (thin when you race, thick when you dwell), with a short, sharp landing and a long trailing tail, so handwriting looks brushed; toggle it in **Settings → General**
 - **Marquee batch edit** — press <kbd>V</kbd> for Select: box/click select, group drag, corner reshape, top-handle rotate, <kbd>Delete</kbd> to remove
@@ -104,6 +107,19 @@ On **macOS**, use <kbd>Command</kbd> (⌘) in place of <kbd>Ctrl</kbd>, and <kbd
 | Toggle annotation mode | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> | <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>D</kbd> |
 | Clear all annotations | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> | <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>C</kbd> |
 | Toggle click-through mode | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> | <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> |
+| Screenshot region | <kbd>Alt</kbd> + <kbd>S</kbd> | <kbd>Option</kbd> + <kbd>S</kbd> |
+| Pin clipboard image | <kbd>Alt</kbd> + <kbd>D</kbd> | <kbd>Option</kbd> + <kbd>D</kbd> |
+
+### Pin Window
+
+| Action | Windows | macOS |
+| :--- | :--- | :--- |
+| Zoom around the pointer | Scroll | Scroll |
+| Opacity (10%–100%) | <kbd>Ctrl</kbd> + scroll | <kbd>Command</kbd> + scroll |
+| Lock / unlock position | <kbd>L</kbd> | <kbd>L</kbd> |
+| Reset zoom and opacity | <kbd>Ctrl</kbd> + <kbd>0</kbd> | <kbd>Command</kbd> + <kbd>0</kbd> |
+| Copy / save image | <kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>S</kbd> | <kbd>Command</kbd> + <kbd>C</kbd> / <kbd>S</kbd> |
+| Close | <kbd>Esc</kbd> or double-click | <kbd>Esc</kbd> or double-click |
 
 ### Tool Switching
 
@@ -131,6 +147,7 @@ On **macOS**, use <kbd>Command</kbd> (⌘) in place of <kbd>Ctrl</kbd>, and <kbd
 | Undo / Redo | <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd> | <kbd>Command</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd> |
 | Stroke width | <kbd>Ctrl</kbd> + Scroll | <kbd>Command</kbd> + Scroll (pen, laser & shapes share; highlighter/eraser/text separate) |
 | Stroke style (solid / dashed / dotted) | <kbd>D</kbd> / <kbd>Shift</kbd>+<kbd>D</kbd> | <kbd>D</kbd> / <kbd>Shift</kbd>+<kbd>D</kbd> (pen, line, arrow, rect, ellipse) |
+| Solid fill on / off | <kbd>F</kbd> | <kbd>F</kbd> (rect, ellipse) |
 | Exit | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
 
 <details>
@@ -163,6 +180,7 @@ On **macOS**, use <kbd>Command</kbd> (⌘) in place of <kbd>Ctrl</kbd>, and <kbd
 | :--- | :--- |
 | <kbd>Q</kbd> / <kbd>E</kbd> | Previous / Next color |
 | <kbd>D</kbd> / <kbd>Shift</kbd>+<kbd>D</kbd> | Cycle solid → dashed → dotted (Shift reverses); pen, line, arrow, rectangle, ellipse |
+| <kbd>F</kbd> | Toggle solid fill; rectangle, ellipse |
 | Right-click | Hold to erase; release restores the previous tool |
 
 #### Other

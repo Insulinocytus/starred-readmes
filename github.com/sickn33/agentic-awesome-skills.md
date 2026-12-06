@@ -1,9 +1,9 @@
-<!-- registry-sync: version=21.5.0; skills=3162; stars=50470; updated_at=2026-11-28T11:17:05+00:00 -->
+<!-- registry-sync: version=21.11.0; skills=3346; stars=50908; updated_at=2026-12-06T09:02:11+00:00 -->
 # Agentic Awesome Skills — AI Skills & AAS Core
 
 > **Find reusable instructions for your project, inspect their complete files, and keep an exact skill set you can review and reuse.**
 
-Agentic Awesome Skills is a library of 3,162+ installable `SKILL.md` playbooks for Claude Code, Codex, Cursor, Gemini CLI and other AI coding agents. AAS Core helps Codex or Claude search the complete local catalog, record the skills the agent chooses, and preview a plan you can inspect before changing a target. Core does not rank or recommend skills.
+Agentic Awesome Skills is a library of 3,346+ installable `SKILL.md` playbooks for Claude Code, Codex, Cursor, Gemini CLI and other AI coding agents. AAS Core helps Codex or Claude search the complete local catalog, record the skills the agent chooses, and preview a plan you can inspect before changing a target. Core does not rank or recommend skills.
 
 **Start here:** [Explore the skill catalog](https://aaskills.tech/core/) · [Codex setup](https://aaskills.tech/docs/codex-cli-skills/) · [Claude Code setup](https://aaskills.tech/docs/claude-code-skills/) · [Install or update without npm](#installation)
 
@@ -12,13 +12,13 @@ Agentic Awesome Skills is a library of 3,162+ installable `SKILL.md` playbooks f
 
 **Project identity:** Agentic Awesome Skills (AAS) was previously named **Antigravity Awesome Skills**. The official repository is [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills), and the official website is [aaskills.tech](https://aaskills.tech/). Original code and tooling use MIT; original written content uses CC BY 4.0. Imported skills retain their own license and attribution requirements; see [License](#license).
 
-**Current release: V21.5.0.** AAS Core supports local catalog inspection, agent-owned selection, stack validation, and plan preview. Apply and recovery remain experimental. [Read the AAS Core preview guide](https://github.com/sickn33/agentic-awesome-skills/blob/v21.5.0/docs/users/aas-core.md) for setup and exact trust boundaries.
+**Current release: V21.11.0.** AAS Core supports local catalog inspection, agent-owned selection, stack validation, and plan preview. Apply and recovery remain experimental. [Read the AAS Core preview guide](https://github.com/sickn33/agentic-awesome-skills/blob/v21.11.0/docs/users/aas-core.md) for setup and exact trust boundaries.
 
 This README tracks `main`. Features listed under [Unreleased](CHANGELOG.md#unreleased) require a later release; the versioned guide describes the published package.
 
 This is an independent community project, not affiliated with or endorsed by Google. Google, Antigravity, Gemini, and related names describe compatibility and install targets. The GitHub repository is canonical; the [hosted catalog](https://aaskills.tech/) and browser-local Workbench are companion discovery and review surfaces.
 
-[![GitHub stars](https://img.shields.io/badge/⭐%2050%2C000%2B%20Stars-gold?style=for-the-badge)](https://github.com/sickn33/agentic-awesome-skills/stargazers)
+[![GitHub stars](https://img.shields.io/badge/⭐%2051%2C000%2B%20Stars-gold?style=for-the-badge)](https://github.com/sickn33/agentic-awesome-skills/stargazers)
 [![Follow @AASkills_ on X](https://img.shields.io/badge/Follow-%40AASkills__-black?style=for-the-badge&logo=x)](https://x.com/AASkills_)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-Anthropic-purple)](https://claude.ai)
@@ -42,7 +42,7 @@ This is an independent community project, not affiliated with or endorsed by Goo
 - [Choose Your Tool](#choose-your-tool)
 - [Recommended Specialized Plugins](#recommended-specialized-plugins)
 - [Bundles & Workflows](#bundles--workflows)
-- [Browse 3,162+ Skills](#browse-3162-skills)
+- [Browse 3,346+ Skills](#browse-3346-skills)
 - [Troubleshooting](#troubleshooting)
 - [Stable Skills Manifest v1](#stable-skills-manifest-v1)
 - [Contributing](#contributing)
@@ -95,7 +95,7 @@ Codex or Claude inspects your project and chooses exact skills. Every current ca
 > [!IMPORTANT]
 > Structural and identity validity does not certify semantic fit, compatibility, setup correctness, operational safety, or safety to apply. Apply and recovery require experimental opt-in and remain outside the supported preview.
 
-The [Workbench](https://aaskills.tech/workbench) reviews stack and plan artifacts in browser memory without accessing your filesystem. See the [Core guide](https://github.com/sickn33/agentic-awesome-skills/blob/v21.5.0/docs/users/aas-core.md) for tool contracts, capability coverage, and limits.
+The [Workbench](https://aaskills.tech/workbench) reviews stack and plan artifacts in browser memory without accessing your filesystem. See the [Core guide](https://github.com/sickn33/agentic-awesome-skills/blob/v21.11.0/docs/users/aas-core.md) for tool contracts, capability coverage, and limits.
 
 ## Installation
 
@@ -108,8 +108,8 @@ With AAS Core already configured, use the [Core guide](docs/users/aas-core.md) t
 With [GitHub CLI](https://cli.github.com/) and `gh skill` available, preview and install one skill from the current release. This example uses Codex at user scope:
 
 ```sh
-gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md@v21.5.0
-gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user --pin v21.5.0
+gh skill preview sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md@v21.11.0
+gh skill install sickn33/agentic-awesome-skills skills/brainstorming/SKILL.md --agent codex --scope user --pin v21.11.0
 ```
 
 To update a pinned skill, preview it at the newer release tag and repeat the install with that tag. See the [installation and update guide](docs/users/getting-started.md#install-and-update-without-npm) for other agents, switching from an npm install, downloading a ZIP, and updating a Git clone.
@@ -161,7 +161,7 @@ Bundles suggest related skills; workflows describe the order to use them. They a
 - [Workflows](docs/users/workflows.md) give ordered playbooks for planning, shipping, testing, and auditing; [workflow metadata](data/workflows.json) is available for integrations.
 - If too many installed skills overload Antigravity, follow the [selective activation guide](docs/users/agent-overload-recovery.md). For other hosts, preview a smaller exact install or use the installer's `--risk`, `--category`, and `--tags` filters.
 
-## Browse 3,162+ Skills
+## Browse 3,346+ Skills
 
 Explore the complete library in the [hosted catalog](https://aaskills.tech/) or [`CATALOG.md`](CATALOG.md). The canonical playbooks live in [`skills/`](skills/); [`skills_index.json`](skills_index.json) provides machine-readable discovery. Use [Getting Started](docs/users/getting-started.md) and [Usage](docs/users/usage.md) for first steps, or the [Workbench](https://aaskills.tech/workbench) to inspect a saved Core stack and plan in your browser.
 
@@ -169,7 +169,7 @@ For narrower comparisons, see [Claude Code skills](docs/users/best-claude-code-s
 
 ## Troubleshooting
 
-- [Core setup and trust boundaries](https://github.com/sickn33/agentic-awesome-skills/blob/v21.5.0/docs/users/aas-core.md)
+- [Core setup and trust boundaries](https://github.com/sickn33/agentic-awesome-skills/blob/v21.11.0/docs/users/aas-core.md)
 - [Installation and everyday use](docs/users/usage.md)
 - [Windows context and truncation recovery](docs/users/windows-truncation-recovery.md)
 - [Linux/macOS overload and selective activation](docs/users/agent-overload-recovery.md)
@@ -370,8 +370,10 @@ Key source families include:
 - **[mesmerlord/lurkapi-claude-plugin](https://github.com/mesmerlord/lurkapi-claude-plugin)**: Source for `lurkapi-ad-research`.
 - **[mobbin/skills](https://github.com/mobbin/skills)**: Source for `mobbin`.
 - **[mobilebox-dev/mobilebox](https://github.com/mobilebox-dev/mobilebox)**: Source for `mobilebox-cloud-phones`.
+- **[mohamedalani/mimikflow-mcp](https://github.com/mohamedalani/mimikflow-mcp)**: Source for `mimikflow-hot-leads-rundown`.
 - **[nia-teams/agent-bridge](https://github.com/nia-teams/agent-bridge)**: Source for `nia-teams-agent-bridge`.
 - **[nitrosend/claude](https://github.com/nitrosend/claude)**: Source for `nitrosend-email-platform-migration`, `nitrosend-klaviyo-migration`, `nitrosend-mailchimp-migration`, `nitrosend-shopify-email-marketing`.
+- **[opvia/gxp-agent-skills](https://github.com/opvia/gxp-agent-skills)**: Source for `fda-483-readiness`.
 - **[pangolin-spg/openclaw-skills](https://github.com/pangolin-spg/openclaw-skills)**: Source for `pangolinfo-amazon-data-research`.
 - **[pixeltable/pixeltable-skill](https://github.com/pixeltable/pixeltable-skill)**: Source for `pixeltable`.
 - **[quinnod345/ponder](https://github.com/quinnod345/ponder)**: Source for `ponder`.
@@ -381,8 +383,11 @@ Key source families include:
 - **[soundza/soundza-mcp](https://github.com/soundza/soundza-mcp)**: Source for `soundza`.
 - **[synchronicity-labs/skills](https://github.com/synchronicity-labs/skills)**: Source for `sync-lipsync`.
 - **[target1m/footval-mcp](https://github.com/target1m/footval-mcp)**: Source for `footval-follow-matches-and-tables`, `footval-scout-and-rank-players`, `footval-stats-and-transfer-news`, `footval-value-and-compare-players`.
+- **[tomoyaf/tiktok-slideshow-skill](https://github.com/tomoyaf/tiktok-slideshow-skill)**: Source for `tiktok-slideshows`.
+- **[tuantqse90/chordsi](https://github.com/tuantqse90/chordsi)**: Source for `chord-market-calendar`, `chord-token-holders`, `chord-token-safety-check`.
 - **[uiverify/uiverify](https://github.com/uiverify/uiverify)**: Source for `uiverify-triage-visual-changes`.
-- **[vshulcz/deja-vu](https://github.com/vshulcz/deja-vu)**: Source for `deja-history`.
+- **[vshulcz/deja-vu](https://github.com/vshulcz/deja-vu)**: Source for `deja-handoff`, `deja-history`.
+- **[wasp-lang/wasp-agent-plugins](https://github.com/wasp-lang/wasp-agent-plugins)**: Source for `wasp-add-feature`.
 - **[wassim-azi/agy-powerline](https://github.com/wassim-azi/agy-powerline)**: Source for `agy-powerline`.
 - **[webly-ai/webly-plugin](https://github.com/webly-ai/webly-plugin)**: Source for `webly`.
 - **[worktable/worktable-plugin](https://github.com/worktable/worktable-plugin)**: Source for `worktable-mcp`.
@@ -582,6 +587,7 @@ Key source families include:
 - **[Intelligent-Internet/II-Commons-Skills](https://github.com/Intelligent-Internet/II-Commons-Skills)**: Source for the II-Commons research skill - deterministic retrieval across arXiv, PubMed/PMC, and supported US policy corpora.
 - **[AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo)**: SEO workflow collection covering technical SEO, hreflang, sitemap, geo, schema, and programmatic SEO patterns.
 - **[Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)**: Frontend design taste skill collection covering premium UI generation, redesign audits, GSAP motion, Stitch design systems, minimalist and brutalist visual modes, and full-output enforcement.
+- **[Leonxlnx/cinetic](https://github.com/Leonxlnx/cinetic)**: Source for the `cinetic` skill, a short-film direction workflow and Remotion motion kit (MIT).
 - **[2slides/slides-generation-2slides-skills](https://github.com/2slides/slides-generation-2slides-skills)**: Source for the `2slides-ppt-generator` skill - AI presentation generation, PDF deck creation, narration, theme search, and slide export workflows using the 2slides API (MIT).
 - **[ch040602/mdpr-skill](https://github.com/ch040602/mdpr-skill)**: Source for the `mdpr-skill` skill - Codex-assisted MDPR presentation review, semantic hints, visual checks, theme candidates, and deterministic renderer boundaries (MIT).
 - **[whoisabhishekadhikari/lovable-cleanup](https://github.com/whoisabhishekadhikari/lovable-cleanup)**: Source for the `lovable-cleanup` skill — audits and strips Lovable scaffolding from Vite + React projects.
@@ -685,6 +691,7 @@ Key source families include:
 - **[caldoai/skills](https://github.com/caldoai/skills)**: MIT source for `untangle-codebase`, a decision-log-driven structural refactoring workflow.
 - **[jakubkrehel/skills](https://github.com/jakubkrehel/skills)**: MIT source for 14 interface design, review, component exploration and technical illustration skills; full supporting files and copyright retained.
 
+- **[amflimited/threadfox-lite](https://github.com/amflimited/threadfox-lite)**: Source for `reddit-rules-first`.
 - **[annenkovlabs/dopamine-talk](https://github.com/annenkovlabs/dopamine-talk)**: Source for `dopamine-talk`.
 - **[anzy-renlab-ai/pronounce](https://github.com/anzy-renlab-ai/pronounce)**: Source for `pronounce-word`.
 - **[arla6ka/design.how](https://github.com/arla6ka/design.how)**: Source for `design-how-build-design-system`, `design-how-component-docs`, `design-how-design-system-boss`, `design-how-make-font`, `design-how-make-logo`, `design-how-make-motion`, `design-how-migrate-design-system`, `design-how-token-mapping`, `design-how-ui-review`.
@@ -694,11 +701,15 @@ Key source families include:
 - **[blockvectra/agent-quickstart](https://github.com/blockvectra/agent-quickstart)**: Source for `blockvectra-docs`.
 - **[boringmarketer/boring-marketing-skills](https://github.com/boringmarketer/boring-marketing-skills)**: Source for `boring-marketing-ads-incrementality-check`, `boring-marketing-ai-search`, `boring-marketing-audience-research`, `boring-marketing-brand-voice`, `boring-marketing-competitive-intel`, `boring-marketing-content-atomizer`, `boring-marketing-creative`, `boring-marketing-direct-response-copy`, `boring-marketing-email-sequences`, `boring-marketing-find-local-clients`, `boring-marketing-first-screen-check`, `boring-marketing-google-ads-tracking`, `boring-marketing-google-business-profile`, `boring-marketing-keyword-research`, `boring-marketing-landing-page`, `boring-marketing-lead-magnet`, `boring-marketing-local-seo-plan`, `boring-marketing-long-form-article`, `boring-marketing-meta-ads`, `boring-marketing-newsletter`, `boring-marketing-paid-ads`, `boring-marketing-performance-review`, `boring-marketing-pitch-the-fix`, `boring-marketing-positioning-angles`, `boring-marketing-programmatic-seo`, `boring-marketing-reviews`, `boring-marketing-seo-content`, `boring-marketing-service-area-pages`, `boring-marketing-site-audit`, `boring-marketing-social-content`, `boring-marketing-speed-to-lead`, `boring-marketing-start-here`.
 - **[bowmark-ai/skill](https://github.com/bowmark-ai/skill)**: Source for `bowmark`.
+- **[c2g-dev/city2graph](https://github.com/c2g-dev/city2graph)**: Source for `city2graph`.
 - **[cclank/lanshu-create-ai-presenter-video](https://github.com/cclank/lanshu-create-ai-presenter-video)**: Source for `lanshu-create-ai-presenter-video`.
 - **[cis2042/ux3-product-design-harness](https://github.com/cis2042/ux3-product-design-harness)**: Source for `product-design-harness`.
 - **[clagoss/claude-code-para-disenadores](https://github.com/clagoss/claude-code-para-disenadores)**: Source for `design-token-contrast`.
+- **[craftcamp1/mcp-config-guard](https://github.com/craftcamp1/mcp-config-guard)**: Source for `mcp-config-guard`.
+- **[dealport-hq/dealport](https://github.com/dealport-hq/dealport)**: Source for `dealport-us-company-filings`.
 - **[elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills)**: Source for `figma-designer`, `landing-page-design`.
 - **[eli-alvarado/us-watchlist-alerts](https://github.com/eli-alvarado/us-watchlist-alerts)**: Source for `us-watchlist-alerts`.
+- **[epistemedeus/x402-data-gateway-skills](https://github.com/epistemedeus/x402-data-gateway-skills)**: Source for `a2a-card-lint`, `acp-feed-lint`, `agent-storefront-lint`, `mcp-registry-lint`, `mcp-wire-check`, `webmcp-lint`, `x402-bazaar-check`, `x402-cors-and-tags-check`, `x402-wire-watch`.
 - **[gomarble-ai/marketing-agent](https://github.com/gomarble-ai/marketing-agent)**: Source for `creative-psychology-hooks`.
 - **[harshmaur/apify-facebook-ads-library-scraper](https://github.com/harshmaur/apify-facebook-ads-library-scraper)**: Source for `apify-facebook-ads-library-scraper`.
 - **[harshmaur/apify-linkedin-jobs-scraper](https://github.com/harshmaur/apify-linkedin-jobs-scraper)**: Source for `apify-linkedin-jobs-scraper`.
@@ -706,6 +717,7 @@ Key source families include:
 - **[harshmaur/apify-youtube-transcript-scraper](https://github.com/harshmaur/apify-youtube-transcript-scraper)**: Source for `apify-youtube-transcript-scraper`.
 - **[heydamir/unslop](https://github.com/heydamir/unslop)**: Source for `unslop-ui`.
 - **[heygen-com/hyperframes](https://github.com/heygen-com/hyperframes)**: Source for `figma`, `hyperframes`, `hyperframes-cli`, `hyperframes-registry`, `media-use`, `remotion-to-hyperframes`, `reverse-any-video`, `slideshow`.
+- **[heyvhuang/copybook-skills](https://github.com/heyvhuang/copybook-skills)**: Source for `optimize-react`.
 - **[igamingsychov/second-deposit-igaming](https://github.com/igamingsychov/second-deposit-igaming)**: Source for `second-deposit-igaming`.
 - **[igamingsychov/watch-igaming](https://github.com/igamingsychov/watch-igaming)**: Source for `watch-igaming`.
 - **[imuratalpay/ghost-cursor](https://github.com/imuratalpay/ghost-cursor)**: Source for `ghost-record`.
@@ -713,28 +725,38 @@ Key source families include:
 - **[jgsystemsconsulting/jgs-se-knowledge-packs](https://github.com/jgsystemsconsulting/jgs-se-knowledge-packs)**: Source for `requirements-writing`.
 - **[keviniscool-boy/onboard](https://github.com/keviniscool-boy/onboard)**: Source for `onboard`.
 - **[kevinmmiddleton/unpaid-intern](https://github.com/kevinmmiddleton/unpaid-intern)**: Source for `unpaid-intern`.
+- **[kirakila7/git-brief](https://github.com/kirakila7/git-brief)**: Source for `git-brief`.
+- **[ludditenoti-maker/nameio-plugin](https://github.com/ludditenoti-maker/nameio-plugin)**: Source for `nameio-ai-visibility`.
 - **[lydiatools/show-the-change](https://github.com/lydiatools/show-the-change)**: Source for `show-the-change`.
+- **[mariostosic0806/billing-watchdog](https://github.com/mariostosic0806/billing-watchdog)**: Source for `stripe-supabase-billing-guard`.
 - **[merabtinenadirb-png/no-free-work](https://github.com/merabtinenadirb-png/no-free-work)**: Source for `no-free-work`.
 - **[mksd0398/nitrogen](https://github.com/mksd0398/nitrogen)**: Source for `shopify-firebase-app`.
 - **[neurophant/punchtape](https://github.com/neurophant/punchtape)**: Source for `punchtape`.
+- **[neutral-stage/gmail-mcp-server](https://github.com/neutral-stage/gmail-mcp-server)**: Source for `email-crm-contact-scorer`, `email-deliverability-gate`, `gmail-privacy-shield`.
 - **[noamshorts22-prog/usage-engineer](https://github.com/noamshorts22-prog/usage-engineer)**: Source for `usage-engineer`.
 - **[paperandbeyond23-gif/restosignals-mcp](https://github.com/paperandbeyond23-gif/restosignals-mcp)**: Source for `restosignals`.
 - **[seankwon816/foragent-skills](https://github.com/seankwon816/foragent-skills)**: Source for `foragent-call`.
+- **[seankwon816/givagent-mcp](https://github.com/seankwon816/givagent-mcp)**: Source for `givagent`.
 - **[sequenzy/skills](https://github.com/sequenzy/skills)**: Source for `sequenzy-email-marketing`.
 - **[shivanshmehendiratta/groundsocial-skills](https://github.com/shivanshmehendiratta/groundsocial-skills)**: Source for `groundsocial-subreddit-research`.
+- **[stlin256/article-to-art](https://github.com/stlin256/article-to-art)**: Source for `a2a`.
 - **[sybil-solutions/glm-flash-lite](https://github.com/sybil-solutions/glm-flash-lite)**: Source for `sybil-glm53-offload-setup`.
 - **[sybil-solutions/inference-optimisation-skill](https://github.com/sybil-solutions/inference-optimisation-skill)**: Source for `sybil-inference-optimisation`.
 - **[sybil-solutions/local-studio](https://github.com/sybil-solutions/local-studio)**: Source for `effect-smol-ai-docs`, `effect-smol-bundle-analysis`, `effect-smol-changesets`, `effect-smol-ci-maintenance`, `effect-smol-dependency-maintenance`, `effect-smol-effect-development`, `effect-smol-jsdocs`, `effect-smol-migration-guidance`, `effect-smol-package-development`, `effect-smol-performance-analysis`, `effect-smol-test-development`, `effect-smol-vendored-assets`, `sybil-local-studio-contribution-triage`, `sybil-local-studio-test-t3-app`, `sybil-local-studio-test-t3-mobile`.
 - **[theguysaccount/syncbook-chatgpt](https://github.com/theguysaccount/syncbook-chatgpt)**: Source for `syncbook-discovery`.
+- **[tivrin/tivrin-claude-cursor-skills](https://github.com/tivrin/tivrin-claude-cursor-skills)**: Source for `tivrin-job-search`.
 - **[tobemagic/deepseek-harness-bluebook](https://github.com/tobemagic/deepseek-harness-bluebook)**: Source for `bluebook-writing`.
 - **[ukorvl/lightweight-charts-react-components](https://github.com/ukorvl/lightweight-charts-react-components)**: Source for `lightweight-charts-react-components`.
 - **[vercel-labs/vgpu](https://github.com/vercel-labs/vgpu)**: Source for `vercel-vgpu`.
+- **[vutantai95/vietqr-emv-python](https://github.com/vutantai95/vietqr-emv-python)**: Source for `vietqr-emv-offline`.
+- **[watchingyourback1/ai-video-pricing-index](https://github.com/watchingyourback1/ai-video-pricing-index)**: Source for `ai-video-pricing`.
 - **[wilu222/unpolish-ai-writing](https://github.com/wilu222/unpolish-ai-writing)**: Source for `unpolish-ai-writing`.
 - **[wu736139669/goal-instruction-writer](https://github.com/wu736139669/goal-instruction-writer)**: Source for `goal-instruction-writer`.
 - **[wyattau/memory-handoff-skill](https://github.com/wyattau/memory-handoff-skill)**: Source for `memory-handoff`.
 - **[yangzichao/mcp-server-overleaf](https://github.com/yangzichao/mcp-server-overleaf)**: Source for `overleaf-collaboration`.
 - **[yanniskiefer/harvey-specter](https://github.com/yanniskiefer/harvey-specter)**: Source for `harvey-specter`.
 - **[yashh1323/atelier-ui](https://github.com/yashh1323/atelier-ui)**: Source for `atelier-ui`.
+- **[yiios/llm-api-purity-check](https://github.com/yiios/llm-api-purity-check)**: Source for `llm-api-purity-check`.
 - **[zhulinsen/alphasift](https://github.com/zhulinsen/alphasift)**: Source for `alphasift`.
 
 </details>
@@ -749,6 +771,12 @@ Key source families include:
 
 ### Additional Sources
 
+- **[gmail-mcp-server](https://github.com/neutral-Stage/gmail-mcp-server)**: MIT upstream source for Gmail Privacy Shield, adapted to review a bounded set of redacted Gmail headers before any separately approved body read. Submitted by the upstream maintainer.
+- **[claude-watermark-rewrite](https://github.com/aidevelopers2/claude-watermark-rewrite-skill)**: MIT skill that sends Claude-written text to a non-Claude model for a rewrite, strips hidden characters, and reports how much of the wording changed. The rewrite step needs the user's own OpenRouter API key, billed by OpenRouter; the other two scripts run locally with Python only. It cannot verify that a watermark is gone. _Disclosure: added by the skill's author, who also runs a paid hosted version._
+- **[nodback](https://github.com/t1ll/nodback)**: MIT-licensed Claude Code skill and plugin that publishes a list of decisions as a claude.ai artifact with Approve, Change and Skip on every row, then reads the decisions back. Submitted by the upstream maintainer.
+- **[ThreadFox Lite](https://github.com/amflimited/threadfox-lite)**: MIT-licensed source for the Reddit rules-first skill, with optional read-only community and rules discovery.
+
+- **[Akii SEO & AI Search Optimizer](https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer)**: MIT-licensed Claude Code plugin that audits web pages, drafts structured data and checks internal links. Submitted by the Akii team.
 - **[Camera Prompt Quickcheck](https://github.com/287523023qq-hue/camera-prompt-quickcheck)** — MIT-licensed local linter for camera motion in AI video prompts, with an optional browser playground. Submitted by the upstream maintainer.
 
 - **[Product Metrics](https://github.com/product-metrics/skills)** — MIT skills for conversion tracking and profit-based advertising. The hosted OAuth MCP requires an account and some features require a subscription. Submitted by the Product Metrics team.
@@ -766,7 +794,19 @@ Key source families include:
 - **[ASOScan ASO Skills](https://github.com/ASOScan/aso-skills)**: 9 App Store Optimization skills plus a hosted MCP server (OAuth, `https://asoscan.com/mcp`) for keyword research and opportunities, rank history, competitor keywords, review insights and listing audits on the App Store and Google Play. aso-fundamentals and asoscan-setup work without an account; the data skills need an ASOScan API key. _Disclosure: added by the ASOScan team; ASOScan is a paid product with a 7-day free trial._
 - **[MCP Write Safety](https://github.com/isokron-ai/mcp-writecheck-action/tree/main/skills)**: Two Agent Skills for MCP tools that create, update or delete state: build rules for server authors and call rules for agents (conflicts, retries with idempotency keys, unknown outcomes, bulk writes), each tied to a requirement ID in the MCP Write-Safety Requirements (MWS 0.9). Apache-2.0. _Disclosure: added by the IsoKron team._
 - **[Find Similar Jobs](https://github.com/johnisanerd/claude-skill-find-similar-jobs)**: Agent skill that takes one job posting and returns about ten similar roles, each checked against the employer's own careers board (Ashby, Greenhouse, JazzHR, Workday, Oracle, iCIMS) and labeled open, likely closed, or aggregator only. Needs an Apify account and uses paid Actor runs. _Disclosure: added by the skill's author, who also maintains the Apify Actors it calls._
+- **[AI-Driven Dev](https://github.com/ai-driven-dev/framework)**: MIT. French open-source framework that standardizes AI coding workflows for high-quality code with fewer tokens on modern and legacy stacks. _Disclosure: added by the AI-Driven Dev maintainers._
+- **[Cinematic Shot Prompting](https://github.com/287523023qq-hue/cinematic-shot-prompting)**: Compiles narrative intent, storyboards, or reference frames into 7-slot camera-motion contracts and audits AI video camera prompts across 6 physical dimensions (start state, mechanism, path and tempo, subject lock, environment parallax, end state) for Kling, Runway, Sora, and Veo. MIT (`SKILL.md` in Simplified Chinese; English documentation). _Disclosure: submitted by the upstream maintainer (`287523023qq-hue`); optional paid Agensi Store listing links alongside the MIT-licensed GitHub repository._
+- **[Nano Banana Video Visuals](https://github.com/287523023qq-hue/nano-banana-visuals)**: Visual prompt-pack compiler for Gemini and Nano Banana Pro short-video workflows, generating style-locked video covers, storyboard keyframes, image-to-video first and last frames, character turnarounds, expression/pose sheets, props, and transparent cutouts. MIT (bilingual Chinese/English `SKILL.md` with English README). _Disclosure: submitted by the upstream maintainer (`287523023qq-hue`); optional paid Agensi Store listing links alongside the MIT-licensed GitHub repository._
+- **[Save Conversation](https://github.com/intellifor/save-conversation)**: MIT-licensed Agent Skill (Python 3.9+ stdlib and `git` only, zero external dependencies) that captures, scrubs secrets from, and distills coding agent sessions into linked, non-authoritative Markdown dialogue records and decision notes—with native local transcript extraction for Claude Code, Codex, and Antigravity plus a universal context-staged fallback for Cursor, Windsurf, Cline, and other harnesses. _Disclosure: submitted by the upstream maintainer (`intellifor`)._
 
+- **[AI UI Design Skills](https://github.com/CarGod/ai-ui-design-skills)**: MIT-licensed collection of 3 pure-Markdown Agent Skills (`anti-ai-slop-ui`, `ai-chat-ui-patterns`, `ui-polish-audit`) covering UI craft, concentric radii, AI chat UX, and pre-ship polish for Claude Code, Codex, and Cursor with React + Tailwind before/after examples. _Disclosure: submitted by the upstream maintainer (`CarGod`); optional interactive demos live at layq.dev._
+- **[Bello](https://github.com/Makson179/Bello/tree/main/plugins/bello)**: MIT-licensed Codex and Claude Code plugin with two skills, `bello-config-advisor`, which recommends a Bello setup for a task, and `bello-delegate`, which launches and monitors the run, for the Bello CLI coding harness with independently configured coder, supervisor, reviewer and adversary roles. Requires the Bello CLI (`pipx install bello`). _Disclosure: submitted by the upstream maintainer (`Makson179`)._
+- **[/call-me (CallMeMCP)](https://github.com/radres/call-me)**: MIT skill and plugin that let an agent ring or text your own iPhone or Android phone and take your spoken answer back as text. Needs the /call-me app, a paid auto-renewing subscription and the hosted service at https://callmemcp.com/mcp. The skill does not ask you to approve each call before dialing; your agent host's tool permissions apply. _Disclosure: submitted by the upstream maintainer (`radres`); the phone app and hosted service are paid and closed source._
+- **[Motion Graphics Skills (iart-ai/motion-skills)](https://github.com/iart-ai/motion-skills)**: MIT-licensed index of 19 installable packs of Agent Skills for making motion graphics, animation and video with a coding agent (kinetic typography, data-viz, explainers, short-form vertical video, lower thirds, GSAP/SVG/Lottie web motion, Three.js/WebGL, Manim and Remotion), each with a render-a-frame/screenshot/check verification loop. Packs install separately via `npx skills add iart-ai/<pack>`. _Disclosure: submitted by a member of the iart.ai team that maintains the repo._
+- [theluckystrike/cisa-kev-nvd-cve-vulnerability-mcp](https://github.com/theluckystrike/cisa-kev-nvd-cve-vulnerability-mcp) - MIT zero-key MCP server for live CISA Known Exploited Vulnerabilities and NIST NVD CVE triage ([hosted docs](https://mcpstamp.com/free-servers/cisa-kev-nvd-cve-vulnerability-mcp/)).
+- **[Idea Landscape](https://github.com/a47968207-hash/idea-landscape)**: MIT-licensed prior-art discovery, industry landscape research, and build-vs-buy decision Agent Skill (Python 3.8+ stdlib core, zero pip dependencies) for Claude Code, Codex, Cursor, Antigravity, and OpenCode—unbundling core goals from outdated buzzwords with `YYYY-MM` timestamps, pruning primary docs locally (`clean_fetch.py`), extracting verified UI demo screenshots, running optional isolated `@openai/codex-sdk` cross-audits with pre/post bias disclosure, and rendering paired plain-language Markdown + HTML briefs (`SKILL.md` in bilingual English/Simplified Chinese; English and Chinese READMEs). _Disclosure: submitted by the upstream maintainer (`a47968207-hash`); inspired by `mvanhorn/last30days-skill` (MIT)._
+- **[ai-agent-skills](https://github.com/ysskrishna/ai-agent-skills)**: MIT collection of 17 text-only thinking skills (pre-mortem, five whys, tradeoff analysis, first principles, systems thinking and more) for Claude Code, Codex, Cursor, Gemini CLI, OpenCode and other Agent Skills hosts. Each skill is a `SKILL.md` with a worked example; no scripts, accounts, connectors or network calls. _Disclosure: submitted by the upstream maintainer (`ysskrishna`)._
+- **[Giky API Visual Planner](https://github.com/shisan12323/giky-api-visual-planner)**: Creative planning skills that turn briefs into crop notes, storyboards or video shot plans and public-catalog cost estimates for approval. Actual media generation uses hosted authentication and prepaid credits. The public repository has no declared redistribution license. _Disclosure: submitted by a [Giky API](https://gikyapi.com/) maintainer._
 </details>
 
 Catalog dashboard search, filters, shortlist, and discovery were originally contributed by [@zinzied](https://github.com/zinzied) in [#1111](https://github.com/sickn33/agentic-awesome-skills/pull/1111), then repaired and integrated through [#1118](https://github.com/sickn33/agentic-awesome-skills/pull/1118) under the repository's fork-safety policy.
@@ -786,15 +826,15 @@ Contributors ranked by the number of commits.
 | # | Contributor | Commits |
 |---:|---|---:|
 | 1 | <a href="https://github.com/WHOISABHISHEKADHIKARI"><img src="https://github.com/WHOISABHISHEKADHIKARI.png?size=48" width="32" height="32" alt="" /></a> [@WHOISABHISHEKADHIKARI](https://github.com/WHOISABHISHEKADHIKARI) | 51 |
-| 2 | <a href="https://github.com/munir-abbasi"><img src="https://github.com/munir-abbasi.png?size=48" width="32" height="32" alt="" /></a> [@munir-abbasi](https://github.com/munir-abbasi) | 34 |
-| 3 | <a href="https://github.com/Mohammad-Faiz-Cloud-Engineer"><img src="https://github.com/Mohammad-Faiz-Cloud-Engineer.png?size=48" width="32" height="32" alt="" /></a> [@Mohammad-Faiz-Cloud-Engineer](https://github.com/Mohammad-Faiz-Cloud-Engineer) | 33 |
-| 4 | <a href="https://github.com/beatra-ai"><img src="https://github.com/beatra-ai.png?size=48" width="32" height="32" alt="" /></a> [@beatra-ai](https://github.com/beatra-ai) | 19 |
-| 5 | <a href="https://github.com/Prince-1652"><img src="https://github.com/Prince-1652.png?size=48" width="32" height="32" alt="" /></a> [@Prince-1652](https://github.com/Prince-1652) | 17 |
-| 6 | <a href="https://github.com/ssumanbiswas"><img src="https://github.com/ssumanbiswas.png?size=48" width="32" height="32" alt="" /></a> [@ssumanbiswas](https://github.com/ssumanbiswas) | 15 |
-| 7 | <a href="https://github.com/waynehamadi"><img src="https://github.com/waynehamadi.png?size=48" width="32" height="32" alt="" /></a> [@waynehamadi](https://github.com/waynehamadi) | 15 |
-| 8 | <a href="https://github.com/FrancoStino"><img src="https://github.com/FrancoStino.png?size=48" width="32" height="32" alt="" /></a> [@FrancoStino](https://github.com/FrancoStino) | 13 |
-| 9 | <a href="https://github.com/jhuang-tt"><img src="https://github.com/jhuang-tt.png?size=48" width="32" height="32" alt="" /></a> [@jhuang-tt](https://github.com/jhuang-tt) | 11 |
-| 10 | <a href="https://github.com/Champbreed"><img src="https://github.com/Champbreed.png?size=48" width="32" height="32" alt="" /></a> [@Champbreed](https://github.com/Champbreed) | 10 |
+| 2 | <a href="https://github.com/ShianMike"><img src="https://github.com/ShianMike.png?size=48" width="32" height="32" alt="" /></a> [@ShianMike](https://github.com/ShianMike) | 38 |
+| 3 | <a href="https://github.com/munir-abbasi"><img src="https://github.com/munir-abbasi.png?size=48" width="32" height="32" alt="" /></a> [@munir-abbasi](https://github.com/munir-abbasi) | 34 |
+| 4 | <a href="https://github.com/Mohammad-Faiz-Cloud-Engineer"><img src="https://github.com/Mohammad-Faiz-Cloud-Engineer.png?size=48" width="32" height="32" alt="" /></a> [@Mohammad-Faiz-Cloud-Engineer](https://github.com/Mohammad-Faiz-Cloud-Engineer) | 33 |
+| 5 | <a href="https://github.com/Koushik-Katkam"><img src="https://github.com/Koushik-Katkam.png?size=48" width="32" height="32" alt="" /></a> [@Koushik-Katkam](https://github.com/Koushik-Katkam) | 30 |
+| 6 | <a href="https://github.com/beatra-ai"><img src="https://github.com/beatra-ai.png?size=48" width="32" height="32" alt="" /></a> [@beatra-ai](https://github.com/beatra-ai) | 19 |
+| 7 | <a href="https://github.com/Prince-1652"><img src="https://github.com/Prince-1652.png?size=48" width="32" height="32" alt="" /></a> [@Prince-1652](https://github.com/Prince-1652) | 17 |
+| 8 | <a href="https://github.com/waynehamadi"><img src="https://github.com/waynehamadi.png?size=48" width="32" height="32" alt="" /></a> [@waynehamadi](https://github.com/waynehamadi) | 15 |
+| 9 | <a href="https://github.com/ssumanbiswas"><img src="https://github.com/ssumanbiswas.png?size=48" width="32" height="32" alt="" /></a> [@ssumanbiswas](https://github.com/ssumanbiswas) | 15 |
+| 10 | <a href="https://github.com/FrancoStino"><img src="https://github.com/FrancoStino.png?size=48" width="32" height="32" alt="" /></a> [@FrancoStino](https://github.com/FrancoStino) | 13 |
 
 </td>
 <td valign="top" width="50%">
@@ -809,12 +849,12 @@ Contributors ranked by the number of skills they added.
 | 2 | <a href="https://github.com/WHOISABHISHEKADHIKARI"><img src="https://github.com/WHOISABHISHEKADHIKARI.png?size=48" width="32" height="32" alt="" /></a> [@WHOISABHISHEKADHIKARI](https://github.com/WHOISABHISHEKADHIKARI) | 231 |
 | 3 | <a href="https://github.com/Prince-1652"><img src="https://github.com/Prince-1652.png?size=48" width="32" height="32" alt="" /></a> [@Prince-1652](https://github.com/Prince-1652) | 91 |
 | 4 | <a href="https://github.com/sohamganatra"><img src="https://github.com/sohamganatra.png?size=48" width="32" height="32" alt="" /></a> [@sohamganatra](https://github.com/sohamganatra) | 78 |
-| 5 | <a href="https://github.com/ProgramadorBrasil"><img src="https://github.com/ProgramadorBrasil.png?size=48" width="32" height="32" alt="" /></a> [@ProgramadorBrasil](https://github.com/ProgramadorBrasil) | 52 |
-| 6 | <a href="https://github.com/nikolasdehor"><img src="https://github.com/nikolasdehor.png?size=48" width="32" height="32" alt="" /></a> [@nikolasdehor](https://github.com/nikolasdehor) | 35 |
-| 7 | <a href="https://github.com/beatra-ai"><img src="https://github.com/beatra-ai.png?size=48" width="32" height="32" alt="" /></a> [@beatra-ai](https://github.com/beatra-ai) | 23 |
-| 8 | <a href="https://github.com/Ranjeet2063"><img src="https://github.com/Ranjeet2063.png?size=48" width="32" height="32" alt="" /></a> [@Ranjeet2063](https://github.com/Ranjeet2063) | 20 |
-| 9 | <a href="https://github.com/MMEHDI0606"><img src="https://github.com/MMEHDI0606.png?size=48" width="32" height="32" alt="" /></a> [@MMEHDI0606](https://github.com/MMEHDI0606) | 20 |
-| 10 | <a href="https://github.com/ShianMike"><img src="https://github.com/ShianMike.png?size=48" width="32" height="32" alt="" /></a> [@ShianMike](https://github.com/ShianMike) | 13 |
+| 5 | <a href="https://github.com/ProgramadorBrasil"><img src="https://github.com/ProgramadorBrasil.png?size=48" width="32" height="32" alt="" /></a> [@ProgramadorBrasil](https://github.com/ProgramadorBrasil) | 51 |
+| 6 | <a href="https://github.com/ShianMike"><img src="https://github.com/ShianMike.png?size=48" width="32" height="32" alt="" /></a> [@ShianMike](https://github.com/ShianMike) | 42 |
+| 7 | <a href="https://github.com/Koushik-Katkam"><img src="https://github.com/Koushik-Katkam.png?size=48" width="32" height="32" alt="" /></a> [@Koushik-Katkam](https://github.com/Koushik-Katkam) | 38 |
+| 8 | <a href="https://github.com/nikolasdehor"><img src="https://github.com/nikolasdehor.png?size=48" width="32" height="32" alt="" /></a> [@nikolasdehor](https://github.com/nikolasdehor) | 35 |
+| 9 | <a href="https://github.com/beatra-ai"><img src="https://github.com/beatra-ai.png?size=48" width="32" height="32" alt="" /></a> [@beatra-ai](https://github.com/beatra-ai) | 23 |
+| 10 | <a href="https://github.com/Ranjeet2063"><img src="https://github.com/Ranjeet2063.png?size=48" width="32" height="32" alt="" /></a> [@Ranjeet2063](https://github.com/Ranjeet2063) | 20 |
 
 </td>
 </tr>
@@ -837,6 +877,11 @@ We officially thank the following contributors for their help in making this rep
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=sickn33/agentic-awesome-skills&amp;type=rank&amp;theme=dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=sickn33/agentic-awesome-skills&amp;type=rank" />
     <img alt="Agentic Awesome Skills global rank on Star History" src="https://api.star-history.com/badge?repo=sickn33/agentic-awesome-skills&amp;type=rank" />
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/badge?repo=sickn33/agentic-awesome-skills&amp;type=trending&amp;theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=sickn33/agentic-awesome-skills&amp;type=trending" />
+    <img alt="Agentic Awesome Skills on GitHub Trending" src="https://api.star-history.com/badge?repo=sickn33/agentic-awesome-skills&amp;type=trending" />
   </picture>
 </a>
 

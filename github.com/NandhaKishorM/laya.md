@@ -8,6 +8,8 @@
 <p align="center"><b>Typed decisions for agents and workflows, in one forward pass, on your own machine.</b><br/>
 Text, images, audio and video. 73k tokens of context. Calibrated probabilities, and an honest "I should not decide".</p>
 
+<p align="center">From <a href="https://embedding.in">Embedding Space</a>, an AI lab for the world: pushing AI toward accelerated learning, with calibrated decision engines and alignment.</p>
+
 <p align="center">
   <a href="https://pypi.org/project/laya/"><img src="https://img.shields.io/pypi/v/laya.svg" alt="PyPI version" /></a>
   <a href="https://opensource.org/licenses/Apache-2.0"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="License: Apache 2.0" /></a>
@@ -93,8 +95,6 @@ The input is placed as a particle in a small decision space where every candidat
 
 <sub>Under the hood the new engine comes from [vegaml](https://github.com/NandhaKishorM/vegaml), installed with laya. For the classic encoder, name it (`laya.Agent("convaiinnovations/laya")`) or pass `vegaml=False`.</sub>
 
-> **[Studio, from Embedding Space](https://studio.embedding.in)** builds the starting set for your questions and runs it for you.
-
 **Multilingual, non-autoregressive System 1 decision engine.** Typed decisions over 100+ languages in a single forward pass — 33 ms — trained with reinforcement learning against strictly proper scoring rules (RLCD), with a router that picks the right checkpoint per request.
 
 ## Quickstart
@@ -113,7 +113,7 @@ agent = laya.Agent()   # the new engine with a 0.8B reader, the default since 0.
 #   laya.Agent(vegaml="./my-reader/")                      # a local dir from VegaAgent.attach(...), your own LLM ported in
 #   laya.Agent(vegaml=True, backbone="Qwen/Qwen3.5-0.8B")  # name the reader weights explicitly, e.g. a mirror
 # Naming one of laya's own encoders loads it instead (or pass vegaml=False):
-#   laya.Agent("convaiinnovations/laya")                   # English, 33 ms on a T4
+#   laya.Agent("convaiinnovations/laya")                   # English, 39.5 ms on a T4
 #   laya.Agent("convaiinnovations/laya-multilingual")      # 100+ languages, up to 8,192 tokens with max_len=8192
 #   laya.Agent("convaiinnovations/laya-typed-decisions")   # fine-tuned for the typed-decisions workflows
 
@@ -153,7 +153,7 @@ out = router.predict("मुझसे मार्च में दो बार
 print(out["routing"]["model"])   # vega: non-English goes to the reader
 ```
 
-The rule, in order: an image or audio goes to vega; text longer than the fast model's context goes to vega; non-English or non-Latin text goes to vega; a question with a fitted head goes to vega; everything else goes to the encoder. `model="vega"` or `model="fast"` forces one.
+The rule, in order: an image, audio or video goes to vega; a `Router` with no fast model attached sends everything to vega; text longer than the fast model's context goes to vega; non-English or non-Latin text goes to vega; a question with a fitted head goes to vega; everything else goes to the encoder. `model="vega"` or `model="fast"` forces one, except that `model="fast"` with an image, audio or video raises `ValueError`.
 
 **Images, speech, video, long documents.** The questions and the answer shape do not change with the input:
 
@@ -304,28 +304,28 @@ How to do it, on Kaggle or on Apple Silicon: [Fine-Tuning](#fine-tuning).
 
 **[nandhakishorm.github.io/laya](https://nandhakishorm.github.io/laya/)**: guides for [prediction hooks](https://nandhakishorm.github.io/laya/hooks/), [schema-driven decisions](https://nandhakishorm.github.io/laya/structured/), [Docker](https://nandhakishorm.github.io/laya/docker/) and [LangChain and LangGraph](https://nandhakishorm.github.io/laya/langchain/), plus a full [API reference](https://nandhakishorm.github.io/laya/reference/).
 
+## What's new in 0.5.12
+
+- One line at the top of the README, the model cards and the PyPI page on the lab behind laya, Embedding Space, with a link to [embedding.in](https://embedding.in). No code changes.
+
+## What's new in 0.5.11
+
+* **`laya.load` refuses options it used to drop in silence**: PyTorch-only options with
+  `backend="onnx"` (#1615), `onnx_path` without `backend="onnx"` (#1616) and classic-encoder options
+  on the vega path (#1619) now raise `ValueError`. The compile options keep `load` on the classic
+  encoder (#1611), and vega gets `hooks_raise`, `hooks_concurrent` and `hooks_timeout` (#1610).
+* **Schema answers stay inside the schema**: a `score` level outside the field, or an answer object
+  without the keys its field reads, is left out instead of projected (#1567, #1568).
+* **`ONNXAgent`** works in a `with` block (#1617) and checks its temperatures and option layout at
+  load (#1569, #1614). Checkpoint configs saved with a UTF-8 BOM load (#1612).
+* **`verify/checkpoints.py`** checks every file a checkpoint needs, not only the weights (#1578).
+* **TypeScript and Java match Python** on rounding (#1580-#1582), the confidence gate (#1556),
+  calibration files (#1557) and out-of-field choices (#1559), plus 23 documentation corrections.
+
 ## What's new in 0.5.7
 
 * Three helpers that loaded a separate package are removed, and laya now needs vegaml 0.20 or later.
   Nothing else changes.
-
-## What's new in 0.5.6
-
-* **Schema answers stay inside the schema** (#1544): a `choice` answer that matches none of a field's
-  options is left out instead of passed through, and booleans are labelled `true`/`false`, the way the
-  TypeScript port already did.
-* **`laya-serve` warns at startup** when it listens beyond loopback with no `LAYA_API_KEY` set (#1542).
-* **TypeScript port matches Python** on pydantic `Enum` fields (#1531), `ctx.skip()` counts (#1532),
-  `onEvict` from `Router.unload` (#1533), lists of predict hooks (#1534) and `withHooks` cleanup (#1540).
-* **Rust:** a caller can pass its own ONNX Runtime environment (#1539). **C++:** ONNX Runtime 1.30.0
-  now comes from Microsoft's NuGet package, checked by SHA-512 (#1541).
-* **Research:** vega's accuracy against where the evidence sits in a long document (#1538).
-
-From 0.5.5: the paper is cited at the top of this README
-([doi:10.20944/preprints202611.0781.v1](https://doi.org/10.20944/preprints202611.0781.v1)).
-
-From 0.5.3: a choice label comes back exactly as you wrote it on the new engine (#1519), and short
-unaccented Spanish and Portuguese route to the multilingual checkpoint (#1526).
 
 ## Where to go next
 
@@ -1283,7 +1283,7 @@ else:
     route_automatically(ans["choice"])
 ```
 
-The threshold reads `answer_confidence` (`max(p)`) — the field temperature scaling fits, and the one the calibration figures describe — never the entropy `confidence`, which is normalised by the option count. It is not, however, a quantity that means the same thing at every option count. On the committed T4 run (`research/results/t4_colab_benchmark.json`, mean of `max(p)` over each suite's questions), `laya` averages **0.7677** on 3-option XNLI against **0.9659** on 20-option MASSIVE intent, while `laya-multilingual` runs the other way — **0.9152** against **0.8055**. Same field, same run, opposite ordering between the two checkpoints: one flat cutoff abstains at a different accuracy target for every question shape, and neither checkpoint's direction is a rule to extrapolate.
+The threshold reads `answer_confidence` (`max(p)`) — the field temperature scaling fits, and the one the calibration figures describe — falling back to the entropy `confidence`, which is normalised by the option count, only when an answer carries no `answer_confidence`. It is not, however, a quantity that means the same thing at every option count. On the committed T4 run (`research/results/t4_colab_benchmark.json`, mean of `max(p)` over each suite's questions), `laya` averages **0.7677** on 3-option XNLI against **0.9659** on 20-option MASSIVE intent, while `laya-multilingual` runs the other way — **0.9152** against **0.8055**. Same field, same run, opposite ordering between the two checkpoints: one flat cutoff abstains at a different accuracy target for every question shape, and neither checkpoint's direction is a rule to extrapolate.
 
 That is why `min_confidence` also accepts a per-bucket map (#394). These are illustrative cuts — fit them, as below:
 

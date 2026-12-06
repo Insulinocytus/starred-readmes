@@ -1,7 +1,7 @@
 # antidote
 
 [![MIT License](https://img.shields.io/badge/license-MIT-007EC7.svg)](/LICENSE)
-![version](https://img.shields.io/badge/version-v2.3.0-df5e88)
+![version](https://img.shields.io/badge/version-v2.4.0-df5e88)
 
 <a title="GetAntidote"
    href="https://antidote.sh"
@@ -26,8 +26,8 @@ Bundles (aka: Zsh plugins) are stored in a file typically called `.zsh_plugins.t
 
 ```zsh
 # .zsh_plugins.txt
-rupa/z              # some bash plugins work too
-sindresorhus/pure   # enhance your prompt
+rupa/z                 # some bash plugins work too
+romkatv/powerlevel10k  # enhance your prompt
 
 # you can even use Oh My Zsh plugins
 getantidote/use-omz
@@ -58,6 +58,8 @@ Feel free to incorporate code or plugins from it into your own dotfiles, or you 
 it to get started building your own Zsh config from scratch driven by antidote.
 
 ## Installation
+
+antidote requires zsh 5.4.2+ and git 2.29+. For older git, use antidote 2.3.
 
 ### Install with git
 

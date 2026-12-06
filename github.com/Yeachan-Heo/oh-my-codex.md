@@ -73,8 +73,6 @@ Choose one install path. If Codex CLI is already installed (Homebrew, npm, or an
 ```bash
 codex --version
 npm install -g oh-my-codex
-# from the git project you want Codex to edit; choose a task-specific name
-omx --worktree=feat/task --madmax --xhigh
 ```
 
 If you do not have Codex CLI yet and want npm to manage it:
@@ -107,7 +105,7 @@ Choose the setup scope deliberately:
 
 **Codex plugin install note:** this repo also ships an official Codex plugin layout at `plugins/oh-my-codex` with marketplace metadata in `.agents/plugins/marketplace.json`. That plugin bundles the mirrored skill surface plus plugin-scoped companion metadata for official Codex lifecycle hooks, optional MCP compatibility servers, and apps. It is still **not** a replacement for the global `oh-my-codex` CLI plus scoped setup: plugin-scoped hooks launch the installed `omx` CLI, and both setup modes normally install setup-owned native agent TOMLs for `agent_type` routing. In either mode, `omx setup --disable-hooks` disables OMX-owned hook registrations and related enablement, then returns before normal asset installation, configuration, `AGENTS.md`, HUD, and state setup. Legacy mode also installs prompt and skill copies. Plugin mode uses plugin discovery for bundled skills, archives/removes legacy OMX-managed prompt copies, and removes stale generated/non-installable native-agent files. Plugin setup without `--force` preserves user-authored or ambiguous role files, except that disabling Team (`--disable-team` or persisted `teamMode: "disabled"`) backs up and removes `team-executor.toml` regardless of ownership. See [Plugin bundle SSOT](docs/plugin-bundle-ssot.md) for these ownership rules. Plugin mode still needs a persistent scope `AGENTS.md` (`~/.codex/AGENTS.md` for user setup or `./AGENTS.md` for project setup) as the durable orchestration guidance layer; session-scoped AGENTS files only compose that durable guidance with runtime overlays and are not a replacement.
 
-Then work normally inside Codex:
+After setup, follow [A good first session](#a-good-first-session) to verify the installation and launch OMX. Then work normally inside Codex:
 
 ```text
 # Durable objective/checkpoints for a long task:
@@ -118,8 +116,6 @@ $ralplan "approve the auth plan and review tradeoffs"
 $ultragoal "turn the approved plan into durable Codex goals"
 ```
 
-That is the main path.
-Before you treat the runtime as ready, run the quick-start smoke test below: `omx doctor` verifies the install shape, while `omx exec` proves the active Codex runtime can actually authenticate and complete a model call from the current environment.
 Start OMX strongly, clarify first when needed, approve the plan, then use `$ultragoal` as the default durable completion wrapper. Use `$team` inside that execution path only when a specific Ultragoal story needs coordinated parallel work.
 
 ## What OMX is for
@@ -146,7 +142,9 @@ If you want plain Codex with no extra workflow layer, you probably do not need O
 
 ### A good first session
 
-After install, check both boundaries:
+After installation and [scoped setup](#recommended-default-flow), run these checks from the shell and project directory where you will launch OMX.
+
+For project-scope setup, clear any explicit `CODEX_HOME` in the launch shell before these checks. Doctor inspects the project's `.codex`, while `omx exec` and `omx` honor a nonempty override. If you use a custom home intentionally, [check the assets in that launch profile](./docs/troubleshooting.md#install-success-vs-real-execution-success).
 
 ```bash
 omx doctor
@@ -156,17 +154,18 @@ omx exec --skip-git-repo-check -C . "Reply with exactly OMX-EXEC-OK"
 
 `omx doctor` catches missing OMX files, hooks, and runtime prerequisites. The real smoke test catches auth, profile, and provider/base-URL problems that only appear when Codex performs an actual request.
 
-Launch OMX the recommended way from a git project:
+Launch OMX from the directory you just verified:
 
 ```bash
-omx --worktree=feat/task --madmax --xhigh
+omx
 ```
 
-On macOS/Linux interactive terminals with `tmux` available, this starts the
-leader in OMX-managed detached tmux by default so the HUD/runtime panes can be
-created and recovered. `--worktree` also moves the launch into a separate git
-checkout, which is the safer default when using `--madmax`. Replace
-`feat/task` with a branch-like name for the task.
+For project-scope setup in a separate worktree, create or enter the target
+worktree first. Run project setup and the checks above there, then run `omx`
+from that worktree. A newly created launch worktree starts from committed Git
+files, so local setup files such as an uncommitted `AGENTS.md` or generated
+`.codex/hooks.json` may be absent. See [Madmax and worktree launch safety](#madmax-and-worktree-launch-safety)
+for optional launch flags.
 
 ### Concurrent standard conversations
 
@@ -204,8 +203,9 @@ sandbox guardrails, so only use it in trusted repositories and environments.
 `--high` and `--xhigh` are shorthand for `-c model_reasoning_effort="high|xhigh"`; a normal strong session is `omx --madmax --xhigh` (or `omx --worktree=feat/task --madmax --xhigh` from a git project).
 
 When you use `--madmax` from a git repository, prefer a worktree launch instead
-of running directly in the current checkout. For repeatable or concurrent work,
-use a named worktree:
+of running directly in the current checkout. For project-scope setup, prepare
+and verify the target worktree as described in [A good first session](#a-good-first-session).
+For repeatable or concurrent work with user-scope setup, use a named worktree:
 
 ```bash
 omx --worktree=feature/auth --madmax --xhigh
@@ -308,15 +308,17 @@ It adds a better working layer around it:
 - **OMX skills** make common workflows reusable
 - **`.omx/`** stores plans, logs, memory, and runtime state
 
+**Standing directives** live in `.omx/project-memory.json`: `omx project-memory add-directive --input '{"directive":"...","priority":"high","ttl":"1d"}' --json` (or `expires_at` as an ISO time), `list-directives`, and `remove-directive --input '{"id":"dir-xxxxxxxx"}' --json`. Expired directives are ignored and pruned on the next write. Active `high` directives (newest first, capped by count and characters, ids cited) are injected by the AGENTS overlay (own section) and native SessionStart (which skips ones the overlay already carries), and re-read for every team task assignment. `remove-directive <id>` also accepts the id positionally. Limits: 2000 characters each, 50 active.
+
 Most users should think of OMX as **better task routing + better workflow + better runtime**, not as a command surface to operate manually all day.
 
 ## Start here if you are new
 
 1. If Codex CLI already exists, verify it with `codex --version` and install or update OMX with `npm install -g oh-my-codex`; otherwise install `@openai/codex` separately first if you want npm to manage Codex
 2. After install or real OMX version bumps, run `omx setup --scope project --merge-agents` from the target git project or `omx setup --scope user` for user-level Codex setup, or use `omx update` when you also want npm to check for and install the latest build before refreshing setup
-3. Run `omx doctor`
+3. Run `omx doctor` after the [project-scope `CODEX_HOME` check](#a-good-first-session), when applicable
 4. Run a real execution smoke test: `codex login status` and `omx exec --skip-git-repo-check -C . "Reply with exactly OMX-EXEC-OK"`
-5. Launch with a named worktree from a git repo, for example `omx --worktree=feat/task --madmax --xhigh`; if you run concurrent `--madmax` sessions, use distinct named worktrees such as `--worktree=feature/auth`
+5. Run `omx` in the verified directory. If using project-scope setup in a separate worktree, [prepare and verify that worktree first](#a-good-first-session).
 6. Use `$deep-interview "..."` when the request or boundaries are still unclear
 7. Use `$ralplan "..."` to approve the plan and review tradeoffs
 8. Use `$ultragoal` or `$team` when the task needs durable or parallel execution; add `/goal` when durable objective/checkpoint structure should be explicit
@@ -348,6 +350,25 @@ Inside an Ultragoal story, use `$team` only when that story benefits from coordi
 ## Advanced / operator surfaces
 
 These are useful, but they are not the main onboarding path.
+
+### Session supervision
+
+Supervision inspects all discovered active OMX sessions, including sessions in
+other projects. When there are findings, Codex analysis receives the problem
+description, finding evidence, and a diagnostic summary by default. Evidence can
+include command lines and hook-log excerpts. Each analysis lane receives session
+IDs, working directories, workflow status, and friction details from all
+inspected sessions, along with sampled OMX and HUD process IDs, types, CPU use,
+and memory use. Use `omx supervision --no-analyze "<problem>"` to skip model
+analysis. GitHub still receives finding fingerprints for duplicate lookup.
+
+Keep terminal output and the files under `.omx/supervision/` local. With
+`--file`, supervision can publish eligible P0/P1 issues to the public OMX
+repository without prompting for draft review. It generates a fresh issue body
+from the problem description, finding evidence, session metadata, and any
+analysis output. Automatic filing ignores edits to saved drafts. To review and
+redact an issue before sharing, run without `--file`, edit the relevant file in
+`drafts/`, and submit it manually. See `omx supervision --help` for options.
 
 ### Mission queue runner
 
