@@ -4,9 +4,9 @@
 
 # img2threejs
 
-**Rebuild the object in a reference image as a code-only, procedural Three.js model.**
+**Turn a reference image into a textured, realistic 3D model (GLB).**
 
-Quality-gated, animation-ready, and deliberately token-efficient — reconstruction-by-code, not photogrammetry, mesh extraction, or downloaded art packs.
+An image-to-3D generator makes the mesh and PBR textures, Blender cleans and renders it, and the host model reviews likeness to your reference. Jev is optional. Without a configured generator, the default is procedural, code-only Three.js; select it explicitly with `--profile procedural-*`.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-2.0.1-green.svg)](CHANGELOG.md)
@@ -40,11 +40,14 @@ Quality-gated, animation-ready, and deliberately token-efficient — reconstruct
 
 </div>
 
-*Reference images reconstructed in code as animation-ready Three.js models, running live in the browser.*
+> **Textured path.** Requires a Tripo MCP account (paid per generation), a bpy runtime from
+> `img2 provision` (`IMG2_CHARACTER_BPY_PYTHON` / `IMG2_BLENDER_PYTHON`), and user attestation for
+> review by the named host model (`model:<id>`, not Jev). See [docs/TEXTURED.md](docs/TEXTURED.md). The gallery below shows
+> **procedural** opt-in: reference images reconstructed in code as animation-ready Three.js models, running live in the browser.
 
 ### [→ Open the Live Demo Gallery](https://img2threejs.io/)
 
-Every model in the gallery is generated code, running in your browser. No mesh files, no downloads.
+Every model in this gallery is procedural: generated code, running in your browser, no mesh files.
 
 ---
 
@@ -130,10 +133,11 @@ update and uninstall, other agents such as Cursor).
 **Already installed?** Update with the row that matches your install in
 [`docs/INSTALL.md` §4](docs/INSTALL.md#4-update-an-existing-install).
 
-### 2. Install the plugin harness, if needed
+### 2. Install the plugin harness
 
-Skip this unless you need a plugin from the table below. Plugins come from a separate CLI, the
-`img2` harness (`~/.img2`); install it once:
+The default install selects character, cs2, interior and pixi2d; Jev is opt-in.
+An explicit subset is allowed; a missing domain must not silently become generic.
+Plugins use the separate `img2` harness (`~/.img2`); bootstrap it once:
 
 ```bash
 npx --yes @img2threejs/img2@latest install --yes
@@ -143,9 +147,9 @@ npx --yes @img2threejs/img2@latest plugins       # the live catalog
 It links an `img2` command if `~/.local/bin`, `/opt/homebrew/bin` or `/usr/local/bin` is on your
 `PATH`; otherwise use the `npx --yes @img2threejs/img2@latest` form, or
 `alias img2='npx --yes @img2threejs/img2@latest'`. What it changes on your machine:
-[`docs/INSTALL.md` §3](docs/INSTALL.md#3-add-a-plugin-only-if-you-need-one).
+[`docs/INSTALL.md` §3](docs/INSTALL.md#3-required-plugins-and-runtime-preflight).
 
-### 3. Choose plugins — do not install everything by default
+### 3. Plugin selection and readiness
 
 <!-- plugins:start -->
 | Plugin / source README | Adds | Access | Install after harness setup |
@@ -159,7 +163,21 @@ It links an `img2` command if `~/.local/bin`, `/opt/homebrew/bin` or `/usr/local
 
 The table above is generated from the live catalog (`scripts/ci/plugin_table.py`); list all
 plugins with `img2 plugins`. Open each plugin's linked README for its input requirements,
-dependencies and tool setup. Example (the `cs2` plugin; substitute any catalog id):
+dependencies and tool setup.
+
+The catalog includes optional extras; the routed set is pinned separately in the
+harness's `plugins.lock.json`. Provisioning records an explicit subset (default character, cs2,
+interior and pixi2d) in `$IMG2_HOME/runtime/selectors.json`. Run `python3 forge/preflight.py`
+from this checkout before routing: default host-model preflight requires selected domain plugins
+at their pins and resolved route dependencies, without probing Jev even in older all-five selections.
+Jev is not required for host routing or likeness review. Only `python3 forge/preflight.py --decider jev`
+requires pinned Jev and usable auth. Unselected capabilities say `not installed by choice`.
+Older published installers may still install only the skill; bundled install/repair integration
+is not supplied by this core check. See [§3](docs/INSTALL.md#3-required-plugins-and-runtime-preflight).
+The isolated [E2E runner](docs/E2E.md) accepts object roles and typed observations for room
+routing; interior requires `interior-bpy>=4.3` through trusted `IMG2_BLENDER_PYTHON`, not a separate Blender CLI.
+
+Manual registry inspection example (not a complete default installation):
 
 ```bash
 img2 add cs2 --yes
@@ -177,9 +195,66 @@ downgrades. The base skill is not a plugin: **do not use `img2 add` to install t
 **Private `environment` plugin:** needs a GitHub account with access to its repository and working
 Git credentials. The public [`img2-environment`](https://www.npmjs.com/package/img2-environment)
 installer can bootstrap the harness but does not grant that access. Hermes users link each plugin
-by hand ([`docs/INSTALL.md` §3](docs/INSTALL.md#3-add-a-plugin-only-if-you-need-one)). Why a run
+by hand ([`docs/INSTALL.md` §3](docs/INSTALL.md#3-required-plugins-and-runtime-preflight)). Why a run
 cannot see an installed plugin, and how plugins reach the pipeline: [`docs/PLUGINS.md`](docs/PLUGINS.md).
 To write a plugin, follow [WRITING_A_PLUGIN.md](https://github.com/img2threejs/img2/blob/main/docs/WRITING_A_PLUGIN.md).
+
+**Routed integration: routing only.** Read [`grimoire/intake/routing.md`](grimoire/intake/routing.md)
+before routing or creating children. Decide an eligible owner, then optionally initialize pending
+child states with independently approved harness pins. Neither result builds or accepts anything.
+Ordinary `forge/route.py` uses `--decider model` (default), with no Jev installation, login or TTY
+requirement. Missing answers return `questions-ready` and a `questionsRef`; read the bound images,
+answer with the current host model, then resume using accumulated `--model-answers`. The local
+`authorizationId` binds this routing request only, not build/review/repair or delivery authority.
+`--model-id` defaults to the logical selector `host-agent`; it is not a verified provider identity.
+Explicit `--decider jev` still requires pinned Jev and the user's image-disclosure and paid-call
+consent for routing. Integrated build strategy, review, repair and completion are unavailable
+for everyone in this release, including with explicit Jev or caller-supplied policy. No production
+lifecycle policy ships; do not request login to unlock these commands.
+
+Host usage: `0/0` means unavailable or unverified, not measured zero. Positive counts are
+self-reported. CLI receipt displays and exports are not measured charges; `--token-budget` limits
+supplied counters, not host spend. `--require-enforceable-spend-cap` refuses before routing.
+The v1 per-decision limit remains 64,000 tokens: the 227,239-token dragon case still overruns it.
+See [deciders](grimoire/intake/routing.md#51-explicit-no-account-routing-decider).
+
+| Plugin | Adds | Output kind | Reached when |
+|---|---|---|---|
+| `interior` | One enclosed metric Blender room, PBR/export and composition handoff | `3d-scene` | one enclosed `scene-container`; native geometry, material/part captures and semantic review remain separate gates |
+| `character` | Rigged characters with frozen-pose parity and blocking rig gates | `rigged-3d` | explicit rig intent and actual per-child approved runtime/rig evidence; a narrow live probe is not blanket qualification |
+| `cs2` | CS2 skin spec augmentation inside a base child | `spec-augmentation`, ending as a `3d-object` | authoritative source/classification approval plus mechanical and semantic terminal gates |
+| `pixi2d` | Editable artwork in an existing PixiJS host | `2d-scene` | explicitly `--expected-output 2d`; never a downgrade from 3D |
+| `jev` | Optional image-aware routing advice | none; advice only | explicit login and per-run four-purpose disclosure/paid-call consent |
+
+`interior`, `pixi2d` and `jev` are absent from the generated catalog table above: confirm local
+availability with `img2 plugins` and `img2 doctor`; routing installs nothing. Only if the user
+chooses Jev, the **user**, not the agent, runs:
+
+```bash
+img2-jev login
+img2-jev consent authorize-decisions --workspace WS --run-id RUN --token-budget N \
+  --accept-image-disclosure --accept-paid-calls
+```
+
+Never paste a key into chat. Missing consent suspends explicit Jev routing; an authenticated
+decline is distinct from an outage. Neither permits disclosure to another recipient.
+`--fallback-command` and `--fallback-sha256` are refused before any executable fallback work;
+the standalone OMP fallback adapter also refuses.
+
+CS2 0.3.0 uses a paired, incompatible `--terminal-request` gate ABI. Core binds an immutable
+per-run descriptor into the authenticated review; the global locator is discovery only.
+`forge/cs2_evidence.py prepare|consult` returns `routing-only` before policy loading or capture.
+The retained [CS2 evidence protocol](docs/PLUGINS.md#cs2-run-request-protocol) is not a supported
+CLI workflow or a terminal acceptance path in this release.
+
+Observed evidence is narrow: actual Chrome scene placement/composition/measurement and CS2
+capture/replay fixtures, a bpy interior geometry audit with four views, 925 character pose vertex
+comparisons, and Pixi authority/replay probes. Synthetic self-reference does not prove identity or
+artwork quality. No held-out real-image/expert qualification, renewed live Jev delivery or release
+acceptance is claimed. Initialized children and completed child rows remain progress; composition
+and independent scene acceptance are separate. Commands, exact trust boundaries and integration
+status: [`grimoire/intake/routing.md`](grimoire/intake/routing.md); plugin-side contract:
+[`docs/PLUGINS.md`](docs/PLUGINS.md#routed-plugins-and-the-advisory-boundary).
 
 ### 4. Run a reconstruction in your agent
 
@@ -210,7 +285,7 @@ by pass, and reviews rendered comparisons. Installation alone does none of that.
 For a multi-session reconstruction, run these from the skill root:
 
 ```bash
-python3 forge/state.py init --reference <image> --profile character --spec object-sculpt-spec.json
+python3 forge/state.py init --reference <image> --profile procedural-character --spec object-sculpt-spec.json
 python3 forge/next.py --state .img2threejs/state.json
 ```
 
@@ -319,6 +394,9 @@ The net effect: you still get a faithful 3D model from an image, but the expensi
 
 | Script | Role |
 | --- | --- |
+| `route.py` | Route eligible owners and initialize pending children; refuses `--complete-child`. |
+| `decision.py` | Integrated strategy, review and repair commands refuse in the routing-only release. |
+| `terminal.py` | Integrated `prepare` and `consult` refuse in the routing-only release. |
 | `stage1_intake/probe_image.py` | Image metadata and obvious technical issues (not a visual check). |
 | `stage2_spec/new_pre_spec_assessment.py` | Classify the object, score complexity, emit a quality contract. |
 | `stage2_spec/new_sculpt_spec.py` | Author the ObjectSculptSpec from the assessment. |
@@ -352,6 +430,33 @@ The net effect: you still get a faithful 3D model from an image, but the expensi
 | `_shared/pipeline_routing.py` | Fail-closed weapon/character routing; low confidence resolves to `request-input`. |
 
 This is a curated selection — `forge/` holds around ninety modules. The executable reference with every flag is [`grimoire/scripts.md`](grimoire/scripts.md), and the gate-by-gate contract is [`grimoire/review/gates_reference.md`](grimoire/review/gates_reference.md). The rest of `grimoire/` holds the rubrics each gate applies (validation, pre-spec assessment, procedural patterns, material and lighting realism, attachment correctness, action-ready models, self-correction).
+
+### Routed entrypoints (routing only)
+
+Run from the base checkout. `WS` is the parent workspace. Interior/native 3D uses the object
+proposals and intent; Pixi requires explicit 2D:
+
+```bash
+python3 forge/route.py --workspace WS --run-id RUN --image ref.png --objects objects.json --explicit-route interior
+python3 forge/route.py --workspace WS --run-id RUN --image ref.png --objects objects.json --explicit-route base:generic
+python3 forge/route.py --workspace WS --run-id RUN --image ref.png --expected-output 2d --explicit-route pixi2d
+```
+
+Child creation additionally needs the independently approved harness pins. Resume with real,
+accumulated host answers before requesting pending child states:
+
+```bash
+# Independently approved canonical paths and digests, never workspace-supplied approvals.
+PINS=(--harness-root R --harness-sha COMMIT --harness-executable R/bin/img2.mjs --harness-sha256 HEX)
+python3 forge/route.py --workspace WS --run-id RUN --image ref.png --objects objects.json \
+  --model-answers answers.json --create-children "${PINS[@]}"
+```
+
+`decision.py`, `terminal.py`, `cs2_evidence.py` and `route.py --complete-child` return exit 3
+with `status: unsupported` and `reasonCode: routing-only`, even through `img2 core-run` with
+policy flags. Run `forge/next.py --state <child-state>` to inspect a pending checklist without
+changing it. A pending child is not a build or a deliverable. Standalone textured `likeness.py`
+is separate; its explicit Jev path still requires the existing image-disclosure and paid-call consent.
 
 ### Optional reference-fidelity tooling
 
@@ -452,60 +557,73 @@ VietQR / MoMo / PayPal also work — see the [donate page](https://img2threejs.i
 ## Sponsors
 
 Reconstruction-by-code is an inference workload before it is a graphics one: every gate rerun, every
-render-vs-reference pass and every material fit spends tokens. These four pay for that loop.
+render-vs-reference pass and every material fit spends tokens. These five pay for that loop.
 
 <table>
   <tr>
-    <td align="center" width="200">
+    <td align="center" valign="top" width="200">
       <a href="https://platform.minimax.io/subscribe/token-plan" target="_blank" rel="noopener noreferrer">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/minimax-logomark.svg" />
           <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/minimax-logomark.svg" />
-          <img alt="MiniMax" src="assets/sponsors/minimax-logomark.svg" width="72" height="60" />
+          <img alt="MiniMax" src="assets/sponsors/minimax-logomark.svg" width="67" height="62" />
         </picture>
       </a>
       <br /><sub><b>MiniMax</b></sub>
       <br /><sub>Token-plan model API</sub>
     </td>
-    <td align="center" width="200">
+    <td align="center" valign="top" width="200">
       <a href="https://www.atlascloud.ai/console/coding-plan" target="_blank" rel="noopener noreferrer">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/atlas-cloud-logomark-white.svg" />
           <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/atlas-cloud-logomark-black.svg" />
-          <img alt="Atlas Cloud" src="assets/sponsors/atlas-cloud-logomark-black.svg" width="72" height="67" />
+          <img alt="Atlas Cloud" src="assets/sponsors/atlas-cloud-logomark-black.svg" width="62" height="62" />
         </picture>
       </a>
       <br /><sub><b>Atlas Cloud</b></sub>
       <br /><sub>Full-modal AI inference</sub>
     </td>
-    <td align="center" width="200">
+    <td align="center" valign="top" width="200">
       <a href="https://www.tripo3d.ai/" target="_blank" rel="noopener noreferrer">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/tripo-logomark-white.svg" />
           <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/tripo-logomark-black.svg" />
-          <img alt="Tripo" src="assets/sponsors/tripo-logomark-black.svg" width="68" height="68" />
+          <img alt="Tripo" src="assets/sponsors/tripo-logomark-black.svg" width="62" height="62" />
         </picture>
       </a>
       <br /><sub><b>Tripo</b></sub>
       <br /><sub>Image &amp; text to 3D</sub>
     </td>
-    <td align="center" width="200">
+    <td align="center" valign="top" width="200">
       <a href="https://hyper3d.ai/" target="_blank" rel="noopener noreferrer">
         <picture>
           <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/hyper3d-logomark-white.png" />
           <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/hyper3d-logomark-black.png" />
-          <img alt="Hyper3D" src="assets/sponsors/hyper3d-logomark-black.png" width="68" height="68" />
+          <img alt="Hyper3D" src="assets/sponsors/hyper3d-logomark-black.png" width="62" height="62" />
         </picture>
       </a>
       <br /><sub><b>Hyper3D</b></sub>
       <br /><sub>Rodin generative 3D</sub>
+    </td>
+    <td align="center" valign="top" width="200">
+      <a href="https://www.infistar.cc/register?aff=5HFLFPHZ&ref_source=link" target="_blank" rel="noopener noreferrer">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/infistar-logomark.png" />
+          <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/infistar-logomark.png" />
+          <img alt="Infistar" src="assets/sponsors/infistar-logomark.png" width="62" height="62" />
+        </picture>
+      </a>
+      <br /><sub><b>Infistar</b></sub>
+      <br /><sub>Unified multi-model API (200+ models, one key)</sub>
     </td>
   </tr>
 </table>
 
 ### MiniMax
 
-<img alt="" src="assets/sponsors/minimax-logomark.svg" width="38" height="32" align="right" />
+<picture>
+  <img alt="" src="assets/sponsors/minimax-logomark.svg" width="38" height="36" hspace="0" align="right" />
+</picture>
 
 **[MiniMax](https://platform.minimax.io/subscribe/token-plan)** is a global AI foundation model company founded in early 2022, committed to advancing the frontiers of AI towards AGI under the mission "Intelligence with Everyone." MiniMax has independently developed a family of multimodal foundation models with strong code and agent capabilities plus ultra-long context processing — spanning text, audio, image, video, and music. The same company publishes [MiniMax Code](https://code.minimax.io), [MiniMax Design](https://design.minimax.io/), [MiniMax Audio](https://www.minimax.io/audio) and [Talkie](https://www.talkie-ai.com/), and serves a token-plan API platform for developers and enterprises at <https://platform.minimax.io/subscribe/token-plan>. Check the token plan for budget-friendly access to the M3, M2.7, M2.5, H3, Speech 2.8 and Music 3.0 model families.
 
@@ -514,7 +632,7 @@ render-vs-reference pass and every material fit spends tokens. These four pay fo
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/atlas-cloud-logomark-white.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/atlas-cloud-logomark-black.svg" />
-  <img alt="" src="assets/sponsors/atlas-cloud-logomark-black.svg" width="38" height="36" align="right" />
+  <img alt="" src="assets/sponsors/atlas-cloud-logomark-black.svg" width="36" height="36" hspace="1" align="right" />
 </picture>
 
 **[Atlas Cloud](https://www.atlascloud.ai/console/coding-plan)** is a full-modal AI inference
@@ -532,7 +650,7 @@ coding plan is the budget-friendly route to that API.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/tripo-logomark-white.svg" />
   <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/tripo-logomark-black.svg" />
-  <img alt="" src="assets/sponsors/tripo-logomark-black.svg" width="38" height="38" align="right" />
+  <img alt="" src="assets/sponsors/tripo-logomark-black.svg" width="36" height="36" hspace="1" align="right" />
 </picture>
 
 **[Tripo](https://www.tripo3d.ai/)** turns a prompt or a reference image into a production 3D asset:
@@ -552,7 +670,7 @@ gates a second read that one reference photograph cannot settle on its own.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/sponsors/hyper3d-logomark-white.png" />
   <source media="(prefers-color-scheme: light)" srcset="assets/sponsors/hyper3d-logomark-black.png" />
-  <img alt="" src="assets/sponsors/hyper3d-logomark-black.png" width="38" height="38" align="right" />
+  <img alt="" src="assets/sponsors/hyper3d-logomark-black.png" width="36" height="36" hspace="1" align="right" />
 </picture>
 
 **[Hyper3D](https://hyper3d.ai/)** builds **Rodin**, which generates a 3D asset from a prompt or an
@@ -566,6 +684,18 @@ subject, orbit it, and the hidden sides become references the material and surfa
 be run against, instead of assumptions the pipeline has to make silently.
 
 **→ [Open Hyper3D Rodin](https://hyper3d.ai/)**
+
+### Infistar
+
+<a href="https://www.infistar.cc/register?aff=5HFLFPHZ&ref_source=link">
+  <picture>
+    <img alt="" src="assets/sponsors/infistar-logomark.png" width="36" height="36" hspace="1" align="right" />
+  </picture>
+</a>
+
+**[Infistar](https://www.infistar.cc/register?aff=5HFLFPHZ&ref_source=link)** is a unified multi-model API platform giving developers access to 200+ official models from 16 brands (Claude, GPT, Gemini, Grok, DeepSeek, and more) with one key. With pricing from 0.1x official rates (up to 99% off) and 1,000+ redundant routes with automatic failover, it supports vision and code generation workflows reliably. Recommended by 100+ top open-source projects, Infistar offers img2threejs users ¥5 in free credit when signing up via our exclusive link.
+
+**→ [Open Infistar](https://www.infistar.cc/register?aff=5HFLFPHZ&ref_source=link)**
 
 ---
 

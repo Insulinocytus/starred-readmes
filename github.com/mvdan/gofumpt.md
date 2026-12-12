@@ -59,21 +59,32 @@ func foo() {
 
 </details>
 
-**No empty lines around function bodies**
+**No empty lines at the start or end of a block**
+
+An empty line may still follow a multi-line `if` or `for` condition,
+or come before `} else` when the block has more than one statement.
 
 <details><summary><i>Example</i></summary>
 
 ```go
 func foo() {
 
-	println("bar")
+	for _, s := range list {
+
+		println(s)
+		println("bar")
+
+	}
 
 }
 ```
 
 ```go
 func foo() {
-	println("bar")
+	for _, s := range list {
+		println(s)
+		println("bar")
+	}
 }
 ```
 
@@ -109,25 +120,6 @@ func bar(s string,
 	i int,
 ) {
 	println("bar")
-}
-```
-
-</details>
-
-**No empty lines around a lone statement (or comment) in a block**
-
-<details><summary><i>Example</i></summary>
-
-```go
-if err != nil {
-
-	return err
-}
-```
-
-```go
-if err != nil {
-	return err
 }
 ```
 
@@ -309,6 +301,13 @@ var foo = "bar"
 var nicer = "x"
 var with = "y"
 var alignment = "z"
+
+type Args struct {
+	X int
+}
+type Reply struct {
+	Y int
+}
 ```
 
 ```go
@@ -316,6 +315,15 @@ var (
 	nicer     = "x"
 	with      = "y"
 	alignment = "z"
+)
+
+type (
+	Args struct {
+		X int
+	}
+	Reply struct {
+		Y int
+	}
 )
 ```
 
@@ -468,6 +476,34 @@ which require them (such as `chan (<-chan T)`), are kept as is.
 
 </details>
 
+**A trailing comma on the closing line puts each element on its own line**
+
+<details><summary><i>Example</i></summary>
+
+```go
+func f(a int, b string,) {
+	g(a, b,)
+}
+```
+
+```go
+func f(
+	a int,
+	b string,
+) {
+	g(
+		a,
+		b,
+	)
+}
+```
+
+This covers parameters, results, call arguments, composite literals, and type
+parameters and arguments. gofmt removes such commas, so formatted code is
+unaffected. The `format.File` Go API lacks the source, so it skips this rule.
+
+</details>
+
 ### Extra rules behind `-extra`
 
 **Adjacent parameters with the same type should be grouped together**
@@ -521,6 +557,40 @@ result := compute(
 	c,
 )
 ```
+
+</details>
+
+**Imports must be grouped as `std`, third party, and local**
+
+<details><summary><i>Example</i></summary>
+
+```go
+import (
+	"fmt"
+
+	"this.org/mod/pkg"
+	"other.org/b"
+
+	"other.org/a"
+)
+```
+
+```go
+import (
+	"fmt"
+
+	"other.org/a"
+	"other.org/b"
+
+	"this.org/mod/pkg"
+)
+```
+
+Local imports are those under the `-local` prefix, `this.org/mod` above.
+It defaults to the module path, shortened to the prefix it shares with the
+modules in `go.work`, if any. A group with a comment on its own line is left
+alone. While the rule is tried out, it must be listed by name, as in
+`-extra=group_imports`.
 
 </details>
 

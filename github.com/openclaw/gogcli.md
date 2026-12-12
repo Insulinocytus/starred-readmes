@@ -21,6 +21,34 @@ gog --readonly drive audit sharing --parent <folderId> --json
 
 For least-privilege Gmail authorization, use `gog auth add you@example.com --services gmail --gmail-scope send` for sending only, or `--gmail-scope read-send` to also read messages without mailbox-modification or settings-management permissions.
 
+## Google's AI agent rules
+
+On November 24, 2026, Google added the [Workspace AI Tools Addendum](https://workspace.google.com/terms/ai-tools)
+to the Google APIs Terms of Service. From February 1, 2027, any tool that "is
+or is driven by an AI Agent, an AI Harness or an AI model" must reach Workspace
+data through a Google MCP server. Google's [usage tiers page](https://developers.google.com/workspace/tools-safety)
+names its Workspace MCP servers and its own `gwscli` as the paths agents must
+use instead of the REST APIs. The addendum counts command-line tools, proxies,
+and connectors as access points, forbids disguising a tool to avoid the rule,
+and has no exception for development or testing.
+
+Under these rules, gog cannot be maintained. gog calls the Workspace REST APIs
+directly, and it is built with coding agents that write a change, run it
+against live Google accounts, and check the result (see
+[Live testing](docs/live-testing.md)). An agent running gog against a real
+account is an agent-driven tool calling REST, whether the task is real work or
+a test. Mocked tests remain possible, but they cannot catch changes in Google's
+APIs.
+
+The rules also cover you if an AI agent drives gog, including through
+`gog mcp`: gog runs with your own OAuth client, so the API terms apply to your
+use. Google enforces the rule technically by capping agents that call REST
+directly at Standard tier quotas, but the contractual requirement applies
+either way. Running gog yourself, or from scripts and CI jobs that no AI model
+drives, is not affected. For agent access, Google points to its
+[Workspace MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers)
+and [`gwscli`](https://developers.google.com/workspace/guides/workspace-cli).
+
 ## Install
 
 Homebrew is the shortest path on macOS and Linux. Prebuilt macOS binaries
@@ -79,9 +107,11 @@ points; the [examples](docs/examples.md) and generated
 | Docs, Sheets, Slides, and Forms | `gog docs`, `gog sheets`, `gog slides`, `gog forms` |
 | Contacts and tasks | `gog contacts`, `gog tasks` |
 | Meetings and chat | `gog meet`, `gog chat`, `gog zoom` |
-| Analytics and publishing | `gog analytics`, `gog searchconsole`, `gog adsense`, `gog youtube` |
+| Analytics and publishing | `gog analytics`, [`gog searchconsole`](docs/searchconsole-queries.md), `gog adsense`, `gog youtube` |
 | Workspace administration | `gog admin`, `gog groups`, `gog keep` |
 | Discovery API fallback | `gog api describe`, `gog api call` |
+
+For sender matching in Chat scripts, see [Chat sender identity](docs/chat-output.md).
 
 Generic API commands support service-hosted Discovery documents such as Meet v2
 when the default central Directory returns 404. Explicit

@@ -154,6 +154,8 @@ omx exec --skip-git-repo-check -C . "Reply with exactly OMX-EXEC-OK"
 
 `omx doctor` catches missing OMX files, hooks, and runtime prerequisites. The real smoke test catches auth, profile, and provider/base-URL problems that only appear when Codex performs an actual request.
 
+If another OMX session owns the state root, use the [isolated smoke test](./docs/troubleshooting.md#session-pointer-conflict-during-a-smoke-test). `-C` sets the Codex working directory. OMX selects its launch context from the shell's working directory and uses `OMX_ROOT` to select a separate state root.
+
 Launch OMX from the directory you just verified:
 
 ```bash
@@ -374,6 +376,27 @@ redact an issue before sharing, run without `--file`, edit the relevant file in
 
 Use `omx mission` when you have a short checklist of OmX/Codex prompts that should run one after another instead of opening a separate shell command for each prompt. Start with `omx mission plan ./mission.md` or `omx mission ./mission.md --dry-run` to validate parsing and inspect the durable summary, then run `omx mission run ./mission.md -- --model gpt-5` when the prompts are ready. Interrupted runs can be inspected with `omx mission status ./mission.md`, continued with `omx mission resume ./mission.md`, operator-blocked with `omx mission mark ./mission.md --task task-002 --status blocked`, and repaired task-by-task with `omx mission rerun ./mission.md --task task-002`. See [`docs/mission.md`](./docs/mission.md) for input format, status output, and artifact details.
 
+`resume` and `rerun` verify the input path recorded in the summary and execute the saved task prompts.
+
+### Provider advisors
+
+Use `omx ask` to send a task with role guidance to a local Claude or Gemini CLI.
+
+```bash
+omx ask claude --agent-prompt executor "Review this change"
+omx ask gemini --agent-prompt=planner --prompt "Plan the migration"
+```
+
+The command uses `CODEX_HOME` when set, the project's `.codex` after project setup, or `~/.codex` for user setup. It looks for the role in this order.
+
+1. `prompts/<role>.md` in the selected Codex home, including legacy prompt overrides.
+2. `developer_instructions` in `agents/<role>.toml` in that home, including custom instructions and the native roles installed by plugin setup.
+3. The Markdown role prompt bundled with OMX.
+
+The Team role `team-executor` requires a role file in the selected Codex home.
+For custom native roles, use the name shown in the TOML filename.
+An empty selected prompt or invalid native role file stops the command with an error. The advisor artifact records the original task and the final prompt separately.
+
 ### Export a previous conversation
 
 Use `omx session search "a phrase you remember"` to find a session ID, then
@@ -473,6 +496,7 @@ These are operator/support surfaces:
   - `omx uninstall` removes OMX-managed wrappers from `.codex/hooks.json` but keeps the file when user hooks remain
 - `omx update` checks npm immediately, installs the newest global OMX build, then reruns the same interactive setup refresh path
 - launch-time update checks are throttled and prompt by default; use `OMX_AUTO_UPDATE=0` to disable them or `OMX_AUTO_UPDATE=defer` to schedule deferred updates without a prompt
+- On launch, OMX repairs known compatibility issues in the active `config.toml`. See [config repair and concurrent edits](./docs/troubleshooting.md#config-repair-and-concurrent-edits).
 - agent model tiers: frontier (`OMX_DEFAULT_FRONTIER_MODEL`) defaults to `gpt-6.2-astra` for `planner`, `architect`, and `critic`; standard (`OMX_DEFAULT_STANDARD_MODEL`) defaults to `gpt-6.2-sol` for every other non-spark role; spark (`OMX_DEFAULT_SPARK_MODEL`) defaults to `gpt-6-luna` for `explore`, `style-reviewer`, and `vision`. Standard never inherits frontier, and spark never inherits the main model. Per-role precedence is `.omx-config.json` `agentModels[role]` > tier env var > built-in tier default. The `config.toml` root model is for the main/leader session only (setup seeds `gpt-6.2-sol`) and does not affect agent tiers; `agentModels` is empty by default. Reasoning effort remains role-specific and can be overridden with `agentReasoning`
 - `.omx-config.json` model/env routing is documented in [the model/env routing reference](./docs/reference/omx-config-schema-routing.md); only edit keys supported by your installed OMX version
 - Model selection belongs in `.omx-config.json` (`agentModels` and tier defaults), not generated `.codex/agents/*.toml` headers. Setup/update regenerates those model fields; `omx doctor` reports drift and whether `developer_instructions` is customized or an ambiguous legacy version. See [agent tiers](./docs/shared/agent-tiers.md).
@@ -497,7 +521,7 @@ See [Codex native hook mapping](./docs/codex-native-hooks.md) for the current na
 
 A green `omx doctor` means the install and local runtime wiring look sane. If real execution still fails, check the environment Codex actually uses:
 
-- Run `codex login status` and `omx exec --skip-git-repo-check -C . "Reply with exactly OMX-EXEC-OK"` from the same shell/profile that will launch OMX.
+- Run `codex login status` and the [execution smoke test](./docs/troubleshooting.md#install-success-vs-real-execution-success) from the same shell/profile that will launch OMX.
 - In custom HOME, profile, container, or service shells, confirm the active `~/.codex` (or `CODEX_HOME`) is the one with the expected auth and config. Do not assume your normal user `~/.codex` is visible there.
 - If you depend on a local OpenAI-compatible proxy, confirm the active `~/.codex/config.toml` includes the expected `openai_base_url`; otherwise a proxy-issued key can be sent to the default endpoint and fail with `401 Unauthorized`, `Missing bearer or basic authentication in header`, or `Incorrect API key provided`.
 - If `omx doctor --team` or resume reports a stale team such as `resume_blocker` or a missing tmux session, clean the dead runtime state before retrying:
@@ -525,6 +549,20 @@ Examples:
 omx sparkshell git status
 omx sparkshell --tmux-pane %12 --tail-lines 400
 ```
+
+### TypeScript diagnostics
+
+```bash
+omx code-intel lsp_diagnostics_directory --input '{"directory":"."}' --json
+```
+
+Compiler diagnostics count toward `totalErrors` and `totalWarnings`. The tool
+reports diagnostics without a file location in `globalDiagnostics` and groups
+file diagnostics in `diagnosticsByFile`. A completed check exits with status
+`0`, including when the compiler reports errors. A directory without a
+TypeScript config returns the `tsc skipped: no tsconfig found` command marker.
+If the backend fails to start or complete, the CLI returns an `error` and
+exits with status `1`. The MCP tool marks the same error with `isError: true`.
 
 ### Wiki
 

@@ -7,7 +7,7 @@
   <p>
     <a href="https://github.com/ifer47/markeron/actions/workflows/ci.yml"><img src="https://github.com/ifer47/markeron/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="https://github.com/ifer47/markeron/releases/latest"><img src="https://img.shields.io/github/v/tag/ifer47/markeron?label=latest&color=blue" alt="Release" /></a>
-    <a href="https://github.com/ifer47/markeron/releases"><img src="https://img.shields.io/github/downloads/ifer47/markeron/total" alt="Downloads" /></a>
+    <a href="https://github.com/ifer47/markeron/releases"><img src="https://img.shields.io/endpoint?url=https://markeron.cn/downloads.json" alt="Downloads" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License" /></a>
     <a href="https://github.com/ifer47/markeron/stargazers"><img src="https://img.shields.io/github/stars/ifer47/markeron?style=social" alt="Stars" /></a>
     <a href="https://markeron.cn/"><img src="https://img.shields.io/badge/website-docs-0ea5e9" alt="Website" /></a>
@@ -56,16 +56,17 @@ winget install --id 9N6623X973JV --source msstore
 
 - **Lightweight & fast** — ~1.5 MB installer (Rust + Canvas), minimal memory; runs quietly in the system tray (no extra daemons or telemetry)
 - **Annotate anywhere** — draw over any app, including the taskbar
-- **Screenshot & pin** — press <kbd>Alt</kbd> + <kbd>S</kbd> to freeze the screen and select a region, then copy it or pin it above other apps; press <kbd>Alt</kbd> + <kbd>D</kbd> to pin an image from the clipboard
+- **Screenshot & pin** — press <kbd>Alt</kbd> + <kbd>S</kbd> to freeze the screen and select a region, then copy it or pin it above other apps (double-click the selection to pin); press <kbd>Alt</kbd> + <kbd>D</kbd> to pin an image from the clipboard
+- **Screen zoom** — press <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> (or the toolbar's magnifier button / the tray menu) to freeze the screen and magnify it (up to 8×, like ZoomIt): move to pan, scroll to zoom, click to draw on the zoomed view, <kbd>Esc</kbd> to pan again (what you drew moves with the image), <kbd>Esc</kbd> once more to go back with your earlier annotations intact
 - **Live pins** — scroll over a pin to zoom around the pointer, <kbd>Ctrl</kbd>/<kbd>Command</kbd> + scroll to change opacity, <kbd>L</kbd> to lock its position, and <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>0</kbd> to reset the view
 - **11 tools** — select, pen, highlighter, laser, arrow, rectangle, ellipse, line, eraser, text, stamp
 - **Stroke styles** — press <kbd>D</kbd> to cycle solid → dashed → dotted (<kbd>Shift</kbd>+<kbd>D</kbd> reverses) for pen, line, arrow, rectangle, and ellipse
-- **Solid fill** — press <kbd>F</kbd> to toggle a solid fill on rectangles and ellipses, e.g. to cover content on screen; with a selection, edits the selected shapes
+- **Shape fill** — press <kbd>F</kbd> to step rectangles and ellipses through outline → 25% → 50% → 75% → solid (<kbd>Shift</kbd>+<kbd>F</kbd> reverses): translucent fills highlight an area without hiding it, solid fills cover content on screen; press <kbd>B</kbd> to hide or show the border of a filled shape for a clean highlight block; with a selection, edits the selected shapes
 - **Hold to straighten** — while drawing with pen/highlighter, hold still ~0.5s to lock into a straight line and keep dragging to preview (only strokes close to a straight line snap — gentle arcs flatten, while waves, loops and elbows keep their hand-drawn shape); hold <kbd>Alt</kbd> to draw a perfect line immediately
 - **Brush strokes** — pen width follows how fast you write (thin when you race, thick when you dwell), with a short, sharp landing and a long trailing tail, so handwriting looks brushed; toggle it in **Settings → General**
 - **Marquee batch edit** — press <kbd>V</kbd> for Select: box/click select, group drag, corner reshape, top-handle rotate, <kbd>Delete</kbd> to remove
 - **Flexible toolbar** — press <kbd>Space</kbd> to toggle, or enable **always-on** in Settings; compact panel with **Expand** for full options, undo, copy, and whiteboard actions in-panel; **independent floating window** with drawing / click-through toggles
-- **Click-through mode** — interact with apps below while staying in the session; toggle via toolbar buttons, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> (global), or <kbd>X</kbd> while drawing; disabled in whiteboard mode
+- **Click-through mode** — interact with apps below while staying in the session; toggle via toolbar buttons, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> (global), or <kbd>X</kbd> / <kbd>`</kbd> while drawing; disabled in whiteboard mode
 - **Full keyboard control** — every action has a shortcut, no menus needed
 - **Preserve drawings** — enable **Keep ink after exit** under Whiteboard & content so the toggle-annotation shortcut leaves ink on screen (click-through); one Esc also leaves the ink, a second Esc tucks the layer away with the ink kept for next time
 - **Whiteboard mode** — set default entry to whiteboard, or press <kbd>W</kbd> to toggle; choose **white or black** board color under **Whiteboard & content**
@@ -109,6 +110,19 @@ On **macOS**, use <kbd>Command</kbd> (⌘) in place of <kbd>Ctrl</kbd>, and <kbd
 | Toggle click-through mode | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> | <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>X</kbd> |
 | Screenshot region | <kbd>Alt</kbd> + <kbd>S</kbd> | <kbd>Option</kbd> + <kbd>S</kbd> |
 | Pin clipboard image | <kbd>Alt</kbd> + <kbd>D</kbd> | <kbd>Option</kbd> + <kbd>D</kbd> |
+| Screen zoom (press again to exit) | <kbd>Alt</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> | <kbd>Option</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd> |
+
+### Screen Zoom
+
+| Action | Windows | macOS |
+| :--- | :--- | :--- |
+| Zoom in / out (1×–8×) | Scroll, <kbd>↑</kbd> / <kbd>↓</kbd> | Scroll, <kbd>↑</kbd> / <kbd>↓</kbd> |
+| Pan | Move the pointer | Move the pointer |
+| Freeze the view and draw on it | Left-click, or a tool key (<kbd>1</kbd>–<kbd>8</kbd>, <kbd>V</kbd>, <kbd>T</kbd>, <kbd>N</kbd>) to also switch tools | Same |
+| Back to panning (drawings move with the image) | <kbd>Esc</kbd> or scroll | <kbd>Esc</kbd> or scroll |
+| Copy the zoomed view | <kbd>Ctrl</kbd> + <kbd>C</kbd> | <kbd>Command</kbd> + <kbd>C</kbd> |
+| Screenshot the zoomed view (zoom stays on) | <kbd>Alt</kbd> + <kbd>S</kbd> | <kbd>Option</kbd> + <kbd>S</kbd> |
+| Exit while panning (drawings on the zoomed view are discarded) | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
 
 ### Pin Window
 
@@ -138,7 +152,7 @@ On **macOS**, use <kbd>Command</kbd> (⌘) in place of <kbd>Ctrl</kbd>, and <kbd
 | :--- | :--- | :--- |
 | Toolbar (toggle) | <kbd>Space</kbd> | <kbd>Space</kbd> |
 | Delete selection | <kbd>Delete</kbd> / <kbd>Backspace</kbd> | <kbd>Delete</kbd> / <kbd>Backspace</kbd> |
-| Click-through (while drawing) | <kbd>X</kbd> | <kbd>X</kbd> |
+| Click-through (while drawing) | <kbd>X</kbd> / <kbd>`</kbd> | <kbd>X</kbd> / <kbd>`</kbd> |
 | Cycle eraser mode (stroke / object) | <kbd>7</kbd> again while eraser selected | <kbd>7</kbd> again while eraser selected |
 | Toolbar always-on / layout | Settings → General | Settings → General |
 | Copy screen / whiteboard | <kbd>Ctrl</kbd> + <kbd>C</kbd> | <kbd>Command</kbd> + <kbd>C</kbd> |
@@ -147,7 +161,8 @@ On **macOS**, use <kbd>Command</kbd> (⌘) in place of <kbd>Ctrl</kbd>, and <kbd
 | Undo / Redo | <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd> | <kbd>Command</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd> |
 | Stroke width | <kbd>Ctrl</kbd> + Scroll | <kbd>Command</kbd> + Scroll (pen, laser & shapes share; highlighter/eraser/text separate) |
 | Stroke style (solid / dashed / dotted) | <kbd>D</kbd> / <kbd>Shift</kbd>+<kbd>D</kbd> | <kbd>D</kbd> / <kbd>Shift</kbd>+<kbd>D</kbd> (pen, line, arrow, rect, ellipse) |
-| Solid fill on / off | <kbd>F</kbd> | <kbd>F</kbd> (rect, ellipse) |
+| Fill (outline / 25% / 50% / 75% / solid) | <kbd>F</kbd> / <kbd>Shift</kbd>+<kbd>F</kbd> | <kbd>F</kbd> / <kbd>Shift</kbd>+<kbd>F</kbd> (rect, ellipse) |
+| Border on / off (filled shapes) | <kbd>B</kbd> | <kbd>B</kbd> (filled rect, ellipse) |
 | Exit | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
 
 <details>
@@ -180,7 +195,8 @@ On **macOS**, use <kbd>Command</kbd> (⌘) in place of <kbd>Ctrl</kbd>, and <kbd
 | :--- | :--- |
 | <kbd>Q</kbd> / <kbd>E</kbd> | Previous / Next color |
 | <kbd>D</kbd> / <kbd>Shift</kbd>+<kbd>D</kbd> | Cycle solid → dashed → dotted (Shift reverses); pen, line, arrow, rectangle, ellipse |
-| <kbd>F</kbd> | Toggle solid fill; rectangle, ellipse |
+| <kbd>F</kbd> / <kbd>Shift</kbd>+<kbd>F</kbd> | Cycle outline → 25% → 50% → 75% → solid fill (Shift reverses); rectangle, ellipse |
+| <kbd>B</kbd> | Hide / show the border of a filled rectangle or ellipse |
 | Right-click | Hold to erase; release restores the previous tool |
 
 #### Other
@@ -200,6 +216,7 @@ In **Settings → General** (toolbar display, click-through, and stroke width �
 - **Element dragging** — off, hover to drag, or hold <kbd>Ctrl</kbd>/<kbd>Command</kbd> to drag (disabled while eraser is selected)
 - **Eraser mode** — stroke (local erase) or object (delete whole elements); with eraser selected, press <kbd>7</kbd> again (or click the toolbar eraser again) to switch
 - **Angle snap step** — snap interval for straight lines drawn with <kbd>Alt</kbd>
+- **Reverse arrow direction** — the arrowhead lands where you press and dragging pulls out the tail (off by default: the press point is the tail)
 - **Auto start** — launch the app automatically at system startup
 
 </details>

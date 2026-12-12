@@ -413,6 +413,35 @@ var options = new MessagePackSerializerOptions(
     MessagePackFormatterFactory.Combine(new GenericEnumAsStringFormatterFactory(), MessagePackFormatterFactory.Default));
 ```
 
+### Omitting null and default members
+
+A type written as a map can leave members out instead of writing them. `OmitWritingMembers` selects which ones.
+
+```csharp
+[MessagePackObject(true, OmitWritingMembers = OmitWritingMembersPolicy.Null)]
+public class Profile
+{
+    public int Id { get; set; }
+    public string? Nickname { get; set; }
+    public int? Age { get; set; }
+}
+
+// {"Id":1}
+Console.WriteLine(MessagePackSerializer.ConvertToJson(MessagePackSerializer.Serialize(new Profile { Id = 1 })));
+```
+
+| Policy | Members left out |
+|---|---|
+| `Never` (default) | none |
+| `Null` | those that are null |
+| `DefaultValue` | those that hold the default value of their type: null, `0`, `false` and so on |
+
+Only writing changes. A map without some of its keys has always been accepted, and a member whose key is absent stays as the type constructs it. That is also what to watch: with an initializer other than the default (`public int Retries { get; set; } = 3;`), a `0` is left out under `DefaultValue` and reads back as `3`. A constructor parameter with a default value behaves the same way.
+
+Some members are always written: `required` members, members bound to a constructor parameter without a default value, and members declared non-nullable (a null there is refused when written, as without the option).
+
+The option needs a map and a source-generated formatter. On a type with int keys, which is written as an array, it is a compile error (MsgPack025), and the reflection formatters throw for a type that sets it.
+
 ## Union
 
 MessagePack for C# supports serializing interface-typed and abstract class-typed objects. It behaves like `XmlInclude` or `ProtoInclude`. In MessagePack for C# this is called a union. Annotate the base type with `[MessagePackObject]` and one `[UnionTag]` per derived type; the tags must be unique.
@@ -632,10 +661,22 @@ Deserializing data from an untrusted source can introduce security vulnerabiliti
 | Decompressed size per message | 64 MB | `WithLz4Block(maxDecompressedSize)` and the other compression methods |
 | Hash-flooding-resistant dictionaries and sets | on | `HashFloodingResistant` on the resolver |
 | Length headers larger than the remaining data | rejected | always on |
+| Data after the message | left unread | `options with { RejectTrailingData = true }` |
 
 Independently of `MaxDepth`, nesting that would exhaust the thread's stack throws `MessagePackSerializationException` instead of crashing the process. That check is sized for frames of a few kilobytes: a generated type with many or large members asks for stack at every level, but a value type of several kilobytes that another formatter carries through every level (a collection or a tuple of it, a formatter of your own, or a type the data names under `LoadAnyType`) is not covered.
 
 The hash-flooding protection covers the keys the library can hash itself: the primitive, date and time types, `decimal`, `Guid`, enums, `object` and `string`. A tuple, `KeyValuePair`, `Version`, `BigInteger` or a key type of your own hashes with its own `GetHashCode` and is not protected, whatever that is built from (`HashCode.Combine` is seeded per process, but keys that collide under every seed can be computed). Give such a collection a comparer of your own (a member initialized with one keeps it), or do not key a collection read from untrusted data by it.
+
+`Deserialize` over a span or a sequence reads one message and leaves what follows unread. When each buffer is supposed to hold exactly one message, set `RejectTrailingData`, and anything after the message throws `MessagePackSerializationException`:
+
+```csharp
+var strict = MessagePackSerializerOptions.Default with { RejectTrailingData = true };
+
+// throws: one more byte follows the message
+MessagePackSerializer.Deserialize<int>(new byte[] { 1, 2 }, strict);
+```
+
+With compression or framing, both levels are checked: nothing may follow the envelope, and nothing may follow the value inside it. The `Stream` and `PipeReader` methods and `MessagePackReader` are not affected, because reading one value and leaving the rest to the caller is what they are for.
 
 Some features are deliberately not part of the default configuration, because they act on names supplied by the data:
 
@@ -1029,7 +1070,7 @@ public sealed partial class ColorFormatter<TWriteBuffer, TReadBuffer> : IMessage
 }
 ```
 
-The read and write methods (`WriteInt32`, `ReadString`, `WriteArrayHeader`, ...) are the buffer extensions described under [`MessagePackPrimitives`](#messagepackprimitives); the tables of [`MessagePackWriter`](#messagepackwriter) and [`MessagePackReader`](#messagepackreader) list them by name.
+The read and write methods (`WriteInt32`, `ReadString`, `WriteArrayHeader`, ...) are the buffer extensions described under [Buffers](#buffers-serializerfoundation); the tables of [`MessagePackWriter`](#messagepackwriter) and [`MessagePackReader`](#messagepackreader) list them by name.
 
 **Important**: a formatter must *read or write exactly one data structure*. The example above writes a single integer. To write more than one element, precede them with an array or map header, and read the entire array or map when deserializing:
 
@@ -1111,7 +1152,15 @@ A formatter is put to use in one of two ways: with [`[MessagePackFormatter]`](#m
 
 ## Primitive API
 
-To build or take apart a message by hand, outside a formatter (a protocol envelope around serialized values, for example), there are two levels. `MessagePackPrimitives` reads and writes single tokens over spans. It is what the serializer itself is built on, and it is the one we recommend. `MessagePackWriter` and `MessagePackReader` are the simpler way: they keep the position and manage the memory for you. Both are available on every target framework, Unity included, and the tokens have the same names at every level: `TryWriteInt32`, `buffer.WriteInt32`, `writer.WriteInt32`.
+To build or take apart a message by hand, outside a formatter (a protocol envelope around serialized values, for example), there are three levels. The tokens have the same names at every level: `TryWriteInt32`, `buffer.WriteInt32`, `writer.WriteInt32`.
+
+| Level | Reads and writes | Use it when | Targets |
+| --- | --- | --- | --- |
+| [`MessagePackPrimitives`](#messagepackprimitives) | A span you own | You keep the position and the size yourself. It is what the serializer itself is built on. | All, Unity included |
+| [Buffers](#buffers-serializerfoundation) | An `IBufferWriter<byte>`, a `ReadOnlySequence<byte>` or a span, in place | The destination or the source already exists (a `PipeWriter`, a pooled writer, a transport frame), or the code is on a hot path. | `net9.0` and later |
+| [`MessagePackWriter`](#messagepackwriter) / [`MessagePackReader`](#messagepackreader) | Pooled memory that the writer manages | You want a `byte[]` with the least code, or you target `netstandard` or Unity. | All, Unity included |
+
+For performance we recommend the first two. `MessagePackWriter` and `MessagePackReader` are the simpler way: they keep the position and manage the memory for you.
 
 ### `MessagePackPrimitives`
 
@@ -1153,10 +1202,13 @@ There are three families:
 
 With `InsufficientBuffer`, `tokenSize` is the number of bytes the token needs, so a reader that receives its data in pieces fetches that much and retries. `TryReadToken` reads any token by its structure, without decoding the value, for skipping and scanning.
 
+### Buffers (SerializerFoundation)
+
 The same tokens are extension methods on the buffers of [SerializerFoundation](https://github.com/Cysharp/SerializerFoundation), `IWriteBuffer` and `IReadBuffer`: `buffer.WriteInt32(value)`, `buffer.ReadInt32()`. These are the methods a [formatter](#low-level-api-imessagepackformatter) calls. They keep the position, grow the output, and throw `MessagePackSerializationException` on a mismatch or on truncated data. Outside a formatter, create the buffer yourself:
 
 ```csharp
-using SerializerFoundation;
+using MessagePack;          // the token methods
+using SerializerFoundation; // the buffers
 
 var output = new ArrayBufferWriter<byte>();
 
@@ -1174,11 +1226,47 @@ var id = readBuffer.ReadInt32();
 var args = MessagePackSerializer.Deserialize<ReadOnlySpanReadBuffer, Arguments>(ref readBuffer, options);
 ```
 
-These buffers are ref structs and, like the `Serialize` and `Deserialize` overloads that take one, need `net9.0` or later.
+A buffer works directly on what it is given: a write buffer writes into its destination with no copy in between, and a read buffer reads its source in place. Choose it by what you hold:
+
+| Buffer | Over | Notes |
+| --- | --- | --- |
+| `BufferWriterWriteBuffer` | An `IBufferWriter<byte>`: a `PipeWriter`, an `ArrayBufferWriter<byte>`, a pooled writer of your own | Writes into the writer's current span. `Flush` commits to the writer. |
+| `SpanWriteBuffer` | A `Span<byte>` of fixed size, such as `stackalloc` memory | Never grows. Throws when the span is full. |
+| `ReadOnlySpanReadBuffer` | A `ReadOnlySpan<byte>` or a `byte[]` | |
+| `ReadOnlySequenceReadBuffer` | A `ReadOnlySequence<byte>`, such as one from a `PipeReader` | Reads each segment in place. Dispose it: a token that straddles two segments may rent memory. |
+
+This is the level to use when the destination is already an `IBufferWriter<byte>`, as with `new MessagePackWriter(bufferWriter)` in v3. To hand a buffer to a method of your own, take it by `ref`, and never copy it:
+
+```csharp
+public int Write(Request request, IBufferWriter<byte> output)
+{
+    var buffer = new BufferWriterWriteBuffer(output);
+    WriteHeader(ref buffer);
+    MessagePackSerializer.Serialize(ref buffer, request.Arguments, options);
+    buffer.Flush();
+    return checked((int)buffer.BytesWritten);
+}
+
+static void WriteHeader(ref BufferWriterWriteBuffer buffer)
+{
+    buffer.WriteArrayHeader(2);
+    buffer.WriteString("Add");
+}
+```
+
+With `BufferWriterWriteBuffer`:
+
+* Call `Flush` when the message is complete. Until then the last bytes are in the writer's span but the writer has not been advanced past them. `BytesWritten` counts them either way.
+* Do not write to the same `IBufferWriter<byte>` by another route before `Flush`.
+* When a write throws, the writer may already hold the first part of the message, because bytes are committed each time the current span is used up. Discard or reset the writer.
+
+These buffers are ref structs and, like the `Serialize` and `Deserialize` overloads that take one, need `net9.0` or later and C# 13 or later.
 
 ### `MessagePackWriter`
 
 The writer collects the message in pooled memory and grows as it goes, so there is no destination to size. Nothing reaches the output before `ToArray` or `WriteTo`, so there is no `Flush`.
+
+When the destination is already an `IBufferWriter<byte>`, write through a [`BufferWriterWriteBuffer`](#buffers-serializerfoundation) instead. `WriteTo(bufferWriter)` copies the finished message, and every writer rents its memory from the pool and returns it. That fixed cost shows when small messages are written often.
 
 ```csharp
 using var writer = new MessagePackWriter();
@@ -1190,6 +1278,28 @@ byte[] bytes = writer.ToArray(); // or writer.WriteTo(span) / WriteTo(bufferWrit
 ```
 
 It is a ref struct that holds pooled memory. Dispose it, and never copy it.
+
+To hand the writer to a method of your own, take it by `ref`. A `using` local cannot be passed by `ref` (CS1657), so declare a plain local and dispose it in `finally`:
+
+```csharp
+var writer = new MessagePackWriter();
+try
+{
+    WriteHeader(ref writer);
+    writer.Serialize(arguments, options);
+    return writer.ToArray();
+}
+finally
+{
+    writer.Dispose();
+}
+
+static void WriteHeader(ref MessagePackWriter writer)
+{
+    writer.WriteArrayHeader(2);
+    writer.WriteString("Add");
+}
+```
 
 | Method | Description |
 | --- | --- |
@@ -1414,7 +1524,7 @@ The minimum Unity version is 2022.3.12f1. There are two installation steps; do b
 2. Install the `MessagePack.Unity` package by git URL: open the Package Manager window, press `Add Package from git URL...` and enter
 
    ```
-   https://github.com/Cysharp/MessagePack-CSharp.git?path=src/MessagePack.Unity#v4.0.0
+   https://github.com/Cysharp/MessagePack-CSharp.git?path=src/MessagePack.Unity#v4.1.1
    ```
 
 `MessagePack.Unity` adds formatters for `Vector2`, `Vector3`, `Vector4`, `Quaternion`, `Color`, `Color32`, `Bounds`, `Rect`, `Keyframe`, `AnimationCurve`, `Matrix4x4`, `Gradient`, `RectOffset`, `LayerMask`, `Vector2Int`, `Vector3Int`, `RangeInt`, `RectInt` and `BoundsInt`. Enable them with `WithUnity()`:

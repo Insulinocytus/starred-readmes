@@ -2,7 +2,6 @@
 
 WBO is an online collaborative whiteboard that allows many users to draw simultaneously on a large virtual board.
 Connected users see edits in real time; the server saves boards as SVG files.
-Use it for drawing, design, teaching, or collaborative diagrams.
 
 Try [wbo.ophir.dev](https://wbo.ophir.dev). For contributors, see the short
 [architecture guide](./ARCHITECTURE.md) and [engineering policies](./AGENTS.md).
@@ -55,10 +54,8 @@ For development, use `npm ci` to include test and lint dependencies.
 
 ### Running WBO on a subfolder
 
-By default, WBO launches its own web server and serves all of its content at the root of the server (on `/`).
-If you want to make the server accessible with a different path like `https://your.domain.com/wbo/` you have to setup a reverse proxy.
-Set `WBO_BASE_PATH=/wbo` so generated links, redirects, and canonical URLs point at the external subfolder.
-See instructions on our Wiki about [how to setup a reverse proxy for WBO](https://github.com/lovasoa/whitebophir/wiki/Setup-behind-Reverse-Proxies).
+To serve WBO under `/wbo`, set `WBO_BASE_PATH=/wbo` and configure a
+[reverse proxy](https://github.com/lovasoa/whitebophir/wiki/Setup-behind-Reverse-Proxies).
 
 ## Translations
 
@@ -100,12 +97,10 @@ Permission resolution is defined in
 Configure space-separated groups in the form `team:<secret1>,<secret2>` using
 the actual cookie values. Treat these values as credentials.
 
-Permanent moderators can grant temporary moderator access from the users menu.
-Temporary grants and bans are local to the board and process and disappear on
-restart. Temporary moderators can warn and ban, but cannot clear the board, revoke
-bans, or delegate their role. Ordinary reports disconnect the reporter and
-target without creating a ban. Published text matching the personal-information
-warning automatically alerts online moderators on every board, without banning.
+Permanent moderators can grant temporary access from the users menu. Temporary
+moderators can warn and ban. Clearing, revoking bans and delegating access
+require a permanent moderator. See your instance’s `/rules` for reputation and
+reporting rules.
 
 ### Read-only boards
 
@@ -122,7 +117,7 @@ Environment variables are read at startup; see [`configuration.mjs`](./server/co
 - `WBO_HISTORY_DIR` : configures the directory where the boards are saved. Defaults to `./server-data/`.
 - `WBO_BASE_PATH` : optional external URL path prefix, such as `/wbo`, for deployments mounted under a reverse-proxy subfolder.
 - `WBO_HTML_HEAD_SNIPPET_PATH` : trusted HTML inserted before `</head>`, read once at startup. Scripts can read the package version from `document.documentElement.dataset.wboVersion`.
-- `WBO_MODERATOR_REQUIRED_BOARDS` : comma-separated board names (e.g. `anonymous`), empty/disabled by default. Listed boards pause editing and show a safety/recruitment notice while no permanent or unexpired temporary moderator is online.
+- `WBO_MODERATOR_REQUIRED_BOARDS` : comma-separated board names (e.g. `anonymous`). An online 🌷 or 🌸 lets new visitors edit.
 - `WBO_MAX_CONSTRUCTIVE_ACTIONS_PER_IP` : the constructive per-IP write limit profile. Use compact entries such as `*:40/10s anonymous:20/10s`.
 - `WBO_MAX_DESTRUCTIVE_ACTIONS_PER_IP` : the destructive per-IP write limit profile. Use compact entries such as `*:190/60s anonymous:95/60s`.
 - `WBO_IP_SOURCE` : `remoteAddress` (default) ignores forwarded headers. Behind a trusted proxy, set `X-Forwarded-For`, `Forwarded`, or a custom header such as `CF-Connecting-IP` to trust forwarded client IP, host, and protocol.
@@ -138,14 +133,17 @@ Browser telemetry uses User Timing entries named `wbo.*`; measures carry `detail
 
 ## Storage and recovery
 
-Back up `WBO_HISTORY_DIR`. Accepted edits are saved asynchronously, so a crash
-can lose changes since the last completed save. Run one server process per
-history directory; independent writers are not supported.
+Stop WBO to back up all of `WBO_HISTORY_DIR`. Run one process per directory.
+A crash can lose edits since the last completed SVG save.
 
-When upgrading a directory with old `board-*.json` files, stop WBO and run
+`state/wbo.sqlite` stores ban history, temporary grants, and board connection
+timestamps. Include it in backups.
+
+With WBO stopped, convert old `board-*.json` files by running
 `node scripts/migrate-json-boards.mjs /path/to/history` as the board directory
-owner before restarting. The script needs only Node.js. It keeps the JSON
-originals and skips boards that already have an SVG or `.svg.bak` file.
+owner. Existing SVGs and recovery files are kept. Originals for renamed boards
+move to `wbo-backup-legacy-json`. If a board needs a suffix, the converter
+prints its replacement URL.
 
 Failed loads leave unreadable SVGs in place; a validated `.svg.bak` replaces
 them after quarantine. Staging files are not backups.

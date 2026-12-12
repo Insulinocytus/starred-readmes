@@ -7,8 +7,8 @@
 
 Docker-Android is a docker image built to be used for everything related to Android. It can be used for Application development and testing (native, web and hybrid-app).
 
-Sponsors
---------
+Gold Sponsors
+-------------
 
 <p align="center">
   <a href="https://www.webshare.io/?referral_code=0f7q99htymgf">
@@ -214,7 +214,7 @@ Genymotion
 ----------
 
 <p align="center">
-  <img id="geny" src="./images/logo_genymotion_and_dockerandroid.png" />
+  <img id="geny" src="./images/logo_genymotion_and_dockerandroid.png" width="300"/>
 </p>
 
 For you who do not have ressources to maintain the simulator or to buy machines or need different device profiles, you can give a try by using [Genymotion SAAS](https://cloud.geny.io/). Docker-Android is [integrated with Genymotion](https://www.genymotion.com/blog/partner_tag/docker/) on different cloud services, e.g. Genymotion SAAS, AWS, GCP, Alibaba Cloud. Please follow [this document](./documentations/THIRD_PARTY_GENYMOTION.md) for more detail.
@@ -279,6 +279,17 @@ List pro-version images:
 |-|-|-|budtmo2/docker-android-pro:selenium|budtmo2/docker-android-pro:selenium_<release_version>|
 
 This [document](./documentations/DOCKER-ANDROID-PRO.md) contains detail information about how to use docker-android-pro.
+
+Bronze Sponsors
+---------------
+
+<p align="center">
+  <a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=docker_android_github_sponsorship">
+    <img src="./images/sponsor_byteful.png" alt="Byteful" width="400">
+  </a>
+</p>
+
+[Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=docker_android_github_sponsorship) supplies ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools. **Use code DOCKERANDROID10: 10% off residential proxies.**
 
 LICENSE
 -------

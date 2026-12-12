@@ -88,6 +88,7 @@ The table below identifies the services this tool supports and some example serv
 | [Brevo](https://appriseit.com/services/brevo/) | brevo://  | (TCP) 443   | brevo://APIToken:FromEmail/<br />brevo://APIToken:FromEmail/ToEmail<br />brevo://APIToken:FromEmail/ToEmail1/ToEmail2/ToEmailN/
 | [CallMeBot](https://appriseit.com/services/callmebot/) | callmebot:// | (TCP) 443   | callmebot://APIKey/Phone<br />callmebot://APIKey/UUID?mode=signal<br />callmebot://APIKey<br />callmebot://@user1/@user2/@userN<br />callmebot://@user?mode=call
 | [CallMeMCP](https://appriseit.com/services/callmemcp/) | callmemcp:// | (TCP) 443 | callmemcp://Number<br />callmemcp://Number?mode=call
+| [ClawdCall](https://appriseit.com/services/clawdcall/) | clawdcall:// | (TCP) 443 | clawdcall://ApiKey/ToPhoneNo<br />clawdcall://ApiKey/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN
 | [Chanify](https://appriseit.com/services/chanify/) | chantify://    | (TCP) 443    | chantify://token
 | [Delta Chat](https://appriseit.com/services/deltachat/) | deltachat:// or deltachats:// | (TCP) 25 or 587 | deltachat://user:pass@smtp.example.com/friend@example.org<br />deltachats://user:pass@smtp.example.com/friend1@example.org/friend2@example.org
 | [Discord](https://appriseit.com/services/discord/)  | discord://   | (TCP) 443   | discord://webhook_id/webhook_token<br />discord://avatar@webhook_id/webhook_token
@@ -112,6 +113,7 @@ The table below identifies the services this tool supports and some example serv
 | [Gupshup](https://appriseit.com/services/gupshup/) | gupshup://   | (TCP) 443   | gupshup://AppName:ApiKey@FromPhoneNo/ToPhoneNo<br/>gupshup://AppName:ApiKey@FromPhoneNo/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN/<br/>gupshup://AppName:ApiKey@FromPhoneNo/ToPhoneNo?template=TemplateID&:body=1
 | [Guilded](https://appriseit.com/services/guilded/)  | guilded://   | (TCP) 443   | guilded://webhook_id/webhook_token<br />guilded://avatar@webhook_id/webhook_token
 | [Home Assistant](https://appriseit.com/services/homeassistant/)       | hassio:// or hassios://   | (TCP) 8123 or 443 | hassio://hostname/accesstoken<br />hassio://user@hostname/accesstoken<br />hassio://user:password@hostname:port/accesstoken<br />hassio://hostname/optional/path/accesstoken
+| [hook2push](https://appriseit.com/services/hook2push/) | hook2push://   | (TCP) 443   | hook2push://token<br />hook2push://secret@token<br />hook2push://token?urgent=yes&click=https://example.com
 | [HumHub](https://appriseit.com/services/humhub/) | humhub:// or humhubs:// | (TCP) 80 or 443 | humhubs://token@hostname/container_id<br />humhubs://user:password@hostname/container_id<br />humhubs://token@hostname/id1/id2/id3
 | [IFTTT](https://appriseit.com/services/ifttt/) | ifttt://    | (TCP) 443    | ifttt://webhooksID/Event<br />ifttt://webhooksID/Event1/Event2/EventN<br/>ifttt://webhooksID/Event1/?+Key=Value<br/>ifttt://webhooksID/Event1/?-Key=value1
 | [ilert](https://appriseit.com/services/ilert/) | ilert://  | (TCP) 443 | ilert://IntegrationKey<br />ilert://IntegrationKey?priority=high<br />ilert://IntegrationKey?action=resolve&dedup=key
@@ -203,6 +205,7 @@ The table below identifies the services this tool supports and some example serv
 | [Syslog](https://appriseit.com/services/syslog/) | syslog://  | n/a | syslog://<br />syslog://Facility
 | [Taskade](https://appriseit.com/services/taskade/) | taskade:// | (TCP) 443 | taskade://AccessToken/ProjectID<br/>taskade://AccessToken/ProjectID1/ProjectID2/ProjectIDN
 | [Telegram](https://appriseit.com/services/telegram/) | tgram:// or telegram:// | (TCP) 443   | tgram://bottoken/ChatID<br />tgram://bottoken/ChatID1/ChatID2/ChatIDN
+| [Todoist Comms](https://appriseit.com/services/tdcomms/) | tdcomms:// | (TCP) 443 | tdcomms://APIToken/#ChannelID<br/>tdcomms://APIToken/+ThreadID<br/>tdcomms://APIToken/#ChannelID1/#ChannelID2/+ThreadIDN
 | [Twitter](https://appriseit.com/services/twitter/) | twitter://  | (TCP) 443   | twitter://CKey/CSecret/AKey/ASecret<br/>twitter://user@CKey/CSecret/AKey/ASecret<br/>twitter://CKey/CSecret/AKey/ASecret/User1/User2/User2<br/>twitter://CKey/CSecret/AKey/ASecret?mode=tweet
 | [Twist](https://appriseit.com/services/twist/) | twist://  | (TCP) 443   | twist://password:login<br/>twist://password:login/#channel<br/>twist://password:login/#team:channel<br/>twist://password:login/#team:channel1/channel2/#team3:channel
 | [Vapid (WebPush)](https://appriseit.com/services/vapid/) | vapid://    | (TCP) 443    | vapid://subscriber/target<br/>vapid://subscriber/target?subfile=path&keyfile=path
@@ -258,6 +261,7 @@ SMS Notifications for the most part do not have a both a `title` and `body`.  Th
 | [MSG91](https://appriseit.com/services/msg91/) | msg91://  | (TCP) 443   | msg91://TemplateID@AuthKey/ToPhoneNo<br/>msg91://TemplateID@AuthKey/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN/
 | [Plivo](https://appriseit.com/services/plivo/) | plivo://  | (TCP) 443   | plivo://AuthID@Token@FromPhoneNo<br/>plivo://AuthID@Token/FromPhoneNo/ToPhoneNo<br/>plivo://AuthID@Token/FromPhoneNo/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN/
 | [RingCentral](https://appriseit.com/services/ringcentral/) | ringc://  | (TCP) 443   | ringc://SourcePhoneNo:Password@ClientID/ClientSecret<br/>ringc://SourcePhoneNo:JWTToken@ClientID/ClientSecret/ToPhoneNo<br/>ringc://SourcePhoneNo:JWTToken@ClientID/ClientSecret/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN/
+| [SelfPing](https://appriseit.com/services/selfping/) | selfping://  | (TCP) 443   | selfping://ApiKey
 | [SerwerSMS](https://appriseit.com/services/serwersms/) | serwersms://  | (TCP) 443   | serwersms://user:password@SenderName/+ToPhoneNo<br/>serwersms://user:password@SenderName/+ToPhoneNo1/+ToPhoneNo2<br/>serwersms://user:password@SenderName/%23GroupID
 | [Seven](https://appriseit.com/services/seven/)                                   | seven://                    | (TCP) 443   | seven://ApiKey/FromPhoneNo<br/>seven://ApiKey/FromPhoneNo/ToPhoneNo<br/>seven://ApiKey/FromPhoneNo/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN/
 | [Société Française du Radiotéléphone (SFR)](https://appriseit.com/services/sfr/) | sfr://   | (TCP) 443    | sfr://user:password>@spaceId/ToPhoneNo<br/>sfr://user:password>@spaceId/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN/

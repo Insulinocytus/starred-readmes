@@ -119,6 +119,7 @@ Prior versions of Jackett are no longer supported.
  * Mac Torrents Download
  * Magnet Cat
  * MagnetDownload
+ * Magnetissimo (Local DHT) [[site](https://github.com/sergiotapia/magnetissimo)]
  * MegaPeer
  * MejorTorrent
  * Mikan
@@ -268,6 +269,7 @@ Prior versions of Jackett are no longer supported.
  * alingPT
  * AlphaRatio (AR)
  * AmigosShareClub (ASC)
+ * Angel-of-Liberty
  * AnimeBytes (AB)
  * AnimeTorrents.ro (Anime Torrents Romania)
  * AnimeZ (AnimeTorrents)
@@ -306,6 +308,7 @@ Prior versions of Jackett are no longer supported.
  * BitTorrentFiles
  * BiTTuRK
  * BJ-Share (BJ) [![(invite needed)][inviteneeded]](#)
+ * BlueBird
  * BlueTorrents
  * BlurayTracker
  * Blutopia (BLU)
@@ -338,6 +341,7 @@ Prior versions of Jackett are no longer supported.
  * CrabPT (蟹黄堡)
  * CrazySpirits
  * CrnaBerza
+ * Crumbs [![(invite needed)][inviteneeded]](#)
  * cspt (财神)
  * cyanbug (大青虫)
  * CyclingArchiveClub [![(invite needed)][inviteneeded]](#)
@@ -475,7 +479,6 @@ Prior versions of Jackett are no longer supported.
  * Mansão dos Animes (MDAN)
  * March [![(invite needed)][inviteneeded]](#)
  * Matrix
- * Memphis
  * MeseVilág (Fairytale World)
  * MetalGuru [![(invite needed)][inviteneeded]](#)
  * MidnightScene

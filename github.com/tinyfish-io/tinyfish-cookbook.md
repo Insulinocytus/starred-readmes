@@ -173,6 +173,14 @@ The 13 winning builds from the second Bounty Drop: licence checks at official re
 
 The four winning builds from the TinySet and TinyResearch launch bounties: an investor finder and a spreadsheet zombie checker on TinySet, and a claim tracer and a licence comparison tool on TinyResearch. See [all the winners](./TinySet_TinyResearch_Launch_Bounty_Winners/README.md).
 
+### 12 Days of Agents
+
+One small-business job a day you can hand to an AI agent, as a skill: competitor prices, checkout testing, finding leads, comparing vendors, form outreach, review alerts and more. See [all the days](./12_Days_Of_Agents/README.md).
+
+### Hire Your Agency
+
+A small business's whole marketing agency as skills: a lead that gets to know the business and gives a stand-up, plus Paid Ads, SEO and AI search, Web edits, Market sentiment and Social media roles. See [the team](./Hire_Your_Agency/README.md).
+
 ### Shopping & Deals
 
 | Recipe | Description |

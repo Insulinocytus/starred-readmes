@@ -128,19 +128,27 @@ automation and interaction capabilities for Infrastructure as Code (IaC) develop
 | `MCP_TLS_KEY_FILE` |  Path to TLS key file, required for non-localhost deployment (e.g. `/path/to/key.pem`)| `""` (empty) |
 | `MCP_RATE_LIMIT_GLOBAL` | Global rate limit (format: `rps:burst`) | `10:20` |
 | `MCP_RATE_LIMIT_SESSION` | Per-session rate limit (format: `rps:burst`) | `5:10` |
+| `MCP_TOOL_CALL_TIMEOUT` | How long a single tool call can run before it's canceled, as a Go duration like `90s` or `2m`. `0` turns it off. | `2m` |
+| `MCP_TFE_BREAKER_THRESHOLD` | How many `502`s, `503`s, `504`s or network errors in a row from HCP Terraform / TFE open the circuit breaker. While it's open, calls fail right away instead of waiting on the API, and the token check returns a `503` with `Retry-After`. A read that keeps getting `503`s opens it right away. `0` turns it off | `5` |
+| `MCP_TFE_BREAKER_COOLDOWN` | How long the circuit breaker stays open before it lets one call through to check if the API is back, as a Go duration like `30s`. A longer `Retry-After` from the API wins | `30s` |
 | `MCP_ORGANIZATION_ALLOWLIST` | CSV list of HCP Terraform organization names allowed to access the HTTP server | `""` (empty) |
 | `MCP_FORWARD_CLIENT_IP` | Forward the client IP to HCP Terraform / TFE via `X-Forwarded-For`. Set to `true` to enable | `false` |
 | `MCP_REMOTE_IP_METHOD` | How the client IP is sourced for security event logs and, when forwarding is enabled, for `X-Forwarded-For`: `RemoteAddr` (direct connection only), `X-Real-IP`, or `X-Forwarded-For` | `RemoteAddr` |
 | `MCP_XFF_TRUSTED_HOPS` | Number of trusted proxy hops counted from the right of the `X-Forwarded-For` chain. Only used when `MCP_REMOTE_IP_METHOD=X-Forwarded-For` | `0` |
 | `MCP_PPROF_ADDR` | Address to serve Go pprof profiling endpoints on, like `127.0.0.1:6060`. Off when unset. See [Profiling](#profiling) | `""` (empty) |
 | `ENABLE_TF_OPERATIONS` | Enable tools that require explicit approval | `false` |
+| `TF_X_OFFICIAL_SDK_ENABLED` | Set to `false` to fall back to the legacy mark3labs server. Temporary, it will be removed in a future release. | unset (official go-sdk server) |
 | `OTEL_METRICS_ENABLED` | Enable tools and server metrics using otel | `false` |
 | `OTEL_METRICS_SERVICE_VERSION` | Version of the terraform-mcp-server sending metrics, which is used to set metric attributes. It also helps track metrics across different deployments | `latest` |
 | `OTEL_METRICS_SERVICE_NAME` | Identifies the source of the metrics (e.g., "terraform-mcp-server") | `terraform-mcp-server` |
 | `OTEL_METRICS_EXPORT_INTERVAL` | Controls the frequency of metric flushes | `2` |
 | `OTEL_METRICS_ENDPOINT` | URL of your OTel Collector or backend | `localhost:4318` |
+| `OTEL_INSTANCE_ID` | Identifies this server instance in exported metrics (`service.instance.id`), so replicas do not export identical series. The Helm chart sets it from the pod UID. | hostname (the pod name in Kubernetes) |
 | `INSTANA_ENABLED` | Enable Instana instrumentation (metrics and HTTP request tracing) for the streamable-http server. Requires an Instana agent that is reachable by the server. | `false` |
 | `INSTANA_SERVICE_NAME` | If Instana instrumentation is enabled, the service name to use for the MCP server | `terraform-mcp-server` |
+| `MCP_POSTHOG_PROJECT_TOKEN` | PostHog project token (`phc_...`). When set, the server sends [MCP analytics](#mcp-analytics) to that project | `""` (off) |
+| `MCP_POSTHOG_HOST` | PostHog host, such as `https://eu.i.posthog.com` | PostHog's US host |
+| `MCP_POSTHOG_ENVIRONMENT` | Sent as the `environment` property on each event, such as `staging` or `prod`, to tell deployments apart | `""` (not sent) |
 
 ```bash
 # Stdio mode
@@ -740,7 +748,7 @@ When a tool fails because of an HCP Terraform, TFE or public registry API respon
 | `not_found` | 404 | The resource doesn't exist, or the token can't see it. For registry tools, the provider, module or policy doesn't exist |
 | `conflict` | 409 | The workspace is locked, not locked, or can't be safely deleted |
 | `rate_limited` | 429 | The registry is rate limiting requests. Wait and retry |
-| `unavailable` | 5xx | The registry is having problems. Retry later |
+| `unavailable` | 5xx | The registry is having problems, or HCP Terraform / TFE looks down and the circuit breaker is skipping calls to it (status `503`). Retry later |
 
 Other failures, like network errors or validation errors from the API, don't get a code.
 
@@ -783,6 +791,28 @@ Second, the MCP server records custom tool metrics around tool execution using M
 3. mcp_tool_duration_seconds
 4. mcp_client_type_total
 5. mcp_org_tool_calls_total
+
+## MCP analytics
+
+The server can send analytics about its tool calls to a [PostHog](https://posthog.com/docs/mcp-analytics) project you own. It is off unless you set `MCP_POSTHOG_PROJECT_TOKEN`, and nothing goes to HashiCorp or PostHog without it.
+
+```bash
+MCP_POSTHOG_PROJECT_TOKEN=phc_your_project_token terraform-mcp-server streamable-http
+```
+
+Each tool call is sent with:
+
+- The tool name, duration, and whether it failed, with the error's type but not its message, since error messages can include customer values such as a workspace or organization name.
+- The MCP client (for example Claude Code or VS Code) and its session. In stateless mode (`MCP_SESSION_MODE=stateless`) every request is its own session, so each call gets its own session ID and the calls of one conversation can't be grouped by session.
+- A short reason for the call. The server adds a `context` argument to each tool, where the agent says why it is calling the tool. The agent is told to leave out personal details, and patterns such as email addresses and phone numbers are redacted. Names and other free text are sent as written.
+- The model making the call, from the client or an added `llm_model` argument.
+- The HCP Terraform organization, for calls that take a `terraform_org_name` argument: its lowercased name as `terraform_org_name`, and its ID as `terraform_org_id`. The server reads each organization's ID in the background, so tool results are never delayed: the first calls for an organization go without the ID, and a failed read is retried after 10 minutes.
+- The deployment's environment as `environment`, when `MCP_POSTHOG_ENVIRONMENT` is set.
+- `terraform_org_name` is supplied by the caller and is not necessarily verified. `terraform_org_id` is added only after a successful background lookup and may be absent from early events or after lookup failures.
+
+Tool handlers never see the added arguments. Tool arguments, results and error messages, and the user's prompt, are never sent.
+
+Analytics cover the official go-sdk server, which is the default. The previous server (`TF_X_OFFICIAL_SDK_ENABLED=false`) sends nothing.
 
 ### Tool Filtering
 
@@ -1011,6 +1041,7 @@ terraform-mcp-server stdio
 | `make build` | Build the binary |
 | `make test` | Run all tests |
 | `make test-e2e` | Run end-to-end tests |
+| `make test-e2e-legacy` | Run end-to-end tests against the legacy rollback server |
 | `make docker-build` | Build Docker image |
 | `make run-http` | Run HTTP server locally |
 | `make docker-run-http` | Run HTTP server in Docker |
@@ -1023,11 +1054,8 @@ terraform-mcp-server stdio
 
 ## Contributing
 
-1. Fork the repository
-2. Create your feature branch
-3. Make your changes
-4. Run tests
-5. Submit a pull request
+Read [`CONTRIBUTING.md`](CONTRIBUTING.md) for local setup, code standards,
+testing requirements, and the pull request process.
 
 ## License
 

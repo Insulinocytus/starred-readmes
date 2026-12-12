@@ -8,7 +8,7 @@
     </div>
     Turn Any Website Into A Structured API
 </h3>
-<p align="center"><a href="https://github.com/getmaxun/maxun/blob/develop/README.md">English</a> • <a href="./README.zh-CN.md">简体中文</a> • <a href="./README.ja.md">日本語</a></p>
+<p align="center"><a href="https://github.com/getmaxun/maxun/blob/develop/README.md">English</a> • <a href="./README.zh-CN.md">简体中文</a> • <a href="./README.zh-TW.md">繁體中文</a> • <a href="./README.ja.md">日本語</a></p>
 
 <p align="center">
 The open-source web data platform for real-time web scraping, crawling, search, monitoring and AI data extraction.
@@ -50,16 +50,6 @@ The open-source web data platform for real-time web scraping, crawling, search, 
 </td>
 </tr>
 
-<tr>
-<td width="20%" align="center" valign="middle">
-<a href="https://www.swiftproxy.net/?ref=maxun">
-  <img src="https://github.com/user-attachments/assets/a1d2309b-d3bd-45e6-8760-ce1f8dcd18b9" alt="Swiftproxy" width="240" height="130">
-</a>
-</td>
-<td width="80%" valign="middle">
-<a href="https://www.swiftproxy.net/?ref=maxun"><strong>Swiftproxy</strong></a> provides 90M+ residential IPs across 220+ locations worldwide, helping Maxun users scrape websites, access geo-restricted content, and collect web data across different regions. Supports rotating and static residential proxies, HTTP(S), and SOCKS5. <strong>Free testing available. </strong><strong>Discount:</strong> <code>PROXY90</code> - 10% off.
-</td>
-</tr>
 
 <tr>
 <td width="20%" align="center" valign="middle">
