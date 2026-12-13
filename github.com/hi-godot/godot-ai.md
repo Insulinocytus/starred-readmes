@@ -41,7 +41,7 @@ You need **Godot 4.7+**, [uv](https://docs.astral.sh/uv/getting-started/installa
    `your-project/addons/godot_ai/`.
 3. **Enable it:** **Project → Project Settings → Plugins → Godot AI**.
 4. **Connect your client:** in the **Godot AI** dock, press **Configure** next
-   to your client, or **Configure all**. Restart the client if it doesn't
+   to your client. Restart the client if it doesn't
    notice the change.
 
 <p align="center">
@@ -61,7 +61,7 @@ Cursor, VS Code, Antigravity, Gemini CLI, and Hermes Agent, and shows a
 
 - Use the dock-generated command: it pins the matching version, ports, and
   tool domains. v4 clients connect through `godot-ai attach` over stdio; a bare
-  `http://127.0.0.1:8000/mcp` entry cannot authenticate.
+  `http://127.0.0.1:8642/mcp` entry cannot authenticate.
 - Updates repin owned client entries automatically. The default scope is
   global, so this also redirects other projects still on an older version;
   update them too. Reconfigure after changing ports, telemetry preferences, or
@@ -88,6 +88,33 @@ touch other server entries. **Remove** affects only the selected scope.
 Launch Godot from the project directory so the client CLI writes configuration
 in the right place. Claude Code also requires one-time approval from `claude`
 run inside that project.
+
+</details>
+
+<details>
+<summary><strong>Two editors at once</strong></summary>
+
+Two Godot editors share one Godot AI server and one client entry when they use
+the same ports and Godot AI version. The AI lists the connected editors with the
+`session_manage` tool's `list` op and picks one for the commands that follow
+with `session_activate`.
+
+When the AI works in both editors at once, for example with parallel agents, it
+must pass the `session_id` argument on every tool call instead of using
+`session_activate`. Switching the active editor affects the other agent too.
+
+If the projects have different Godot AI versions, the second editor cannot join.
+Change **Server Ports** in the **Settings** tab of **Clients & Tools**. This
+updates the Godot Editor Settings for every project in the same install. The
+first editor uses the new ports after it reloads and then needs its clients
+reconfigured.
+
+Most clients keep one `godot-ai` entry per user, such as in
+`~/.cursor/mcp.json`. Pressing **Configure** rewrites this shared entry. Press
+**Configure** in the second editor to redirect the client to it. To restore the
+first editor's entry, press **Configure** or **Use With This Editor** in the
+first editor. For independent ports, use a separate Godot install. Place a
+`._sc_` or `_sc_` file next to its executable for self-contained mode.
 
 </details>
 
@@ -145,7 +172,7 @@ it at your own risk.
 ```text
 MCP client
   → godot-ai attach (stdio)
-  → Python server (authenticated HTTP, port 8000)
+  → Python server (authenticated HTTP, port 8642)
   → Godot editor plugin (authenticated WebSocket, port 9500)
 ```
 

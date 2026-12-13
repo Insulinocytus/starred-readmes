@@ -61,10 +61,10 @@ winget install --id 9N6623X973JV --source msstore
 - **Live pins** — scroll over a pin to zoom around the pointer, <kbd>Ctrl</kbd>/<kbd>Command</kbd> + scroll to change opacity, <kbd>L</kbd> to lock its position, and <kbd>Ctrl</kbd>/<kbd>Command</kbd> + <kbd>0</kbd> to reset the view
 - **11 tools** — select, pen, highlighter, laser, arrow, rectangle, ellipse, line, eraser, text, stamp
 - **Stroke styles** — press <kbd>D</kbd> to cycle solid → dashed → dotted (<kbd>Shift</kbd>+<kbd>D</kbd> reverses) for pen, line, arrow, rectangle, and ellipse
-- **Shape fill** — press <kbd>F</kbd> to step rectangles and ellipses through outline → 25% → 50% → 75% → solid (<kbd>Shift</kbd>+<kbd>F</kbd> reverses): translucent fills highlight an area without hiding it, solid fills cover content on screen; press <kbd>B</kbd> to hide or show the border of a filled shape for a clean highlight block; with a selection, edits the selected shapes
+- **Shape fill** — press <kbd>F</kbd> to step rectangles and ellipses through outline → 25% → 50% → 75% → solid (<kbd>Shift</kbd>+<kbd>F</kbd> reverses): translucent fills highlight an area without hiding it, solid fills cover content on screen; filled shapes start without a border, and <kbd>B</kbd> shows or hides it for a clean highlight block; on a mosaic mask, <kbd>F</kbd> returns it to a color fill; with a selection, edits the selected shapes
 - **Hold to straighten** — while drawing with pen/highlighter, hold still ~0.5s to lock into a straight line and keep dragging to preview (only strokes close to a straight line snap — gentle arcs flatten, while waves, loops and elbows keep their hand-drawn shape); hold <kbd>Alt</kbd> to draw a perfect line immediately
 - **Brush strokes** — pen width follows how fast you write (thin when you race, thick when you dwell), with a short, sharp landing and a long trailing tail, so handwriting looks brushed; toggle it in **Settings → General**
-- **Marquee batch edit** — press <kbd>V</kbd> for Select: box/click select, group drag, corner reshape, top-handle rotate, <kbd>Delete</kbd> to remove
+- **Marquee batch edit** — press <kbd>V</kbd> for Select: box/click select, press <kbd>V</kbd> again for free-form lasso (the last choice is remembered), double-press <kbd>V</kbd> to select all (again to clear) or press <kbd>Ctrl</kbd>/<kbd>Command</kbd>+<kbd>A</kbd> to select all, group drag, corner reshape, top-handle rotate, <kbd>Delete</kbd> to remove
 - **Flexible toolbar** — press <kbd>Space</kbd> to toggle, or enable **always-on** in Settings; compact panel with **Expand** for full options, undo, copy, and whiteboard actions in-panel; **independent floating window** with drawing / click-through toggles
 - **Click-through mode** — interact with apps below while staying in the session; toggle via toolbar buttons, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd> (global), or <kbd>X</kbd> / <kbd>`</kbd> while drawing; disabled in whiteboard mode
 - **Full keyboard control** — every action has a shortcut, no menus needed
@@ -161,8 +161,9 @@ On **macOS**, use <kbd>Command</kbd> (⌘) in place of <kbd>Ctrl</kbd>, and <kbd
 | Undo / Redo | <kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd> | <kbd>Command</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd> |
 | Stroke width | <kbd>Ctrl</kbd> + Scroll | <kbd>Command</kbd> + Scroll (pen, laser & shapes share; highlighter/eraser/text separate) |
 | Stroke style (solid / dashed / dotted) | <kbd>D</kbd> / <kbd>Shift</kbd>+<kbd>D</kbd> | <kbd>D</kbd> / <kbd>Shift</kbd>+<kbd>D</kbd> (pen, line, arrow, rect, ellipse) |
-| Fill (outline / 25% / 50% / 75% / solid) | <kbd>F</kbd> / <kbd>Shift</kbd>+<kbd>F</kbd> | <kbd>F</kbd> / <kbd>Shift</kbd>+<kbd>F</kbd> (rect, ellipse) |
-| Border on / off (filled shapes) | <kbd>B</kbd> | <kbd>B</kbd> (filled rect, ellipse) |
+| Fill (outline / 25% / 50% / 75% / solid) | <kbd>F</kbd> / <kbd>Shift</kbd>+<kbd>F</kbd> | <kbd>F</kbd> / <kbd>Shift</kbd>+<kbd>F</kbd> (rect, ellipse; on a mask, F returns to a color fill) |
+| Mosaic fill | <kbd>M</kbd> | <kbd>M</kbd> (rect, ellipse: opaque tiles of the desktop under the shape; press F for a color fill) |
+| Border on / off (filled shapes, off by default) | <kbd>B</kbd> | <kbd>B</kbd> (filled rect, ellipse) |
 | Exit | <kbd>Esc</kbd> | <kbd>Esc</kbd> |
 
 <details>
@@ -184,7 +185,7 @@ On **macOS**, use <kbd>Command</kbd> (⌘) in place of <kbd>Ctrl</kbd>, and <kbd
 
 | Action | Effect |
 | :--- | :--- |
-| Select tool (<kbd>V</kbd>) | Marquee or click to select; drag selection as a group; drag corners to resize, top handle to rotate (<kbd>Shift</kbd> snaps; <kbd>Alt</kbd> resizes from the center); double-press <kbd>V</kbd> (or double-click the toolbar Select button) to select all; repeat to clear; <kbd>Delete</kbd> / <kbd>Backspace</kbd> to remove; <kbd>Esc</kbd> clears selection |
+| Select tool (<kbd>V</kbd>) | Marquee or click to select; press <kbd>V</kbd> again for free-form lasso selection (remembered for next time); double-press <kbd>V</kbd> to select all (again to clear) or press <kbd>Ctrl</kbd>/<kbd>Command</kbd>+<kbd>A</kbd> to select all; drag selection as a group; drag corners to resize, top handle to rotate (<kbd>Shift</kbd> snaps; <kbd>Alt</kbd> resizes from the center); <kbd>Delete</kbd> / <kbd>Backspace</kbd> to remove; <kbd>Esc</kbd> clears selection |
 | Element dragging | In General settings: **Off** / **Hover drag** / **Hold Ctrl to drag** |
 | Double-click existing text | Re-enter **edit mode** for that text |
 | Double-click empty area in <kbd>T</kbd> mode | Create a new text input at cursor position |
@@ -195,8 +196,8 @@ On **macOS**, use <kbd>Command</kbd> (⌘) in place of <kbd>Ctrl</kbd>, and <kbd
 | :--- | :--- |
 | <kbd>Q</kbd> / <kbd>E</kbd> | Previous / Next color |
 | <kbd>D</kbd> / <kbd>Shift</kbd>+<kbd>D</kbd> | Cycle solid → dashed → dotted (Shift reverses); pen, line, arrow, rectangle, ellipse |
-| <kbd>F</kbd> / <kbd>Shift</kbd>+<kbd>F</kbd> | Cycle outline → 25% → 50% → 75% → solid fill (Shift reverses); rectangle, ellipse |
-| <kbd>B</kbd> | Hide / show the border of a filled rectangle or ellipse |
+| <kbd>F</kbd> / <kbd>Shift</kbd>+<kbd>F</kbd> | Cycle outline → 25% → 50% → 75% → solid fill (Shift reverses); rectangle, ellipse. On a mosaic mask, F returns to a color fill |
+| <kbd>B</kbd> | Show / hide the border of a filled rectangle or ellipse (filled shapes start borderless) |
 | Right-click | Hold to erase; release restores the previous tool |
 
 #### Other

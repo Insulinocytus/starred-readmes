@@ -52,6 +52,8 @@ Windows and Linux (NVIDIA CUDA, AMD ROCm, Intel Arc) are supported, as is Linux 
 - [License](#license)
 - [Change History](#change-history)
   - [Upcoming release (dev)](#upcoming-release-dev)
+  - [v28.0.0](#v2800)
+  - [v27.1.0](#v2710)
   - [v27.0.0](#v2700)
   - [v26.0.0](#v2600)
 
@@ -158,68 +160,29 @@ The public GitHub `README.md` may still use marketing badges; the **in-app About
 
 ## Custom Path Defaults with `config.toml`
 
-The GUI supports a configuration file named `config.toml` that allows you to set default paths for many of the input fields. This is useful for avoiding repetitive manual selection of directories every time you start the GUI.
+`config.toml` holds your own default values. The GUI reads it at start and fills in the fields, so you do not have to pick the same folders each time.
 
-**Purpose of `config.toml`:**
+1. Copy `config example.toml` in the `kohya_ss` folder and name the copy `config.toml`.
+2. Open it in a text editor and change the values you want. Delete the lines you do not need: those fields keep the GUI's own default.
+3. Restart the GUI.
 
-*   Pre-fill default directory paths for pretrained models, datasets, output folders, LoRA models, etc.
-*   Streamline your workflow by having the GUI remember your preferred locations.
-
-**How to Use and Customize:**
-
-1.  **Create your configuration file:**
-    *   In the root directory of the `kohya_ss` repository, you'll find a file named `config example.toml`.
-    *   Copy this file and rename the copy to `config.toml`. This `config.toml` file will be automatically loaded when the GUI starts.
-2.  **Edit `config.toml`:**
-    *   Open `config.toml` with a text editor.
-    *   The file uses TOML (Tom's Obvious, Minimal Language) format, which consists of `key = "value"` pairs.
-    *   Modify the paths for the keys according to your local directory structure.
-    *   **Important:**
-        *   Use absolute paths (e.g., `C:/Users/YourName/StableDiffusion/Models` or `/home/yourname/sd-models`).
-        *   Alternatively, you can use paths relative to the `kohya_ss` root directory.
-        *   Ensure you use forward slashes (`/`) for paths, even on Windows, as this is generally more compatible with TOML and Python.
-        *   Make sure the specified directories exist on your system.
-
-**Structure of `config.toml`:**
-
-The `config.toml` file can have several sections, typically corresponding to different training modes or general settings. Common keys you might want to set include:
-
-*   `model_dir`: Default directory for loading base Stable Diffusion models.
-*   `lora_model_dir`: Default directory for saving and loading LoRA models.
-*   `output_dir`: Default base directory for training outputs (images, logs, model checkpoints).
-*   `dataset_dir`: A general default if you store all your datasets in one place.
-*   Specific input paths for different training tabs like Dreambooth, Finetune, LoRA, etc. (e.g., `db_model_dir`, `ft_source_model_name_or_path`).
-
-**Example Configurations:**
-
-Here's an example snippet of what your `config.toml` might look like:
+Values belong to a section, such as `[folders]`. `config example.toml` lists the sections and keys. For example:
 
 ```toml
-# General settings
-model_dir = "C:/ai_stuff/stable-diffusion-webui/models/Stable-diffusion"
-lora_model_dir = "C:/ai_stuff/stable-diffusion-webui/models/Lora"
-vae_dir = "C:/ai_stuff/stable-diffusion-webui/models/VAE"
-output_dir = "C:/ai_stuff/kohya_ss_outputs"
-logging_dir = "C:/ai_stuff/kohya_ss_outputs/logs"
+[model]
+models_dir = "C:/ai/models"
+train_data_dir = "C:/ai/datasets/my_lora/img"
 
-# Dreambooth specific paths
-db_model_dir = "C:/ai_stuff/stable-diffusion-webui/models/Stable-diffusion"
-db_reg_image_dir = "C:/ai_stuff/datasets/dreambooth_regularization_images"
-# Add other db_... paths as needed
+[folders]
+output_dir = "C:/ai/outputs"
+reg_data_dir = "C:/ai/datasets/regularization"
+logging_dir = "C:/ai/outputs/logs"
 
-# Finetune specific paths
-ft_model_dir = "C:/ai_stuff/stable-diffusion-webui/models/Stable-diffusion"
-# Add other ft_... paths as needed
-
-# LoRA / LoCon specific paths
-lc_model_dir = "C:/ai_stuff/stable-diffusion-webui/models/Stable-diffusion" # Base model for LoRA training
-lc_output_dir = "C:/ai_stuff/kohya_ss_outputs/lora"
-lc_dataset_dir = "C:/ai_stuff/datasets/my_lora_project"
-# Add other lc_... paths as needed
-
-# You can find a comprehensive list of all available keys in the `config example.toml` file.
-# Refer to it to customize paths for all supported options in the GUI.
+[basic]
+learning_rate = 0.0001
 ```
+
+Use forward slashes (`/`) in paths, on Windows too. A path is either absolute or relative to the `kohya_ss` folder.
 
 **Using a Custom Config File Path:**
 
@@ -227,8 +190,6 @@ If you prefer to name your configuration file differently or store it in another
 
 *   On Windows: `gui-uv.bat --config D:/my_configs/kohya_settings.toml`
 *   On Linux/macOS: `./gui-uv.sh --config /home/user/my_configs/kohya_settings.toml`
-
-By effectively using `config.toml`, you can significantly speed up your training setup process. Always refer to the `config example.toml` for the most up-to-date list of configurable paths.
 
 ## Server Options
 
@@ -393,63 +354,32 @@ This entry collects what is on the `dev` branch. The version number is set when 
 
 Nothing yet.
 
-### v27.0.0
+### v28.0.0
 
-**Breaking changes. Read before you update.**
-- **uv is the only install path.** The pip and venv scripts are gone: `setup.sh`, `setup.bat`, `setup.ps1`, `setup-3.10.bat`, `setup-runpod.sh`, `gui.sh`, `gui.bat`, `gui.ps1`, the `setup/` menu scripts, every `requirements*.txt` and `config_files/`. Point shortcuts and scripts at `gui-uv.sh` or `gui-uv.bat`. The environment lives in `.venv`, so an old `venv` folder is no longer used (#3622).
-- **Python 3.11 only** (`>=3.11,<3.12`). Python 3.10 is dropped. `uv` downloads Python 3.11 for you (#3622).
-- **New GPU requirements.** NVIDIA needs driver R570 or newer (CUDA 12.8) and a Turing generation GPU or newer: RTX 20xx, GTX 16xx and later, Blackwell included. Volta (Tesla V100, Titan V) and Pascal (GTX 10xx) are no longer supported (#3627).
-- **macOS on Intel is dropped.** Apple Silicon is the only supported Mac (#3622).
-- **TensorFlow is removed.** WD14 tagging uses ONNX, which is the default. The legacy Keras path in the WD14 tab now needs a manual TensorFlow install (#3618).
-- **BLIP v1 captioning is hidden.** It cannot run on transformers 5. Use BLIP2 or GIT captioning instead (#3626).
-- **LyCORIS/iA3 is removed** from the LoRA type list, together with its two presets. The pinned LyCORIS release has no iA3 algorithm, so selecting it failed at training start (#3192, #3620).
-- **Launcher flags changed.** `kohya_gui.py` no longer accepts `--noverify`, `--requirements`, `--use-ipex` or `--use-rocm`. `gui-uv.sh` accepts `--use-rocm` and `--use-ipex` instead. Pass them on every launch (#3622).
+**Read before you update**
+- **The new GUI is now the default.** `gui-uv.sh`, `gui-uv.bat` and the Docker image open it. Each tab opens on the settings you need first, you can filter settings by name, and only the settings of the chosen architecture show. See [docs/gui_v2.md](docs/gui_v2.md).
+- **The classic GUI is still there.** Add `--classic`: `gui-uv.bat --classic` or `./gui-uv.sh --classic`. If something is missing or worse in the new GUI, please open an issue.
+- **Your saved `.json` configs open in the new GUI.** It saves `.toml` files, which the classic GUI cannot open. Your `.json` files are not changed.
+- `kohya_gui_v2.py`, the start command of the preview, is gone. Use the normal start command.
+- With `--language`, fewer labels are translated than in the classic GUI, because many labels changed.
 
-**New**
-- Linux ARM64 with an NVIDIA GPU, such as the DGX Spark (GB10), is supported. There is no `xformers` there, so training uses PyTorch's built-in attention (#3627).
-- Install guide for macOS Apple Silicon, and ROCm and Intel Arc steps in the Linux guide (#3622).
-- The repository has a `dev` branch that collects the next release. Pull requests target `dev`, and CI runs the tests on every pull request (#3628). See [CONTRIBUTING.md](CONTRIBUTING.md).
-- CI runs the tests on Linux and Windows, plus a short CPU training run on both. A GPU smoke test (`tests/smoke`) trains a few steps of every training mode before each release (#3621, #3631, #3632).
-- A test checks the training command and TOML of every shipped preset against the sd-scripts argument parsers (#3623).
-
-**Security**
-- The Hugging Face token and the Weights & Biases key are redacted from the logs, the printed training TOML, and saved GUI configs (#3603, #3620).
-- The GUI logs a warning when you use `--listen` with a non-local address or `--share` without `--username` and `--password` (#3617).
-- Fixed a regular-expression denial of service in the extra-args validation (#3617).
-- Dropping TensorFlow and bumping patched packages closes 114 of 255 Dependabot alerts. Pillow 13 closes more (#3618, #3627).
+**Fixed in the new GUI since the v27.1.0 preview**
+- **Save no longer overwrites a `.json` config you opened.** It writes a `.toml` next to it. In the preview, the `.json` file ended up holding TOML, which neither GUI could open (#3686). To repair such a file, change its extension to `.toml`.
+- It reads your `config.toml` defaults (#3687).
+- It has the Additional parameters box. Opening a `.json` config or preset that uses it dropped those settings (#3688).
 
 **Fixed**
-- LeCo training starts again. `--prompts_file` is now passed on the command line, where sd-scripts requires it (#3625).
-- Training settings that sd-scripts rejected or ignored are fixed (#3625).
-  - `bucket_reso_steps` is written as an integer.
-  - `max_token_length` is no longer written for the default of 75.
-  - `persistent_data_loader_workers` is written as a boolean.
-  - `dynamo_backend` is written only when it is a real backend.
-  - `learning_rate_te` and `train_text_encoder` go only to trainers that have them.
-  - `prior_loss_weight` is no longer sent to `sdxl_train`.
-  - The GUI-only `epoch` and `noise_offset_type` are no longer written to the TOML.
-- The Anima fine-tune tab always sends `attn_mode`, which fixes "Unsupported attention mode: None" (#3590, #3620).
-- The LoRA tab no longer overwrites the Network and Convolution Rank values that a loaded config sets (#3606, #3620).
-- The LoRA tab no longer crashes at train time when Network weights is empty (#3608).
-- Windows training subprocesses set `USE_LIBUV=0`, which fixes the "use_libuv was requested" error (#3295, #3620).
-- `gui-uv.bat` sets `PYTHONUTF8=1`, so non-ASCII paths and config values work on Windows (#3598, #3622).
-- The macOS Apple Silicon install uses a matching torch and torchvision pair and no longer installs `bitsandbytes` (#3281, #3619).
-- BLIP2 captioning uses `dtype`, which transformers 5 requires (#3626).
-- Training now runs for the Epoch count you set when Max train steps and Max train epoch are both 0. The GUI used to compute a step count that ignored bucketing, so training stopped early. sd-scripts now counts the steps itself (#2965).
-- DreamBooth "Stop TE" is now applied as a percentage of the steps. Before, sd-scripts read 50% as "stop at step 50" (#2965).
-- Training progress bars stay on one line in the console instead of printing a new line on every step (#3607).
-- The GUI starts behind an HTTP proxy. It adds localhost to `NO_PROXY` when a proxy is set (#2399).
-- Opening a config in the Finetune tab, or typing your own caption extension, no longer raises a Gradio error (#3160).
-- On Windows, training no longer fails with `UnicodeEncodeError` when the GUI was not started through `gui-uv.bat` (#3632).
+- Additional parameters and Extra accelerate launch arguments keep a quoted value together (`--name "my run"`) and keep Windows paths as typed (#3688).
+- A Weights & Biases key or Hugging Face token typed in Additional parameters is no longer saved in the config file (#3688). If you shared a config that has one, replace the key.
+- `--debug` shows debug messages again. It had no effect (#3686).
 
-**Dependencies**
-- sd-scripts v0.11.1 to v0.13.1 (#3624). The new MOSS-Image trainer and other new sd-scripts options are not in the GUI yet.
-- PyTorch 2.11.0 and torchvision 0.26.0 on CUDA 12.8, with `xformers` 0.0.35 and `bitsandbytes` 0.50.2.
-- PyTorch 2.14.1 and torchvision 0.29.1 for ROCm 7.2, Intel XPU and macOS Apple Silicon.
-- transformers 4.54.1 to 5.17.0, diffusers 0.32.2 to 0.40.0, accelerate to 1.15.0, huggingface-hub 1.32.0 and safetensors 0.8.0 (#3626).
-- gradio 6.17.3 to 6.33.0 and Pillow 13 (#3627).
-- onnx 1.17.0 to 1.22.0 and onnxruntime-gpu 1.19.2 to 1.26.0, or 1.32.0 on Linux ARM64 (#3627).
-- protobuf 5.29.6 (#3618).
+### v27.1.0
+
+See the [v27.1.0 release notes](https://github.com/bmaltais/kohya_ss/releases/tag/v27.1.0).
+
+### v27.0.0
+
+See the [v27.0.0 release notes](https://github.com/bmaltais/kohya_ss/releases/tag/v27.0.0).
 
 ### v26.0.0
 

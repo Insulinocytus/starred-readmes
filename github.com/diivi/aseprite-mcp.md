@@ -307,6 +307,8 @@ Native filters run Aseprite's own engine commands on a layer and frame:
 | `import_image_as_layer` | Import a PNG into a layer (references, premade parts) |
 | `copy_sprite` | Duplicate the .aseprite file |
 
+`export_sprite` defaults to PNG even when `output_filename` has another extension. For a GIF, set both `output_filename="sprite.gif"` and `format="gif"`. A multi-frame sprite exported as PNG can produce numbered files such as `sprite1.png` and `sprite2.png` rather than a single `sprite.png`.
+
 ### Inspection
 
 | Tool | Description |
@@ -417,12 +419,18 @@ If installed, the binary will be at `/opt/steamapps/common/Aseprite/aseprite` an
 
 An Aseprite run that takes longer than 60 seconds is stopped and reported as an error. Set `ASEPRITE_TIMEOUT_SECONDS` in `.env` to change that limit.
 
-### Installation:
+### Configure your MCP client
+
+Clone this repository and replace `/path/to/repo` with the absolute path to the checkout.
+The example assumes `uv` is on the MCP client’s PATH. If the client cannot find `uv`,
+use the absolute path to the executable as `command` instead. Escape backslashes in
+Windows paths (for example, `C:\\path\\to\\repo`).
+
 ```json
 {
   "mcpServers": {
       "aseprite": {
-          "command": "/opt/homebrew/bin/uv",
+          "command": "uv",
           "args": [
               "--directory",
               "/path/to/repo",
