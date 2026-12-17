@@ -2,7 +2,7 @@
 
 [![sync](https://github.com/Insulinocytus/starred-readmes/actions/workflows/sync.yml/badge.svg)](https://github.com/Insulinocytus/starred-readmes/actions/workflows/sync.yml)
 
-A weekly GitHub Actions job that mirrors the README of every public repository I have starred into this repo, one file per repository:
+A daily GitHub Actions job that mirrors the README of every public repository I have starred into this repo, one file per repository:
 
 ```
 github.com/<owner>/<repo>.md
