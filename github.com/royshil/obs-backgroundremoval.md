@@ -5,6 +5,8 @@ SPDX-FileCopyrightText: 2023-2026 Kaito Udagawa <umireon@kaito.tokyo>
 SPDX-License-Identifier: Apache-2.0
 -->
 
+<img src="docs/logo.svg" alt="The Background Removal plugin logo" width="128" height="128">
+
 # Background Removal / Virtual Green-screen & Low-Light Enhance for OBS Studio
 
 Virtual Green-screen for OBS Studio, running on the same GPU as OBS Studio
@@ -31,13 +33,14 @@ Your video never leaves your computer. The plugin goes online only to check the 
 | macOS       | 13 or later     | PKG     | 1    |
 | Debian      | Stable or later | DEB     | 1    |
 | Ubuntu      | 24.04 or later  | DEB     | 1    |
-| Fedora      | The latest      | RPM     | 1    |
+| Fedora      | 44 or later     | RPM     | 1    |
 | Linux Mint  | 22 or later     | DEB     | 2    |
 | Pop!_OS     | 24.04 or later  | DEB     | 2    |
 | Arch Linux  | Rolling         | AUR     | -    |
 | EndeavourOS | Rolling         | AUR     | -    |
 | Manjaro     | Rolling         | AUR     | -    |
 | CachyOS     | Rolling         | AUR     | -    |
+| openSUSE    | Tumbleweed      | Source  | -    |
 
 **Binary packages for Windows, macOS, Ubuntu, Debian, and Fedora:**
 
@@ -58,6 +61,12 @@ flatpak install flathub com.obsproject.Studio.Plugin.BackgroundRemoval
 
 **Build from source on Linux:**
 
+On openSUSE Tumbleweed, install the packages for the build first:
+
+```sh
+sudo zypper install cmake gcc-c++ git libcurl-devel obs-studio-devel qt6-base-devel simde-devel
+```
+
 ```sh
 git clone https://github.com/royshil/obs-backgroundremoval.git
 cd obs-backgroundremoval
@@ -70,7 +79,8 @@ cmake --install build --prefix ~/.config/obs-studio/plugins/obs-backgroundremova
 
 1. Select your camera, or another video source, and open its filters.
 2. Under Effect Filters, add Background Removal.
-3. In the settings of the filter, leave the background transparent, or turn on Blur Background to blur it.
+3. In the settings of the filter, leave the background transparent, turn on Replace Background to draw an image
+   behind you, or turn on Blur Background to blur it. Both can be on together, to blur the image.
 
 The [usage guide](https://royshil.github.io/obs-backgroundremoval/usage.html) explains the settings, and the
 [video guides on YouTube](https://www.youtube.com/playlist?list=PLfd4SnaQQz_DVr_18OQozucYmiC56rRhy) show them in use.

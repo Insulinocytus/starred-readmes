@@ -51,17 +51,17 @@
   <a href="./docs/es/README.md"><img alt="Español README" src="https://img.shields.io/badge/Español-d9d9d9"></a>
 </p>
 
-### 💡 AIPOCH Open-Science v1.4.3 updates
+### 💡 AIPOCH Open-Science v1.4.5 updates
 
-_December 9, 2026_
+_December 17, 2026_
 
-- **Dictate offline**: On macOS and Windows, a microphone sits next to **Send**. The speech engine and its model are downloaded once, and your recording is then recognized on your own machine — the words stay with the conversation you started in.
-- **Search PubMed and import**: Search PubMed from the literature library, review the results, and import the papers you want into a collection.
-- **Research in the browser**: The local web app now offers skills, specialists, Team sign-in, handoffs, and downloads — the workflows that previously needed the desktop app.
-- **Files travel by reference**: An attachment is no longer sent again with every turn, and the model reads the exact version you attached.
-- **A faster, smaller app**: A quicker cold start, one shared runtime for delegated tasks that need the same setup, and a smaller desktop installer.
+- **A shared team literature library**: share references, PDFs, and AI overviews with your team, sync journal datasets and CSL citation styles, and save team items to your personal library.
+- **Richer `.science` package introductions**: add an interactive HTML introduction, drag attachment categories to reorder them, and open imported packages in a dedicated workspace guide tab.
+- **Multilingual research film narration**: connect an external text-to-speech service to narrate films in English, Chinese, Japanese, French, Spanish, German, Korean, or Russian.
+- **Built-in browser handoff for agents**: external agents can open Open-Science directly in a host's built-in browser with a short-lived, single-use link.
+- **Faster literature and session workflows**: Shift-click to select a range of references, retry failed batch lookups on their own, and keep exact upload versions across retries and edits.
 
-[View the full v1.4.3 release notes](https://github.com/aipoch/open-science/releases/tag/v1.4.3)
+[View the full v1.4.5 release notes](https://github.com/aipoch/open-science/releases/tag/v1.4.5)
 
 <a id="share-your-research"></a>
 
@@ -69,7 +69,7 @@ _December 9, 2026_
 
 **Hand off a result with a [`.science` package](https://aipoch.com/docs/guides/research-packages/).** Export the conversation branches, file versions, Notebook records, and verification evidence you want to share. You can also include supplemental files. Recipients can import the package into their own projects, open the read-only record, and trace a figure or table back to its inputs. Verification records describe the sender’s checks. In the desktop app, **Fork to continue** creates a writable copy.
 
-**Present the same work as a [Research Film](https://aipoch.com/docs/guides/research-films/).** In the desktop app, choose **Generate research film** on a completed conversation branch. Your configured model prepares the presentation from the recorded session, and the film includes English narration. Review the film, then download the HTML player or export an MP4. A `.science` package can also carry the player for a film already generated on an included branch.
+**Present the same work as a [Research Film](https://aipoch.com/docs/guides/research-films/).** In the desktop app, choose **Generate research film** on a completed conversation branch. Your configured model prepares the presentation from the recorded session, with local English narration by default or other languages through a configured speech service. Review the film, then download the HTML player or export an MP4. A `.science` package can also carry the player for a film already generated on an included branch.
 
 ## 🚀 Quick Start
 
@@ -174,9 +174,10 @@ Choose your agent to see its setup options. For clients with local command acces
 
 Also listed in the [local client guide](packages/open-science/CLI.md#other-local-clients): Amp, AtomCode, Claude Desktop, Cline, CodeBuddy, MiMo, OpenClaw, Raven and Vela.
 
-Connecting starts the standalone Open-Science service or reuses the one already running for
-your profile. You can open the desktop app later. The published 1.3.0 CLI requires an existing
-service; with that version, open Open-Science or run `npx --yes @aipoch/open-science@1.3.0 start --no-open` first.
+Connecting registers the MCP adapter for the selected Profile. Use Core's `get_service_status`
+to check the local service. If it is stopped, use `start_service` when the user authorizes startup.
+The published 1.3.0 CLI requires an existing service. With that version, open Open-Science or run
+`npx --yes @aipoch/open-science@1.3.0 start --no-open` first.
 
 For local file delivery, run the agent, MCP server, and Open-Science service on the same machine
 with access to the same files. The MCP process needs access to the selected profile and the
@@ -222,6 +223,14 @@ executable with `mcp --group core`, `mcp --group research`, or `mcp --group lite
 capability discovery. A file written inside a Notebook is a working file;
 publish it as an Artifact to download it through MCP. A `.science` package is the research handoff
 for a separate installation, where you configure your own model provider.
+
+When asked to open Open-Science, an agent with a built-in browser can use Core's
+`open_in_builtin_browser` to get a short-lived, single-use link for the home page, settings, or a
+Session. In Codex Desktop, an interactive startup uses `start_service` for a stopped Profile and
+opens it in the built-in browser with `open_in_codex` when available. A service-only startup leaves
+the browser closed. See
+[Open in a built-in browser](packages/open-science/CLI.md#open-in-a-built-in-browser) for supported
+destinations and system-browser options.
 
 ### Open a .science package with an agent
 
@@ -301,10 +310,10 @@ For a new local dataset, use Research MCP's `upload_project_file` or
 The target Session must be writable. Pass the returned `sourceVersionId` in
 `start_run.uploadVersionIds` or `open-science run --upload-version <id>`. The service validates the
 version in the selected Project and prepares it for Notebook access. After a timeout or disconnect,
-query `get_project_file_upload` with the original upload request ID. To open a
-Session in the local browser, use Core MCP's `open_session` or
-`open-science session open --project <id> --session <id>` after the user requests it. These opening
-actions establish local browser authentication without returning its token in the Agent response.
+query `get_project_file_upload` with the original upload request ID. If the user asks to view the
+Session, follow [the MCP browser-opening flow](packages/open-science/CLI.md#open-in-a-built-in-browser).
+For the system browser, the CLI equivalent is
+`open-science session open --project <id> --session <id>`.
 
 If an import, Fork or export response is lost or times out, keep the original operation and
 correlation IDs and query `get_package_operation` before doing anything else. An unconfirmed result

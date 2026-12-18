@@ -2,9 +2,9 @@
 
 # ✨ LuminPack
 
-**Binary and JSON serialization for .NET, C++, Java, Go, TypeScript, Rust, and Python**
+**Binary and JSON serialization for .NET and Unity**
 
-*Shared wire contracts · Source-generated .NET serializers · Unity and NativeAOT support*
+*Source-generated C# for games and networking*
 
 [![NuGet](https://img.shields.io/nuget/v/LuminPack.svg?style=flat-square&logo=nuget&label=NuGet)](https://www.nuget.org/packages/LuminPack)
 [![Downloads](https://img.shields.io/nuget/dt/LuminPack.svg?style=flat-square&logo=nuget&label=Downloads)](https://www.nuget.org/packages/LuminPack)
@@ -18,292 +18,298 @@
 
 **English** · [简体中文](docs/README.cn.md)
 
-[Quick Start](#-quick-start) ·
-[.NET Features](#-net-features) ·
-[Documentation](#-documentation) ·
-[JSON Compatibility](docs/json-compatibility.md) ·
-[Benchmarks](#-benchmarks) ·
-[Platform Packages](#-platform-packages)
+[Install](#installation) · [Example](#quick-start) · [Benchmarks](#benchmarks) · [Runtimes](#languages) · [Guides](#guides)
 
 </div>
 
----
+<a id="-net-features"></a>
 
-**LuminPack** is a high-performance serializer for game saves, network packets, and real-time applications. The .NET source generator builds Binary and JSON serializers for `[LuminPackable]` types. Export the same contract to generate bindings for C++, Java, Go, TypeScript, Rust, and Python. Each runtime reads and writes LuminPack documents using the selected model and wire options. [Cross-language guide](docs/portable-runtime.md)
-
-| Language | Runtime guide |
-| --- | --- |
-| C# | [.NET and Unity](docs/getting-started.md) |
-| C++ | [C++20 runtime and generated codecs](src/ports/cpp/LuminPack.Cpp/README.md) |
-| Java | [JDK runtime and generated bindings](src/ports/java/LuminPack.Java/README.md) |
-| Go | [Go module and generated bindings](src/ports/go/LuminPack.Go/README.md) |
-| TypeScript | [TypeScript runtime and generated types](src/ports/typescript/LuminPack.TypeScript/README.md) |
-| Rust | [Typed models and native documents](src/ports/rust/LuminPack.Rust/README.md) |
-| Python | [Compiled dict/list codecs and native documents](src/ports/python/LuminPack.Python/README.md) |
-
-After generating the model, each binary read or write takes one call, such as `luminpack::serialize(value)` in C++ or `message.serialize(value)` in Python. [Calls for all six languages](docs/portable-runtime.md#use-the-generated-binary-api)
-
-```csharp
-[LuminPackable]
-public partial class Player
-{
-    public int Id;
-    public string Name = "";
-    public List<int> Scores = new();
-}
-
-byte[] bytes = LuminPackSerializer.Serialize(player);       // 🚀 binary
-LuminPackSerializer.Deserialize(bytes, ref player);          // ♻️ refills the same object, zero allocation
-string json = LuminPackSerializer.SerializeJson(player);     // 📜 JSON from the same model
-```
-
-## 🌟 .NET features
-
-<table>
+<table align="center" width="100%">
 <tr>
-<td width="50%" valign="top">
+<td width="50%" align="center" valign="middle">
 
-### ⚡ Built for speed
-Every type gets hand-tuned-quality serialization code generated at compile time. Plain structs are copied straight from memory, strings take vectorized fast paths, and the hot path never touches reflection or dictionaries.
+### ⚡ Source generation
+
+Mark a model with `[LuminPackable]` to generate binary and JSON readers and writers. The binary writer can copy eligible unmanaged blocks directly.<br><br>
 
 </td>
-<td width="50%" valign="top">
+<td width="50%" align="center" valign="middle">
 
-### ♻️ Zero-allocation reads
-Deserialize into the objects you already have. Lists, arrays, dictionaries, nested objects and unchanged strings are reused, so a warmed-up read can allocate nothing at all.
+### ♻️ Object reuse
+
+Pass an existing object by `ref` to read the next frame into it. Lists can keep their capacity and dictionaries can reuse values by key.<br><br>
 
 </td>
 </tr>
 <tr>
-<td valign="top">
-
-### 📦 Binary and JSON, one model
-Two complete formats from a single annotation: a compact binary format for storage and the wire, and standard JSON (UTF-8 or UTF-16) for configs, tools and web APIs.
-
-</td>
-<td valign="top">
+<td width="50%" align="center" valign="middle">
 
 ### 📝 Version tolerance
-Add, remove, reorder and rename fields without breaking old saves. Old and new versions of your app read each other's data.
+
+Add, remove or reorder fields in a versioned save. When you rename a field, declare its old name to keep reading values from earlier saves.<br><br>
+
+</td>
+<td width="50%" align="center" valign="middle">
+
+### 🔗 Object graphs
+
+Use Unions to preserve concrete types behind interfaces and base classes. Reference tracking restores shared instances and cycles.<br><br>
 
 </td>
 </tr>
 <tr>
-<td valign="top">
+<td width="50%" align="center" valign="middle">
 
-### 🎭 Polymorphism done right
-Interfaces and abstract classes just work: subclasses are discovered automatically, generic cases and types from other assemblies are supported, and C# 15 `union` types are recognized on .NET 11.
+### 🎮 Unity & AOT
 
-</td>
-<td valign="top">
-
-### 🔗 Real object graphs
-Shared references and cycles, private fields, constructors, callbacks and your own instance pools — LuminPack handles the models you actually write.
+Target Unity Mono, IL2CPP and NativeAOT. The Unity adapter handles vectors, quaternions and curves, with optional Burst acceleration.<br><br>
 
 </td>
-</tr>
-<tr>
-<td valign="top">
+<td width="50%" align="center" valign="middle">
 
-### 🎮 Unity and AOT first
-Runs on Unity Mono and IL2CPP, NativeAOT and full trimming. Optional packages add Unity value types and a Burst-accelerated backend.
+### 🌐 Shared contracts
 
-</td>
-<td valign="top">
-
-### 🔧 Configured at compile time
-Choose string encodings, JSON limits, portable 32/64-bit struct layouts. Untrusted reads are checked by default; declared limits bound hostile input, and unbounded limits are compiled away.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🪶 Small builds
-Automatic generation retains declared model graphs and the concrete entries required by your calls. Modern compilers bind those entries through interceptors.
-
-</td>
-<td valign="top">
-
-### 🌐 Modern I/O
-`Span<T>`, `ReadOnlySequence<byte>`, `IBufferWriter<byte>`, streams and async entry points are supported.
+Export a C# contract to generate bindings for C++, Java, Go, TypeScript, Rust and Python. Clients and servers can share the same data definitions.<br><br>
 
 </td>
 </tr>
 </table>
 
+<a id="installation"></a>
+
 ## 📦 Installation
 
-> [!IMPORTANT]
-> LuminPack 2.0, the version this repository documents, is not on NuGet yet. The [`LuminPack`](https://www.nuget.org/packages/LuminPack) package on NuGet today is the 1.x line, which has a different API. Until 2.0 is published, reference the projects from source.
-
-```xml
-<ItemGroup>
-  <ProjectReference Include="path/to/LuminPack/src/core/LuminPack.Core/LuminPack.Core.csproj" />
-  <ProjectReference Include="path/to/LuminPack/src/generators/LuminPack.Generator.Next/LuminPack.Generator.Next.csproj"
-                    OutputItemType="Analyzer"
-                    ReferenceOutputAssembly="false" />
-</ItemGroup>
+```shell
+dotnet add package LuminPack --version 2.0.0-rc.4
 ```
 
-The `LuminPack` 2.0 package bundles the runtime, Next source generator, IDE fixes and IL rewriting tools. It targets `netstandard2.1` and `net8.0` – `net11.0`. See [Getting started](docs/getting-started.md#installation) for installation.
+[**NuGet · 2.0.0-rc.4**](https://www.nuget.org/packages/LuminPack/2.0.0-rc.4) bundles the runtime, Next generator, IDE fixes and IL rewriter. Enable **Include prerelease** in your IDE.
 
-> 🎮 **Unity?** Set the API compatibility level to .NET Standard 2.1 and follow the [Unity guide](docs/unity.md).
+> **.NET** &nbsp; [Project references](docs/getting-started.md#installation) · .NET Standard 2.1 and .NET 8–11<br>
+> **Unity** &nbsp; [Setup and IL2CPP](docs/unity.md) · [Unity types](src/unity/LuminPack.Unity/README.md) · [Burst](src/unity/LuminPack.Burst/README.md)
 
-## 🚀 Quick Start
+<a id="quick-start"></a>
+
+## 🚀 Quick start
+
+Paste this into `Program.cs` in a console project to save player progress in binary and inspect it as JSON.
 
 ```csharp
+using System;
 using LuminPack;
 using LuminPack.Attribute;
 
+var state = new PlayerState { Level = 3, Score = 1250 };
+
+byte[] bytes = LuminPackSerializer.Serialize(state);
+PlayerState restored = LuminPackSerializer.Deserialize<PlayerState>(bytes);
+
+string json = LuminPackSerializer.SerializeJson(restored);
+PlayerState copy = LuminPackSerializer.DeserializeJson<PlayerState>(json);
+
+Console.WriteLine(json);
+
 [LuminPackable]
-public partial class Person
+public partial struct PlayerState
 {
-    public int Age { get; set; }
-    public string Name { get; set; } = "";
+    public byte Level;
+    public int Score;
 }
-
-var person = new Person { Age = 18, Name = "Light" };
-
-// Binary
-byte[] bytes = LuminPackSerializer.Serialize(person);
-Person copy = null!;
-LuminPackSerializer.Deserialize(bytes, ref copy);
-
-// JSON
-string json = LuminPackSerializer.SerializeJson(person);
-Person fromJson = null!;
-LuminPackSerializer.DeserializeJson(json, ref fromJson);
 ```
 
-That's it — `LuminPackSerializer` is generated into your project with overloads for every type you serialize. See [Getting Started](docs/getting-started.md) for buffers, streams and `IBufferWriter<byte>`.
+**Output** &nbsp; `{"Level":3,"Score":1250}`
 
-## 🧭 A Quick Tour
+Add `[LuminPackable]` to a `partial` type and the generator builds the reader and writer in your project. Here, `Serialize` returns a byte array and `SerializeJson` returns a string. You can also [write to an existing buffer or stream](docs/getting-started.md#entry-points).
+
+### 🧭 A quick tour
+
+Expand any example and replace the contents of `Program.cs` to run it on its own.
 
 <details>
-<summary><b>🎭 Polymorphism</b></summary>
+<summary><b>♻️ Update an inventory while keeping the list used by the UI</b></summary>
+
+The UI holds a reference to `items`. Reading into the inventory with `ref` updates that same list, so the UI sees the new contents.
 
 ```csharp
+using System;
+using System.Collections.Generic;
+using LuminPack;
+using LuminPack.Attribute;
+
+var bag = new Inventory();
+var items = bag.Items;
+var next = new Inventory { Items = { 7, 42 } };
+
+byte[] bytes = LuminPackSerializer.Serialize(next);
+LuminPackSerializer.Deserialize(bytes, ref bag);
+
+Console.WriteLine(ReferenceEquals(items, bag.Items));
+Console.WriteLine(string.Join(", ", items));
+
 [LuminPackable]
-public abstract partial class Shape { }
-
-[LuminPackable] public sealed partial class Circle : Shape { public float Radius; }
-[LuminPackable] public sealed partial class Square : Shape { public float Side; }
-
-Shape shape = new Circle { Radius = 2 };
-byte[] bytes = LuminPackSerializer.Serialize(shape);
-Shape back = null!;
-LuminPackSerializer.Deserialize(bytes, ref back);   // Circle
+public partial class Inventory
+{
+    public List<int> Items = new();
+}
 ```
 
-➡️ [Polymorphism guide](docs/polymorphism.md)
+The program prints `True`, then `7, 42`.
+
+[Reuse rules for objects and collections →](docs/reuse.md)
+
 </details>
 
 <details>
-<summary><b>📝 Version tolerance</b></summary>
+<summary><b>📝 Rename a field without losing the player’s name</b></summary>
+
+The first save stores `Name`. The new save calls it `DisplayName` and adds `Coins`. Both versions opt into version tolerance.
 
 ```csharp
+using System;
+using LuminPack;
+using LuminPack.Attribute;
+
+var oldSave = new SaveV1 { Name = "Lumi" };
+byte[] bytes = LuminPackSerializer.Serialize(oldSave);
+SaveV2 save = LuminPackSerializer.Deserialize<SaveV2>(bytes);
+
+Console.WriteLine($"{save.DisplayName} / {save.Coins}");
+
 [LuminPackable, LuminPackOption(GeneratorType = GeneratorType.Version)]
-public partial class SaveData
+public partial class SaveV1
 {
-    public int Level;
+    public string Name = "";
+}
 
-    [LuminPackOldName("Name")]          // renamed from Name, old saves still load
+[LuminPackable, LuminPackOption(GeneratorType = GeneratorType.Version)]
+public partial class SaveV2
+{
+    [LuminPackOldName("Name")]
     public string DisplayName = "";
-
-    public List<int> Unlocks = new();   // added later
+    public int Coins;
 }
 ```
 
-➡️ [Version tolerance guide](docs/versioning.md)
+The program prints `Lumi / 0`. The old name still maps to `DisplayName`, and the missing `Coins` field takes its default value.
+
+[Version tolerance rules →](docs/versioning.md)
+
 </details>
 
 <details>
-<summary><b>♻️ Zero-allocation reuse and pooling</b></summary>
+<summary><b>🎭 Send coins or a badge through one reward type</b></summary>
+
+The `Reward` base class covers both `Coins` and `Badge`. The generator discovers the derived types marked with `[LuminPackable]` in this assembly.
 
 ```csharp
-var state = new WorldState();
-while (running)
-    LuminPackSerializer.Deserialize(ReceivePacket(), ref state);   // same objects every frame
+using System;
+using LuminPack;
+using LuminPack.Attribute;
+
+Reward reward = new Coins { Amount = 50 };
+byte[] bytes = LuminPackSerializer.Serialize(reward);
+Reward copy = LuminPackSerializer.Deserialize<Reward>(bytes);
+
+Console.WriteLine(copy is Coins { Amount: 50 });
 
 [LuminPackable]
-public partial class Bullet
-{
-    public float X, Y;
+public abstract partial class Reward { }
 
-    [LuminPackPoolRent]
-    public static Bullet Rent() => BulletPool.Rent();               // new instances come from your pool
+[LuminPackable]
+public sealed partial class Coins : Reward
+{
+    public int Amount;
+}
+
+[LuminPackable]
+public sealed partial class Badge : Reward
+{
+    public int Id;
 }
 ```
 
-➡️ [Reuse guide](docs/reuse.md)
+The program prints `True`. Reading through the base class restores the concrete `Coins` reward and its amount.
+
+[Polymorphism and Unions →](docs/polymorphism.md)
+
 </details>
 
 <details>
-<summary><b>🔗 Shared references and cycles</b></summary>
+<summary><b>🔗 Restore a two-way passage between rooms</b></summary>
+
+One exit leads from the starting room to the hall. The other leads back. Enable reference tracking on `Room` to preserve the cycle.
 
 ```csharp
+using System;
+using LuminPack;
+using LuminPack.Attribute;
+
+var home = new Room();
+var hall = new Room { Exit = home };
+home.Exit = hall;
+
+byte[] bytes = LuminPackSerializer.Serialize(home);
+Room copy = LuminPackSerializer.Deserialize<Room>(bytes);
+
+Console.WriteLine(ReferenceEquals(copy, copy.Exit?.Exit));
+
 [LuminPackable, LuminPackOption(TrackReferences = true)]
-public partial class Node
+public partial class Room
 {
-    public Node? Parent;
-    public List<Node>? Children;
+    public Room? Exit;
 }
 ```
 
-➡️ [Reference tracking](docs/versioning.md#reference-tracking)
+The program prints `True`. Following both exits returns to the same room instance.
+
+[Shared references and cycles →](docs/versioning.md#reference-tracking)
+
 </details>
 
-<details>
-<summary><b>🔧 Options and portable structs</b></summary>
-
-```csharp
-[assembly: LuminPackOption(StringEncoding = LuminPackStringEncoding.UTF8)]
-
-[LuminPackable, LuminPackOption(StructLayout = LuminPackStructLayout.Packed)]
-public partial struct Packet            // identical bytes on 32-bit and 64-bit
-{
-    public byte Kind;
-    public long Sequence;
-}
-```
-
-➡️ [Options guide](docs/options.md)
-</details>
+<a id="benchmarks"></a>
 
 ## 📊 Benchmarks
 
-Measured on GitHub Actions in [CI run 43699899116](https://github.com/TheLight-233/LuminPack/actions/runs/43699899116) (commit `ff599dc`) — **lower is better**. Each chart compares libraries on the same machine, data and run; the multiplier is each library's time relative to LuminPack.
-
-| 🖥️ Test machine | |
-| --- | --- |
-| Runner | GitHub Actions `ubuntu-latest`, `Benchmark (linux-x64)` job of the [CI workflow](.github/workflows/ci.yml) |
-| CPU | AMD EPYC 9V45 · 2 cores / 4 threads |
-| OS | Ubuntu 26.04.1 LTS |
-| Runtime | .NET 11.0.0 with Satori GC (Server GC) · X64 RyuJIT x86-64-v4 (AVX-512) |
-| Tooling | BenchmarkDotNet 0.15.6 · .NET SDK 11.0.100 |
-| Settings | `TieredPGO-Satori` job (tiered compilation and dynamic PGO) · 3 processes × 15 iterations, 8–30 warmups, outliers kept |
-| Libraries | Nino 4.0.0-rc.7 · MemoryPack 1.21.4 · MessagePack 3.1.12 · System.Text.Json (in-box) · Newtonsoft.Json 13.0.4 · RE:Dox (CAPCOM.REDox 1.0.0) |
-
-### 🎮 Game save
-
-A realistic save file with nested objects, lists, dictionaries and strings.
+**🎮 Game save** &nbsp;·&nbsp; The same save contains nested objects, lists, dictionaries and strings. Shorter bars mean less time.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/SerializeBenchmark-dark.svg">
   <img alt="Game save benchmark" src="docs/assets/benchmarks/SerializeBenchmark-light.svg" width="100%">
 </picture>
 
-### 🧱 Simple class
+The four .NET bar charts show **reference time ÷ LuminPack time**. [CI run #101](https://github.com/TheLight-233/LuminPack/actions/runs/50052752864) · `cb92c3e` · Linux x64 · Intel Xeon Platinum 8573C
 
-A small class with integers, 100 transforms, a dictionary and polymorphic members — the classic micro-benchmark shape.
+<details>
+<summary><b>🔬 Environment and reproduction</b></summary>
+
+| Test machine | |
+| --- | --- |
+| Runner | GitHub Actions `ubuntu-latest`, `Benchmark (linux-x64)` job of the [CI workflow](.github/workflows/ci.yml) |
+| CPU | Intel Xeon Platinum 8573C · 2 cores / 4 threads |
+| OS | Ubuntu 26.04.1 LTS |
+| Benchmark runtime | .NET 11.0.0 with Satori GC (Server GC) · X64 RyuJIT x86-64-v4 (AVX-512) |
+| BenchmarkDotNet host | .NET 10.0.16 |
+| Tooling | BenchmarkDotNet 0.15.6 · .NET SDK 11.0.101 |
+| Settings | `TieredPGO-Satori` job (tiered compilation and dynamic PGO) · 3 processes × 15 iterations, 8–30 warmups, outliers kept |
+| Libraries | Nino 4.0.0-rc.10 · MemoryPack 1.21.4 · MessagePack 3.1.12 · System.Text.Json (in-box) · Newtonsoft.Json 13.0.4 · RE:Dox (CAPCOM.REDox 1.0.0) |
+
+[Run locally](CONTRIBUTING.md#benchmarks) · [Chart data](docs/assets/benchmarks/summary.json)
+
+</details>
+
+<details>
+<summary><b>📊 Simple class, polymorphism and JSON</b></summary>
+
+#### Simple class
+
+A small class with integers, 100 transforms, a dictionary and polymorphic members.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/SimpleBenchmark-dark.svg">
   <img alt="Simple class benchmark" src="docs/assets/benchmarks/SimpleBenchmark-light.svg" width="100%">
 </picture>
 
-### 🎭 Polymorphism
+#### Polymorphism
 
 A list of 1,000 polymorphic objects cycling through 20 concrete types.
 
@@ -312,47 +318,50 @@ A list of 1,000 polymorphic objects cycling through 20 concrete types.
   <img alt="Polymorphism benchmark" src="docs/assets/benchmarks/PolymorphismBenchmark-light.svg" width="100%">
 </picture>
 
-### 📜 JSON
+#### JSON
 
-The same game save as JSON text, against the most popular .NET JSON libraries (System.Text.Json with a source-generated context).
+The same game save as JSON text, against .NET JSON libraries (System.Text.Json with a source-generated context).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/JsonBenchmark-dark.svg">
   <img alt="JSON benchmark" src="docs/assets/benchmarks/JsonBenchmark-light.svg" width="100%">
 </picture>
 
-### 🌍 Other hosts
+</details>
 
-The same run also measured an Arm64 and an Intel host. LuminPack time ÷ reference time, averaged over each suite's operations (`TieredPGO-Satori`); **below 1 means LuminPack is faster**.
+<details>
+<summary><b>🖥️ Ratios across three hosts</b></summary>
+
+Each cell averages **LuminPack time ÷ reference time** on one host using `TieredPGO-Satori`. We compare reads and writes for three binary models (six operations) and one JSON game save (two operations). Below 1 means LuminPack took less time.
 
 | Host | Nino | MemoryPack | MessagePack | System.Text.Json | Newtonsoft.Json | RE:Dox |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Linux x64 · AMD EPYC 9V45 | 0.78 | 0.42 | 0.11 | 0.55 | 0.21 | 0.36 |
-| Linux Arm64 · Neoverse-N2 | 0.79 | 0.37 | 0.10 | 0.57 | 0.22 | 0.35 |
-| macOS x64 · Intel Core i7-8700B | 1.08 | 0.49 | 0.12 | 0.58 | 0.24 | 0.35 |
+| Linux x64 · Intel Xeon Platinum 8573C | 0.73 | 0.41 | 0.11 | 0.50 | 0.20 | 0.32 |
+| Linux Arm64 · Neoverse-N2 | 0.68 | 0.32 | 0.09 | 0.55 | 0.21 | 0.32 |
+| macOS x64 · Intel Core i7-8700B | 0.73 | 0.40 | 0.09 | 0.59 | 0.22 | 0.31 |
 
-On the Intel macOS host, Nino is faster on the polymorphism suite: LuminPack takes 1.53× Nino's time to write and 1.37× to read. That host also showed the widest spread between processes.
+Process means varied by more than 10% in 11 of 32 benchmarks on macOS, one on Linux Arm64 and none on Linux x64. Treat small differences on macOS with caution.
 
-### 🧮 Serialization matrix
+</details>
 
-Beyond four hand-picked models, the matrix times every fixture LuminPack supports against MemoryPack, Nino and System.Text.Json: 154 fixtures covering scalars, framework types, collections and model graphs, plus 51 collection families × value, string and object elements at three sizes (8, 256 and 4,096) and with changing values. Each cell is the mean of LuminPack ÷ reference over every valid pair; the histograms show all 5,318 pairs.
+<details>
+<summary><b>🧮 Serialization matrix · 5,318 valid pairs</b></summary>
+
+The matrix compares LuminPack with MemoryPack, Nino and System.Text.Json across 154 fixtures covering scalars, framework types, collections and model graphs, plus 51 collection families × value, string and object elements at three sizes (8, 256 and 4,096) and with changing values. Each cell is the mean of LuminPack ÷ reference over every valid pair. The histograms show all 5,318 pairs.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/matrix-dark.svg">
   <img alt="Serialization matrix" src="docs/assets/benchmarks/matrix-light.svg" width="100%">
 </picture>
 
-The matrix ran in the same CI run on a separate `ubuntu-latest` runner (AMD EPYC 9V74, .NET 10.0.15, Server GC, tiered compilation off), 3 processes × 9 rounds with the library order shuffled every round. Pairs leave out fixtures where the reference fails its own round-trip validation (MemoryPack 28, Nino 92 and System.Text.Json 225 across the scenarios); System.Text.Json has no root reuse operation.
+The [matrix data](docs/assets/benchmarks/matrix-summary.json) comes from a separate `ubuntu-latest` runner in the same run (AMD EPYC 9V74, .NET 10.0.16, Server GC, tiered compilation off). Each of the three processes ran nine rounds, shuffling the library order each round. Pairs exclude failed round-trip checks (MemoryPack 28, Nino 92 and System.Text.Json 225 across the scenarios). System.Text.Json has no root reuse operation.
 
-Want to see it on your own hardware? Run the same four benchmark classes locally, or dispatch the CI workflow with `run_benchmarks` enabled to get fresh results in the per-host `benchmark-artifacts-*` and `benchmark-matrix` uploads:
+</details>
 
-```shell
-dotnet run --project benchmarks/LuminPack.Benchmark -c Release -- --filter "LuminPackBenchmark.SimpleBenchmark.*" "LuminPackBenchmark.SerializeBenchmark.*" "LuminPackBenchmark.JsonBenchmark.*" "LuminPackBenchmark.PolymorphismBenchmark.*"
-```
+<details>
+<summary><b>🌐 Benchmarks for six language runtimes</b></summary>
 
-### Language runtime benchmarks
-
-The language runners use the same `SimpleClass` and `CharacterSaveData` models. Each compares Binary in the default LuminPack mode and UTF-8 JSON within one language, with separate serialization and deserialization measurements.
+Each language uses the same `SimpleClass` and `CharacterSaveData` models for default Binary and UTF-8 JSON. Compare libraries within a language, model and operation. Bars show median time, thin lines show the sample range and ratios show **LuminPack time ÷ reference time**.
 
 | Runtime | Binary comparisons | UTF-8 JSON comparisons |
 | --- | --- | --- |
@@ -365,65 +374,134 @@ The language runners use the same `SimpleClass` and `CharacterSaveData` models. 
 
 <!-- portable-benchmark-charts:start -->
 
-The hosted benchmark run supplies the light and dark charts for this section.
+Measured in [CI](https://github.com/TheLight-233/LuminPack/actions/runs/50052752864) (commit `cb92c3ecc4a8`). Lower time is better.
+
+#### C++
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/portable/cpp-dark.svg">
+  <img alt="C++ serialization benchmarks" src="docs/assets/benchmarks/portable/cpp-light.svg" width="100%">
+</picture>
+
+#### Java
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/portable/java-dark.svg">
+  <img alt="Java serialization benchmarks" src="docs/assets/benchmarks/portable/java-light.svg" width="100%">
+</picture>
+
+#### Go
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/portable/go-dark.svg">
+  <img alt="Go serialization benchmarks" src="docs/assets/benchmarks/portable/go-light.svg" width="100%">
+</picture>
+
+#### TypeScript
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/portable/typescript-dark.svg">
+  <img alt="TypeScript serialization benchmarks" src="docs/assets/benchmarks/portable/typescript-light.svg" width="100%">
+</picture>
+
+#### Rust
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/portable/rust-dark.svg">
+  <img alt="Rust serialization benchmarks" src="docs/assets/benchmarks/portable/rust-light.svg" width="100%">
+</picture>
+
+#### Python
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/benchmarks/portable/python-dark.svg">
+  <img alt="Python serialization benchmarks" src="docs/assets/benchmarks/portable/python-light.svg" width="100%">
+</picture>
 
 <!-- portable-benchmark-charts:end -->
 
-[Benchmark workflow](https://github.com/TheLight-233/LuminPack/actions/workflows/ci.yml) · [Method and reproduction](docs/ci.md#language-runtime-benchmarks)
+[Chart data (CSV)](docs/assets/benchmarks/portable/summary.csv) · [Benchmark workflow](https://github.com/TheLight-233/LuminPack/actions/workflows/portable-benchmarks.yml) · [Method and reproduction](docs/ci.md#language-runtime-benchmarks)
 
-## 📚 Documentation
+</details>
 
-| | Guide | You'll learn |
+<a id="languages"></a>
+
+## 🌍 Languages
+
+Define your model in C#, [export its contract](docs/portable-runtime.md) and generate bindings. Here is how each runtime writes the same `Example.Message` record in binary.
+
+| Language | Serialize | Runtime guide |
+| --- | --- | --- |
+| **C++** | `luminpack::serialize(value)` | [C++20 library and generated codecs](src/ports/cpp/LuminPack.Cpp/README.md) |
+| **Java** | `Message.serialize(value)` | [JDK runtime and generated bindings](src/ports/java/LuminPack.Java/README.md) |
+| **Go** | `generated.SerializeMessage(value)` | [Go module and generated types](src/ports/go/LuminPack.Go/README.md) |
+| **TypeScript** | `message.serialize(value)` | [ES modules and type definitions](src/ports/typescript/LuminPack.TypeScript/README.md) |
+| **Rust** | `message::serialize(&value)?` | [Typed models and native documents](src/ports/rust/LuminPack.Rust/README.md) |
+| **Python** | `message.serialize(value)` | [Dictionaries, lists and native documents](src/ports/python/LuminPack.Python/README.md) |
+
+[Compare reads and writes →](docs/portable-runtime.md#use-the-generated-binary-api) &nbsp; · &nbsp; [JSON interoperability →](docs/json-compatibility.md)
+
+<a id="-documentation"></a>
+<a id="guides"></a>
+
+## 📚 Guides
+
+| | Guide | What you can do |
 | :---: | --- | --- |
-| 🚀 | [Getting Started](docs/getting-started.md) | Installation, the first type, every entry point, buffers and streams |
-| 🎯 | [Defining Types](docs/defining-types.md) | Members, ordering, constructors, callbacks, size guarantees, supported types |
-| 🎭 | [Polymorphism](docs/polymorphism.md) | Unions, generic cases, types from other assemblies, manual registration |
-| 📝 | [Version Tolerance & References](docs/versioning.md) | Evolving schemas, renamed members, shared objects and cycles |
-| ♻️ | [Reuse & Zero Allocation](docs/reuse.md) | Reading into existing objects, instance pools, output buffers |
-| 🔧 | [Compile-time Options](docs/options.md) | String encodings, option profiles, JSON limits, 32/64-bit struct layouts |
-| 🪶 | [Automatic Generation](docs/generation-modes.md) | Static interception, source wrappers and registered fallback |
-| ✍️ | [Custom Formatters](docs/custom-formatters.md) | Hand-written formats, `Register<T>`, low-level reader and writer |
-| 💡 | [IDE Code Fixes](docs/code-fixes.md) | Included quick actions for generator diagnostics and Fix All |
-| 🎮 | [Unity, IL2CPP & NativeAOT](docs/unity.md) | Unity setup, Burst, trimming |
-| 📐 | [Wire Formats](docs/formats.md) | The binary layout and the JSON representation |
-| 🌐 | [Cross-language contracts](docs/portable-runtime.md) | Export one contract and exchange Binary and JSON across runtimes |
-| 🗜️ | [Compression](docs/compression.md) | `LuminCompressor`, `[LuminPackCompress]` and the `LUM2` frame |
-| 🛡️ | [Security](docs/security.md) | Portability, untrusted input, encryption |
+| 🚀 | [**Reading and writing**](docs/getting-started.md) | Choose byte arrays, buffers or streams and use asynchronous I/O. |
+| 🎯 | [**Defining types**](docs/defining-types.md) | Choose fields and properties, select a constructor and add callbacks. |
+| 📝 | [**Version tolerance**](docs/versioning.md) | Read older saves after adding, removing or renaming fields. |
+| 🎭 | [**Polymorphism**](docs/polymorphism.md) | Serialize derived types, generic cases and implementations in other assemblies. |
+| 🔗 | [**Reference tracking**](docs/versioning.md#reference-tracking) | Preserve shared objects and cycles in binary and JSON. |
+| ♻️ | [**Reuse and pooling**](docs/reuse.md) | Check collection reuse rules and configure object and buffer pools. |
+| 🔧 | [**Compile-time options**](docs/options.md) | Select string encodings, JSON limits and portable struct layouts. |
+| ✍️ | [**Custom formatters**](docs/custom-formatters.md) | Write and register a formatter for an external type. |
+| 📐 | [**Wire formats**](docs/formats.md) | Inspect binary records and JSON representations when debugging data. |
+| 🗜️ | [**Compression**](docs/compression.md) | Compress a complete record or a large array inside a model. |
+| 🛡️ | [**Input safety**](docs/security.md) | Set size and depth limits for external data and review encryption options. |
+| 💡 | [**IDE fixes**](docs/code-fixes.md) | Find a diagnostic by ID and preview the suggested edit in your IDE. |
+| ⚙️ | [**Code generation**](docs/generation-modes.md) | See which calls get specialized code and when to register a formatter. |
+| 🎮 | [**Unity and AOT**](docs/unity.md) | Set up Unity projects, IL2CPP, Burst and NativeAOT builds. |
+| 🌍 | [**Shared contracts**](docs/portable-runtime.md) | Export a C# model, generate bindings and test interoperability. |
 
-## 🧩 Platform Packages
+<a id="-platform-packages"></a>
+<a id="platform-adapters"></a>
 
-Reference the optional platform projects from source.
+## 🧩 Platform adapters
 
-| Package | Adds support for |
-| --- | --- |
-| 🎮 [LuminPack.Unity](src/unity/LuminPack.Unity/README.md) | Vectors, colors, bounds, matrices, curves, gradients |
-| 🔥 [LuminPack.Burst](src/unity/LuminPack.Burst/README.md) | Burst-accelerated kernels for Unity |
-| 🌐 [LuminPack.AspNetCore](src/adapters/LuminPack.AspNetCore/README.md) | MVC and Minimal API binary bodies, HTTP value types |
-| 🖼️ [LuminPack.Avalonia](src/adapters/LuminPack.Avalonia/README.md) | Geometry, colors, matrices |
-| 🎨 [LuminPack.Drawing](src/adapters/LuminPack.Drawing/README.md) | `System.Drawing.Color` |
-| 📱 [LuminPack.Maui](src/adapters/LuminPack.Maui/README.md) | MAUI Graphics geometry and colors |
-| 🕹️ [LuminPack.MonoGame](src/adapters/LuminPack.MonoGame/README.md) | Vectors, matrices, bounding volumes |
-| 🖌️ [LuminPack.SkiaSharp](src/adapters/LuminPack.SkiaSharp/README.md) | Geometry, colors, matrices |
-| 🪟 [LuminPack.Wpf](src/adapters/LuminPack.Wpf/README.md) | Geometry, 3D types, colors |
+Reference the adapters you need from source. Each project guide covers setup, supported types and examples.
 
-## 🤖 AI Skill
-
-Using an AI coding assistant? [`skills/luminpack`](skills/luminpack/SKILL.md) teaches it to write correct LuminPack code — attributes, APIs, Unions, version tolerance, custom formatters and the common pitfalls. Drop the folder into your assistant's skill directory (for example `.claude/skills/`) and you're set.
+| | Adapter | Supported types and features |
+| :---: | --- | --- |
+| 🎮 | [**Unity**](src/unity/LuminPack.Unity/README.md) | Vectors, quaternions, matrices, colors, animation curves and gradients. |
+| 🔥 | [**Burst**](src/unity/LuminPack.Burst/README.md) | Burst-compiled SIMD kernels for bulk operations in Unity. |
+| 🕹️ | [**MonoGame**](src/adapters/LuminPack.MonoGame/README.md) | Vectors, matrices and bounding volumes for collision detection. |
+| 🌐 | [**ASP.NET Core**](src/adapters/LuminPack.AspNetCore/README.md) | Binary request and response bodies for MVC and Minimal APIs. |
+| 🔄 | [**JSON adapters**](docs/json-compatibility.md) | Adapters for System.Text.Json, Newtonsoft.Json, LitJSON and ServiceStack.Text. |
+| 🖼️ | [**Avalonia**](src/adapters/LuminPack.Avalonia/README.md) | Geometry, colors and transformation matrices for UI layouts. |
+| 📱 | [**MAUI**](src/adapters/LuminPack.Maui/README.md) | MAUI Graphics geometry and colors for cross-platform drawing. |
+| 🪟 | [**WPF**](src/adapters/LuminPack.Wpf/README.md) | 2D geometry, 3D coordinates and colors. |
+| 🖌️ | [**SkiaSharp**](src/adapters/LuminPack.SkiaSharp/README.md) | Geometry, colors and matrices for Skia drawing operations. |
+| 🎨 | [**System.Drawing**](src/adapters/LuminPack.Drawing/README.md) | Preserve named and system colors when serializing `Color`. |
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome! Please read the [contributing guide](CONTRIBUTING.md) first; it covers building, checks, benchmarks and the contributor references, including the [architecture overview](docs/architecture.md) and the [design rules](docs/mechanism-contract.md). Coding agents read [AGENTS.md](AGENTS.md).
+Issues and pull requests are welcome. The [contributor guide](CONTRIBUTING.md) covers builds, tests and local benchmark runs. Before changing the generator or runtime, read the [architecture overview](docs/architecture.md) and [design constraints](docs/mechanism-contract.md).
 
-## 💖 Acknowledgements
+### 🤖 Coding assistants
 
-LuminPack learned a great deal from the design of [MemoryPack](https://github.com/Cysharp/MemoryPack) in its early days and has since grown in its own direction. Floating-point JSON formatting is ported from [xjb](docs/xjb-NOTICE.md).
+Copy the folder containing the [LuminPack skill](skills/luminpack/SKILL.md) into your assistant’s skills directory for examples of model declarations, Unions, version tolerance and custom formatters. When contributing to this repository, have your assistant read [AGENTS.md](AGENTS.md) first.
 
-## 📄 License
+## 📄 License and credits
 
-LuminPack is released under the [MIT License](LICENSE). Third-party notices: [xjb license](docs/xjb-LICENSE.txt) (Apache 2.0) · [xjb notice](docs/xjb-NOTICE.md).
+LuminPack uses the [MIT License](LICENSE). [MemoryPack](https://github.com/Cysharp/MemoryPack) inspired the early design. JSON floating-point formatting comes from [xjb](docs/xjb-NOTICE.md) under the [Apache 2.0 license](docs/xjb-LICENSE.txt).
+
+[xxHash license](docs/xxhash-LICENSE.txt) · [Poly1305 notice](docs/poly1305-donna-NOTICE.txt) · [Mono.Cecil license](docs/mono-cecil-LICENSE.txt)
+
+---
 
 <div align="center">
 
-**If LuminPack helps you, a ⭐ on GitHub means a lot!**
+[↑ Back to top](#-luminpack) &nbsp; · &nbsp; **English** &nbsp; · &nbsp; [简体中文](docs/README.cn.md)
 
 </div>

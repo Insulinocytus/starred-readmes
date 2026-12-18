@@ -32,7 +32,12 @@
   <a href="#build-from-source">Build</a>
 </p>
 
-<br />
+> [!IMPORTANT]
+> **Official Channels & Anti-Fraud Notice ([#66](https://github.com/onekb/OpenUU/issues/66))**
+> - **Open-Source Repository**: [https://github.com/onekb/OpenUU](https://github.com/onekb/OpenUU) · **Official Website**: [https://openuu.1kb.ren/](https://openuu.1kb.ren/)
+> - **Contact & Support**: Only via [GitHub Issues](https://github.com/onekb/OpenUU/issues)
+> - **Official Community Groups**: Only available via the **Community / Join Group Chat** entry inside the desktop client downloaded from the official website (the only authentic official group and group owner).
+> - **App Store Scam Warning**: OpenUU has **NEVER** been published on the Apple App Store. Beware of impersonation and scams — apart from the official channels above, no third-party listings, accounts, or groups have any affiliation with this project.
 
 <p align="center">
   <img src="./docs/images/single-window-en.png" alt="OpenUU Single-App Window Mode: remote apps from other machines sitting next to local windows" width="100%" />
@@ -102,7 +107,7 @@ On iOS, Android and touch-capable mobile browsers, OpenUU opens remote sessions 
 The macOS, Windows and Linux apps are both controller and host, and ship in 10 languages.
 
 - **6-tab sidebar** (5 tabs on Linux). Daily use: `Remote Control`, `Devices`, `Link Check`. Configuration: `Security & Access` (system permissions, Windows service status, trusted devices), `Network & Logs` (coordination and relay settings, logs; merged into `Settings` on Linux), and `Settings` (language, startup, video quality, audio and input sync, updates).
-- **Launch at Login and Auto-Start Host.** macOS registers a login item through `SMAppService`; Windows switches the service start type, or uses a highest-privilege logon task in portable mode. A second toggle turns Host Mode on at launch, so an unattended machine is reachable after a reboot.
+- **Launch at Login, Auto-Start Host, and macOS Menu Bar Mode.** macOS registers a login item through `SMAppService` and can live in the top menu bar with the Dock icon hidden when all windows are closed (launching silently on login); Windows switches the service start type, or uses a highest-privilege logon task in portable mode. A second toggle turns Host Mode on at launch, so an unattended machine is reachable after a reboot.
 - **Plain-language Link Check.** Probes a device without interrupting active sessions and explains the path (LAN / P2P / relay), latency, jitter, packet loss, frame pacing and image clarity in plain words. Reports are kept per device. Badges compare **NAT type** (`Cone NAT` / `Symmetric NAT4` / `UDP Blocked`) and **public IPv6** availability on both ends. One click copies an AI prompt for enabling IPv6 / UPnP on your router, or for adding `DIRECT` and Fake-IP bypass rules to `Clash / Mihomo / Surge / Sing-box / v2rayN`.
 - **Windows `SYSTEM` service and lock-screen control.** The optional `OpenUUService` runs the host as `NT AUTHORITY\SYSTEM`, starts at boot, and follows the input desktop across `Win+L` and UAC prompts, so you can wake the lock screen and type a password or PIN remotely. Install it from Setup or from **Settings**.
 
@@ -115,6 +120,18 @@ The macOS, Windows and Linux apps are both controller and host, and ship in 10 l
    - **Same LAN**: pick the discovered device and enter its access password.
    - **Over the internet**: enter the host's 9-digit device code and password, or paste its `openuu://` connection ticket.
 3. **Open a single app window or the full desktop.** Trusted devices reconnect without asking for the password again.
+
+**Automatic STUN selection.** The native core probes OpenUU (`openuu-relay.1kb.ren:3478`) and five third-party providers in parallel on the same UDP socket. The first valid public mapping normally wins. If two servers see different public IPs, native dialing uses the remaining probe time to look for two providers that agree on the same public IP and port. The browser tests WebRTC candidates while connecting and prefers the two fastest responding providers. It keeps the result in memory for up to three minutes and discards it on network changes. If the checks are still running, the browser can start ICE with the full pool. The existing relay stays available during negotiation.
+
+**Local proxy or VPN on macOS or Windows.** If connections keep using a relay, try **Network & Logs → Allow direct P2P over physical adapters**. Save and restart OpenUU, including the Windows background service if enabled. The option defaults to off, including after upgrades. Enabling it may expose your real public IP to STUN servers and peers. Leave it off if all traffic must stay inside a VPN.
+
+OpenUU tries up to three physical IPv4 addresses for native P2P. It checks the STUN reply and reuses the same local address and UDP port for QUIC. If probing or binding fails, it falls back to system routing. When the system returns a Fake-IP for Cloudflare’s STUN hostname, this option can look up that name through Cloudflare DNS over HTTPS. The self-hosted-only STUN build skips that lookup. OpenUU leaves system routes, proxy rules and router settings unchanged. A forced tunnel, upstream gateway or carrier NAT can still prevent direct connections. If a running host loses the selected adapter, restart host mode after active sessions finish to select a new one.
+
+**Automatic P2P upgrades.** Native controllers keep trying to establish a direct path while a relay carries the session. On Android, a lower-left indicator shows progress for up to 60 seconds. Success and timeout messages disappear after 3 seconds. A timeout leaves the relay connected and retries continue in the background. After a relay-only session ends, an idle controller probes again on its next connection. A listening host refreshes its network information in place so other connections can continue.
+
+**Locked Original.** Choose Locked Original in the native client’s quality menu to keep the Original resolution when bandwidth falls or a relay switches to a direct connection. The long edge is capped at 2560 pixels, subject to source, device and encoder limits. Resizing a window or rotating a display recalculates the dimensions. On slow links, the host adjusts bitrate and can reduce the frame rate to 1 fps. Compression artifacts may still occur. Both peers must support this mode. Choose Original or Auto to restore adaptive resolution.
+
+**Adaptive relay quality.** On a single relay stream, Original keeps the source aspect ratio up to a 2560-pixel long edge. The bitrate cap starts at 1.2 Mbps, rises to 2.6 Mbps after 1.5 seconds and reaches 4.9 Mbps after 3.5 seconds. High latency or a quiet screen alone does not lower resolution. A stalled sender, dropped frames or sustained video backlog can trigger a temporary reduction. The first frame may take longer to arrive. Source size, device limits and user settings still apply. Auto starts at up to 1280 pixels. Active windows share bandwidth. Switching to a direct connection clears relay limits.
 
 If a connection is slow or stuck on the relay, open **Link Check** in the desktop app for a diagnosis.
 
@@ -228,7 +245,7 @@ Install `OpenUU-*-iOS-unsigned.ipa` with **AltStore**, **SideStore**, **Sideload
 ## Key Features
 
 - **60 FPS hardware video and remote audio.** H.264 / HEVC hardware encode and decode up to **60 FPS**, with no paid tiers. 48 kHz stereo audio without a virtual audio driver.
-- **5-layer connection fallback.** Hosts on the same LAN are discovered automatically. Over the internet OpenUU tries **LAN QUIC → public IPv6 / port-forward → STUN / UDP hole punching (WebRTC P2P in the browser) → self-hosted relay → public relay** and keeps the fastest path that works. LAN addresses are read straight from the OS network interfaces, so a TUN/VPN proxy such as Clash or Surge doesn't hide them.
+- **Direct connections and relay fallback.** Native clients race LAN QUIC, public IPv6 and IPv4, and UDP hole punching. They use the configured relay when needed and can switch to a direct path during the session. Public relay fallback depends on your settings. If the browser is still gathering WebRTC candidates, video can start over the existing connection while negotiation continues.
 - **No server of your own required.** There is no account to create, and connections work out of the box through the default public coordination and relay nodes. The Web Client reuses those nodes and needs no extra TURN or signaling server. If you'd rather keep everything on your own infrastructure, both services are [self-hostable](#self-hosting).
 - **Mobile workspace.** Snug-style touch workspace on iOS, Android and mobile browsers, with in-place window fitting on the host. See [Mobile](#mobile-snug-style-touch-workspace).
 - **Cross-OS shortcuts.** `Ctrl` and `⌘ Command` map automatically between macOS, Windows and Linux.
@@ -243,6 +260,8 @@ OpenUU works over the internet with the default public nodes, so you don't need 
 
 1. **Cloudflare Workers + D1**: serverless, fits in Cloudflare's free tier. See [`deploy/cloudflare-worker/README.md`](./deploy/cloudflare-worker/README.md).
 2. **Docker Compose on a VPS**: runs on a 1 vCPU / 1 GB server. See [`deploy/README.md`](./deploy/README.md).
+
+Self-hosting a relay does not change the public STUN pool. You do not need to run STUN or open UDP 3478 on your relay. Each STUN server you contact can see the source IP address and UDP port of the probe.
 
 The desktop app's **Network & Logs** tab has a built-in AI deployment prompt you can paste into Claude Code, Cursor or Antigravity to walk through the setup.
 
@@ -286,7 +305,31 @@ The transport and protocol core is shared Rust (`openuu-core`); each platform ha
 open ./build/OpenUU.app
 ```
 
+**Android and iOS**
+
+Connect the official Tailscale app on your phone to the same tailnet as the host. Enable MagicDNS and turn on **Settings → Tailscale → Use system Tailscale** in OpenUU. Enter the 9-digit code and your usual OpenUU password. Automatic mode keeps LAN and Iroh available. **Tailscale only for new connections** blocks fallback. The session badge shows Tailscale and latency when that path wins. See the [mobile setup guide](docs/tailscale.md#mobile-setup).
+
+**Optional Tailscale networking on macOS and Windows x64**
+
+Open **Settings → Tailscale**. Leave it off for the existing LAN and Iroh paths. Choose **System client** to use a signed-in local Tailscale installation. Choose **Download and install** for the standalone helper or **Install from file** for a matching release asset. Select **Plugin**, then sign in through the official Tailscale website. The helper is a separate node. Only one provider is active at a time.
+
+Enter the 9-digit OpenUU code on the home screen. With **Tailscale only**, OpenUU checks local trust first and may use the configured coordination service to look up the host identity. Control, audio and video stay on Tailscale. If no unique match is available, select the peer or enter its tailnet IPv4 or MagicDNS name. The host must run OpenUU and allow its UDP port (default 39481). Use the usual OpenUU password. **Tailscale only** restricts new outbound remote sessions to locally known peers. It does not change the host’s other listeners. See [setup, routing and verification](docs/tailscale.md).
+
+The Mac and Windows device lists and workspaces show the active path and latency for each session. **Tailscale Direct** and **Tailscale Relay** identify Tailscale paths. **Iroh Direct** and **OpenUU Relay** identify direct and relayed Iroh paths. **Tailscale · Checking** means the node has not reported its path yet.
+
+Build the optional helper separately with Go 1.27.4 or newer and Python 3. For a local Apple Silicon test build:
+
+```bash
+./scripts/build-tailscale-plugin.sh
+MACOS_ARCH=arm64 OPENUU_ENABLE_TS_PLUGIN=1 ./scripts/build-macos.sh
+./scripts/test-tailscale-provider.sh
+./scripts/test-tailscale-plugin.sh
+```
+
 **Windows Client & Host**
+
+The Windows build also needs Go 1.27.4 and Python 3. It builds the optional helper separately. For a development build, select **Standalone plugin → Install from file** and choose the matching `build\plugins\OpenUU-Tailscale-win-x64.exe`. The plugin supports interactive hosting while OpenUU is running. If the Windows service manages hosting, use the system Tailscale client for incoming connections. The plugin can still make outgoing connections.
+
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\build-windows.ps1
 .\build\OpenUU-Windows\OpenUU.exe
@@ -313,6 +356,17 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build-windows.ps1
 # Output: ./build/OpenUU-Android.apk (pass --all-abis for arm64-v8a + x86_64)
 ```
 
+**Google Play controller build**
+
+Install Android SDK 36 and configure the release keystore locally using `OPENUU_ANDROID_KEYSTORE`, `OPENUU_ANDROID_KEY_ALIAS`, `OPENUU_ANDROID_STORE_PASS` and, if different, `OPENUU_ANDROID_KEY_PASS`. Keep keys and passwords outside version control.
+
+```bash
+./scripts/build-android.sh --play
+# build/play-<version>/ contains the signed AAB, a local QA APK and R8 mapping.
+```
+
+The Play build targets Android 16 and includes arm64-v8a and x86_64. It uses OpenUU's own STUN service and sends local clipboard text on request. Hosting, wireless ADB, the accessibility service and the APK updater are excluded. Both builds use `ren.onekb.openuu`. They cannot be installed side by side. A compatible, higher-version Play update can replace the full APK and remove hosting. Older Android 8 installations signed with the legacy key may be unable to update across channels.
+
 **iOS / iPadOS Client**
 ```bash
 ./scripts/build-ios.sh
@@ -320,12 +374,52 @@ powershell -ExecutionPolicy Bypass -File .\scripts\build-windows.ps1
 # Pass --sim-only to build only the Simulator app
 ```
 
+**App Store archives for iOS, iPadOS and Mac Catalyst**
+
+Use an Apple Silicon Mac with Xcode, a development signing identity for your team, and a registered bundle ID shared by both platforms. Install the iOS Rust targets first. The script adds both Mac Catalyst Rust targets.
+
+```bash
+rustup target add aarch64-apple-ios aarch64-apple-ios-sim
+APPLE_TEAM_ID=YOUR_TEAM_ID APPLE_BUNDLE_ID=com.example.openuu ./scripts/build-ios.sh --store-archives
+```
+
+The official store builds share `ren.1kb.openuu`. Set `APPLE_BUNDLE_ID` to your own ID for a fork. The command produces two signed archives under `build/store-*` for distribution through Xcode Organizer. It does not upload them. Both are controllers with updates managed by the store. The sandboxed Mac Catalyst build supports Apple Silicon and Intel on macOS 14 or later. To host sessions, build the native desktop app with `./scripts/build-macos.sh`.
+
 **Web Client (WASM core)**
 ```bash
 ./scripts/build-web.sh
 # Compiles crates/openuu-web into ./deploy/cloudflare-worker/public/web/pkg/
 # Preview locally: python3 -m http.server 8080 -d deploy/cloudflare-worker/public
 ```
+
+### Local relay test
+
+```bash
+cargo run --release --manifest-path tools/relay-bench/Cargo.toml -- 5000 16 72
+cargo run --release --manifest-path tools/relay-bench/Cargo.toml -- 5000 24 72 2000 adaptive
+cargo run --release --manifest-path tools/relay-bench/Cargo.toml -- 5000 24 72 2000 legacy
+cargo run --release --manifest-path tools/relay-bench/Cargo.toml -- 5000 20 239 5000 original
+cargo run --release --manifest-path tools/relay-bench/Cargo.toml -- 5000 16 269 5000 desktop 214
+cargo run --release --manifest-path tools/relay-bench/Cargo.toml -- 5000 16 269 5000 retina
+```
+
+This starts a local Iroh relay with direct paths disabled. The first three arguments set each peer's upload limit in kbit/s, duration in seconds and added round-trip delay in milliseconds. The fourth changes the limit for the middle third of the run. Only the proxy knows the bandwidth schedule. The default `adaptive` mode uses Auto. The `legacy` mode models the previous hint-driven encoder. Both `original` and `desktop` send an Original request to the host. The former uses the available video budget and the latter sends small delta frames at up to 6 fps. The optional sixth argument sets the size of a 1080p keyframe in KiB (default 72). The `retina` mode runs the same quiet desktop test with a 1920 × 1080 logical desktop at 2× scale, capped at a 2560 × 1440 video frame. The keyframe size scales with pixel count.
+
+Compare received frame latency, frame rate, longest gap, missing frames, broken reference chains and final quality together. The synthetic video source charges a keyframe scaled to each new resolution. Timing runs from submission to receipt and excludes capture, encoding, decoding and display.
+
+### Local P2P tests
+
+```bash
+cargo test -p openuu-core --lib -- wan:: webrtc
+cargo test --release --manifest-path tools/relay-bench/Cargo.toml --test direct_upgrade
+node --test deploy/cloudflare-worker/test/browser-stun.test.mjs
+```
+
+The first command checks STUN response validation, dual-stack address selection and WebRTC fallback. The second connects two loopback peers through a local relay, waits for a direct path, then verifies control and video after shutting down the relay. The third checks browser selection, caching and signaling using simulated ICE events. These checks do not measure success rates across real routers.
+
+**Isolate STUN for debugging.** Set `OPENUU_STUN_MODE=self-hosted` when building both native peers to query only `openuu-relay.1kb.ren:3478`. This also applies to the native WebRTC host. The standalone browser client has its own selector. A lost request is retried once within the original timeout. One server cannot establish whether mappings vary by destination, so NAT type may show as unknown. Relay fallback and background P2P attempts remain enabled. Omit the variable or set it to `auto` and rebuild to restore the default pool.
+
+To check public STUN reachability on the current network, run `cargo test -p openuu-core --lib public_stun_health -- --ignored --nocapture`. This optional test contacts the configured providers over UDP. It prints per-provider status, time including DNS, and the winner of a separate parallel check, without displaying your mapped address. A timeout describes only the tested path.
 
 ### Repository Layout
 - `crates/openuu-core`: cross-platform Rust core (multi-path racing transport, TLS 1.3 + Ed25519 auth, pure-Rust `str0m` WebRTC P2P host upgrade)
@@ -362,8 +456,9 @@ Free code signing provided by [SignPath.io](https://signpath.io/), certificate b
 
 ## Community & Announcements
 
+- **Official Channels Only**: Repository ([github.com/onekb/OpenUU](https://github.com/onekb/OpenUU)), Website ([openuu.1kb.ren](https://openuu.1kb.ren/)), and Contact ([GitHub Issues](https://github.com/onekb/OpenUU/issues) only). OpenUU has **never** been listed on the Apple App Store — beware of fake apps and scams. Aside from official channels, all other platforms, accounts, or groups are unrelated to this project.
 - **In-App Announcements**: Starting with `v0.10.0`, the macOS and Windows desktop apps support built-in official Markdown announcements for release highlights, service notices, and tips.
-- **Join the User Group**: To keep QR codes out of the repository, please open the OpenUU desktop app (macOS / Windows) and click the **Community / Join Group** button in the **bottom-left corner** of the sidebar to get the latest WeChat / WhatsApp group entry.
+- **Join the Official Group**: To verify authenticity and keep QR codes out of the repository, download the desktop client from [openuu.1kb.ren](https://openuu.1kb.ren/) and click the **Community / Join Group** button in the **bottom-left corner** of the sidebar — only the group and group owner obtained there are official.
 
 ---
 

@@ -479,14 +479,16 @@ Persistent profile is located at the following locations and you can override it
 
 ```bash
 # Windows
-%USERPROFILE%\AppData\Local\ms-playwright\mcp-{channel}-{workspace-hash}
+%LOCALAPPDATA%\ms-playwright-mcp\mcp-{channel}-{workspace-hash}
 
 # macOS
-- ~/Library/Caches/ms-playwright/mcp-{channel}-{workspace-hash}
+- ~/Library/Caches/ms-playwright-mcp/mcp-{channel}-{workspace-hash}
 
 # Linux
-- ~/.cache/ms-playwright/mcp-{channel}-{workspace-hash}
+- ~/.cache/ms-playwright-mcp/mcp-{channel}-{workspace-hash}
 ```
+
+On Windows, `%USERPROFILE%\AppData\Local` is used when `LOCALAPPDATA` is empty or not set. On Linux, `$XDG_CACHE_HOME` is used instead of `~/.cache` when it is set and not empty.
 
 `{workspace-hash}` is derived from the MCP client's workspace root, so different projects get separate profiles automatically.
 
@@ -603,7 +605,7 @@ npx @playwright/mcp@latest --config path/to/config.json
     contextOptions?: playwright.BrowserContextOptions;
 
     /**
-     * Chrome DevTools Protocol endpoint to connect to an existing browser instance in case of Chromium family browsers.
+     * Chrome DevTools Protocol (CDP) endpoint to connect to an existing browser instance. Works with any browser that supports CDP.
      */
     cdpEndpoint?: string;
 
@@ -1125,11 +1127,11 @@ http.createServer(async (req, res) => {
 
 - **browser_network_requests**
   - Title: List network requests
-  - Description: Returns a numbered list of network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details.
+  - Description: Returns a numbered list of up to 1000 most recent network requests of the page and of its service workers since loading the page. Use browser_network_request with the number to get full details.
   - Parameters:
     - `static` (boolean): Whether to include successful static resources like images, fonts, scripts, etc. Defaults to false.
     - `filter` (string, optional): Only return requests whose URL matches this regexp (e.g. "/api/.*user").
-    - `all` (boolean, optional): Return all network requests since the beginning of the session, not just since the last navigation. Defaults to false.
+    - `all` (boolean, optional): Include retained network requests from earlier navigations, not just since the last navigation. Defaults to false.
     - `filename` (string, optional): File name to save the network requests to. Relative file names are resolved against the workspace root. If not provided, requests are returned as text.
   - Read-only: **true**
 

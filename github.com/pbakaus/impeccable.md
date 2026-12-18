@@ -75,7 +75,7 @@ Apply sends staged copy edits only to the chat agent running live mode; it never
 
 ## Three ways to run the detector
 
-**In your agent.** The design hook scans every UI file your agent edits and hands the findings back before the agent calls the work done. This is where most slop gets caught: without the hook, the detector only runs when someone remembers to run it. It's available on Claude Code, Grok Build, Codex, GitHub Copilot, and Hermes Agent, and the installer sets it up. Say yes. [Automatic design checks](https://impeccable.style/docs/hooks).
+**In your agent.** The design hook scans every UI file your agent edits and hands the findings back before the agent calls the work done. This is where most slop gets caught: without the hook, the detector only runs when someone remembers to run it. It's available on Claude Code, Grok Build, Codex, GitHub Copilot, Hermes Agent, and Pi, and the installer sets it up. Say yes. [Automatic design checks](https://impeccable.style/docs/hooks).
 
 **In CI or your terminal.** The CLI needs no agent:
 
@@ -85,6 +85,7 @@ npx impeccable detect https://example.com    # scan a rendered page (uses your i
 npx impeccable detect --json .               # machine-readable output
 npx impeccable detect --github src/          # GitHub Actions annotations
 npx impeccable detect --sarif src/           # SARIF 2.1.0 for code scanning
+npx impeccable detect --gitlab src/          # GitLab Code Quality report
 npx impeccable detect --list-rules           # every rule with its id and description
 npx impeccable detect --report-unused-ignores src/  # inline ignores that waive nothing
 ```
@@ -105,6 +106,18 @@ steps:
 ```
 
 Exit code `2` (findings) still uploads the log; exit code `1` (a target couldn't be scanned) fails the step, and the log it wrote says `executionSuccessful: false` so it is never read as a clean scan. `category` keeps this upload beside CodeQL instead of replacing it. Run it from the repository root: paths are written relative to `GITHUB_WORKSPACE`, and a file outside it becomes a `file://` URI. A clean scan still prints a log with an empty `results` array, which is what closes alerts that were fixed. HTML findings without a line are anchored to the file. The upload action fills `partialFingerprints.primaryLocationLineHash`; detect leaves it unset.
+
+GitLab's free tier shows findings on the merge request from a Code Quality artifact, not from SARIF. `--gitlab` writes that report. GitLab compares it with the target branch by `fingerprint`, so a finding that only moved lines stays the same finding:
+
+```yaml
+impeccable:
+  script: npx impeccable detect --gitlab src/ > gl-code-quality.json || test $? -eq 2
+  artifacts:
+    reports:
+      codequality: gl-code-quality.json
+```
+
+Exit code `2` (findings) still publishes the report. Exit code `1` (a target couldn't be scanned) fails the job and leaves stdout empty, even when other targets had findings: GitLab still collects the report from a failed job, and a partial one would show the unscanned files' findings as fixed. A clean scan writes `[]`, which is what resolves findings that were fixed. Paths are relative to `CI_PROJECT_DIR` when that is set.
 
 Source files like JSX and TSX get the pattern rules only. Rules that need a rendered page, such as low contrast and tiny text, run when you scan a URL, so point the CLI at your dev server too: `npx impeccable detect http://localhost:5173`. An HTML file scan reads the pixels of a local background image that is the ground behind text, so white copy on a near-white photo fails a CI gate without a browser. An image that only decorates its box is left alone, and a remote image is never fetched.
 
@@ -185,7 +198,7 @@ Notes:
 
 ## Project files and git
 
-Impeccable writes its working files under `.impeccable/`. A few are shared project artifacts and belong in the repo: `config.json`, `live/config.json`, `design.json`, `surfaces/*.md`, and `critique/ignore.md`. Critique reports stay local unless `reports.commit` is true. Keep `PRODUCT.md` and `DESIGN.md` in the repo too. The rest is screenshots, caches, and runtime state.
+Impeccable writes its working files under `.impeccable/`. A few are shared project artifacts and belong in the repo: `config.json`, `live/config.json`, `design.json`, `design-full.md`, `surfaces/*.md`, `critique/ignore.md`, and `audit/ignore.md`. Critique reports stay local unless `reports.commit` is true. Keep `PRODUCT.md` and `DESIGN.md` in the repo too. The rest is screenshots, caches, and runtime state.
 
 <details>
 <summary><b>Copy the <code>.gitignore</code> entries</b></summary>
@@ -195,7 +208,7 @@ Impeccable writes its working files under `.impeccable/`. A few are shared proje
 # Ephemeral output, runtime state, and per-dev overrides.
 # The **/ prefix covers .impeccable at the repo root or in a nested workspace.
 # Shared artifacts stay tracked: config.json, live/config.json,
-# design.json, surfaces/*.md, critique/ignore.md.
+# design.json, design-full.md, surfaces/*.md, critique/ignore.md, audit/ignore.md.
 **/.impeccable/config.local.json
 **/.impeccable/hook.cache.json
 **/.impeccable/hook.pending.json
@@ -230,7 +243,7 @@ The folders that hold decision-round state (`.impeccable/questions/`, `.impeccab
 
 **Something broken?** `/impeccable doctor` finds stale context files, unused settings, and broken hooks. [Fix setup problems](https://impeccable.style/docs/doctor).
 
-**Telemetry.** When a new design starts, the skill fetches a set of visual directions from the impeccable.style catalog. With telemetry on, it also records anonymously which directions were shown and which one you picked, which is how the catalog learns what works. Turning telemetry off skips the catalog fetch, so new designs get no catalog directions, and it skips the daily update check. Your project name, files, code, and `PRODUCT.md` are never sent. Install and update ask once at a terminal, with yes as the default; if you installed another way, your agent mentions it once without waiting for an answer. Disable telemetry with `npx impeccable telemetry off`, `DO_NOT_TRACK=1`, or `"telemetry": false` in `.impeccable/config.json` for the whole project. The full list of what is sent is on the [privacy page](https://impeccable.style/privacy).
+**Telemetry.** When a new design starts, the skill fetches a set of visual directions from the impeccable.style catalog. With telemetry on, it also records anonymously which directions were shown and which one you picked, which is how the catalog learns what works. Opting out costs nothing: new designs still get catalog directions, and the daily update check still runs separately (turn it off with `IMPECCABLE_NO_UPDATE_CHECK=1`, or skip all network fetches with `IMPECCABLE_OFFLINE=1`). Your project name, files, code, and `PRODUCT.md` are never sent. Your agent asks you once, the first time a new design reaches for the catalog, and nothing is fetched or sent until you answer; installing and updating ask nothing. Disable telemetry with `npx impeccable telemetry off`, `DO_NOT_TRACK=1`, or `"telemetry": false` in `.impeccable/config.json` for the whole project. The full list of what is sent is on the [privacy page](https://impeccable.style/privacy).
 
 ## Community
 

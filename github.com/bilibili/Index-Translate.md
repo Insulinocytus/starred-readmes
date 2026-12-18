@@ -254,6 +254,25 @@ See [captured cases](inference/llm/cases/translate_cases.jsonl), [text inference
 
 For audio, use the dedicated [S2TT subtitle guide](inference/echo-s2tt/README.md) or [S2ST dubbing guide](inference/echo-s2st/README.md).
 
+#### Option 3: Serve Index-Translate Omni and Index-Echo with SGLang-Omni
+
+On a Linux machine with an NVIDIA GPU, [install SGLang-Omni from source](https://sgl-project.github.io/sglang-omni/get_started/installation.html#from-source) and start the Index-Translate Omni 2B server.
+
+```bash
+sgl-omni serve \
+  --model-path IndexTeam/Index-Translate-omni-2B \
+  --host 127.0.0.1 --port 8000
+```
+
+Once the server is ready, open a second terminal at the root of the `sglang-omni` repository. Translate the bundled Chinese recording into English text.
+
+```bash
+curl --fail-with-body http://127.0.0.1:8000/v1/audio/translations \
+  -F file=@Voxt/testdata/eval/zh-plain-1.wav -F language=zh
+```
+
+The [SGLang-Omni cookbook](https://sgl-project.github.io/sglang-omni/cookbook/index_translate.html) covers Index-Translate Omni (2B, 9B, 35B), bilingual subtitles with Index-Echo S2TT (2B, 9B), and dubbing with Index-Echo S2ST (2B, 9B).
+
 ### Instruction Following & Constrained Translation
 
 Index-Translate deeply integrates instruction-following capabilities (instTrans). It supports both **hard constraints (format preservation, strict terminology glossary enforcement)** and **soft constraints (tone & style, domain disambiguation)** out of the box via `translate.py` and `syllable_translate.py`:
@@ -532,6 +551,7 @@ Open-source projects and applications built with Index-Translate:
 - **[simul-subtitle](https://github.com/KorenKrita/simul-subtitle)** (by [@KorenKrita](https://github.com/KorenKrita)): Real-time on-device subtitle translation for Android. Recognizes Japanese/English speech, translates into 22 languages powered by Index-Translate, and renders floating live subtitles over any app.
 - **[IndexTranslate_iPadM5](https://github.com/Baizhi-Angelica/IndexTranslate_iPadM5)** (by [@Baizhi-Angelica](https://github.com/Baizhi-Angelica)): On-device offline speech translation for iPad. Combines Apple SpeechAnalyzer transcription with Index-Translate-2B GGUF inference via llama.cpp and Metal, supporting seven input and output languages and preserving English terms in mixed Chinese-English speech.
 - **[Tomoru](https://github.com/ACAne0320/Tomoru)** (by [@ACAne0320](https://github.com/ACAne0320)): Real-time bilingual subtitles and screen text translation for desktop. Captures system or per-app audio for streams, anime, games, and meetings, with live subtitle translation, glossary instruction following, and multimodal screenshot translation powered by Index-Translate (cloud 2B / 9B / 35B and on-device 2B / 9B).
+- **[LinguaGacha](https://github.com/neavo/LinguaGacha)** (by [@neavo](https://github.com/neavo)): Translation-specialized AGENT Harness supporting one-click automatic translation across manga, games (RPGMaker, RenPy, Unity, Godot, etc.), audio/video (ASMR, anime, films), e-books, and subtitles. Includes built-in Index-Translate support with glossary, placeholder preservation, and line-aligned constraint prompting.
 
 ## Community
 

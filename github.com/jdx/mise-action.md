@@ -43,7 +43,7 @@ jobs:
           reshim: false # [default: false] run `mise reshim -f`
           env: true # [default: true] export mise environment variables
           export_path: true # [default: true] add mise PATH entries to subsequent steps
-          github_token: ${{ secrets.GITHUB_TOKEN }} # [default: ${{ github.token }}] GitHub token for API authentication
+          github_token: ${{ secrets.GITHUB_TOKEN }} # [default: ${{ github.token }} on github.com] GitHub token for API authentication
       - run: shellcheck scripts/*.sh
   test:
     runs-on: ubuntu-latest
@@ -81,6 +81,21 @@ This also lets one release through `minimum_release_age` early. If mise
 2026.12.0 shipped an hour ago, `min_version: 2026.12.0` installs it now, and
 releases after it still wait out the age as usual.
 
+### Oldest mise without a pinned `version`
+
+With `version` unset, the action never installs or keeps a mise older than
+2025.11.11, the first release with `--locked`. The release index that picks an
+unpinned mise is not signed, and an older mise would quietly turn off the
+locked install for a `mise.lock`. If the index selects an older release (after
+any raise to `min_version`), the step fails; set `version` to install that
+release on purpose. A cached mise older than 2025.11.11 is updated the same way
+as one older than `min_version`. A pinned `version` is not held to this.
+
+Releases from before 2024.12.24 have no signed checksums. The action installs
+one without them only when `version` pins that exact release, and warns. A
+release picked from the index always needs signed checksums or a signed
+packslip.
+
 ## Minimum Release Age
 
 By default, the action installs the newest stable mise release that is at least
@@ -99,7 +114,11 @@ takes precedence over `minimum_release_age` and can install a release immediatel
 Set `minimum_release_age: 0s` to select the latest stable release without a delay.
 Release selection reads the public CDN release index and does not consume GitHub
 API quota. If the index is unavailable
-or invalid, the action fails rather than bypassing the age policy.
+or invalid, the action fails rather than bypassing the age policy. The same
+applies to the `VERSION` file read when `minimum_release_age` is empty: it must
+hold exactly one mise version such as `2026.12.5`. Either way the selected
+release must be at least 2025.11.11 (see
+[Oldest mise without a pinned `version`](#oldest-mise-without-a-pinned-version)).
 This input controls the mise binary; it does not set the release-age policy for
 tools installed by mise.
 
@@ -145,6 +164,34 @@ to subsequent workflow steps. PATH entries are added individually through
 `GITHUB_PATH`, so the runner's complete PATH is not copied into `GITHUB_ENV`.
 Set `export_path: false` to export regular environment variables without
 persisting mise's PATH changes.
+
+The directory of the mise binary the action verified is added last, so `mise`
+in later steps is that binary rather than a `mise` in a tool directory or in
+the shims directory.
+
+Values mise marks as redacted (`redact = true` or `redactions`) are masked in
+the log before anything is exported. This needs mise 2025.8.18 or later; with
+an older mise the action exports the variables without masking them and says
+so in the log. The action does not print the output of `mise env`, only how
+many variables it masked and exported and the PATH entries it adds.
+
+The export fails the step, and exports nothing, when `mise env --json` or
+`mise env --redacted --json` fails or
+reports a variable name that cannot be written to `GITHUB_ENV` (empty, or
+containing a line break, NUL, `=` or `<<`), or when `export_path` is on and
+the computed `PATH` contains a line break or NUL. If `mise env --paths` fails
+(an older mise may not have it), the action derives the PATH additions from the
+computed `PATH` instead and still exports. A PATH entry that
+`mise env --paths` reports but that is not in the computed `PATH` is skipped
+with a warning. Outside Windows only `PATH` is treated as the path; `path` or
+`Path` in `[env]` is exported as an ordinary variable.
+
+The `mise env` calls for the export run without `MISE_GITHUB_TOKEN` and
+`MISE_GITHUB_ENTERPRISE_TOKEN` unless `persist_github_token` is `true`, so a
+value that refers to `$MISE_GITHUB_TOKEN` does not get the action's token. This
+does not mean it gets what a later step has: a later step can still have a
+token from the job's `env`, or the separate credential you set in
+`persist_github_token`, which the export evaluation never sees.
 
 ## Outputs
 
@@ -275,6 +322,12 @@ Don't restore a cache in a workflow that publishes artifacts. A release job can 
 
 Setting GitHub's `cache-mode: none` on the workflow or job also works. The action honors it, so it skips both restore and save, as do other steps that use the cache.
 
+### What the action checks in a restored cache
+
+The action only runs the mise binary after checking it against `sha256` or the signed checksums for its version, and it checks the restored `bin` directory before it reads or writes anything there: `bin` must be a real directory, and the files the action keeps in it (`mise`, `mise-version`, the saved checksums and, on Windows, `mise-shim.exe`) must be regular files of a sensible size, not links. Anything else at those names is deleted and mise is reinstalled; a binary that fails its check is replaced. On Windows other `mise.*` files in `bin` are deleted, since Windows would run `mise.com` or `mise.cmd` before `mise.exe`. A restore that turns the mise data directory into a link is ignored. With `cache_tasks`, the step fails if the task cache restore changed the verified binary. Programs the action starts itself (`tar`, `zstd`, `curl`, ...) are never looked up in the mise data directory.
+
+None of this covers the installed tools, plugins and shims a cache brings back: mise runs those as they are, which is why release jobs should not restore the cache. The task cache archive can also write files anywhere the runner user can, which is how `@actions/cache` extracts every archive.
+
 ### Template Variables in Cache Keys
 
 When using `cache_key`, you can use template variables to reference internal values:
@@ -378,7 +431,31 @@ When installing tools hosted on GitHub (like `gh`, `node`, `bun`, etc.), mise ne
     # your other configuration
 ```
 
-**Note:** The action automatically uses `${{ github.token }}` as the default, so in most cases you don't need to explicitly provide it. However, if you encounter rate limit errors, make sure the token is being passed correctly.
+**Note:** On github.com the action uses `${{ github.token }}` by default, so in most cases you don't need to explicitly provide it. However, if you encounter rate limit errors, make sure the token is being passed correctly.
+
+### GitHub Enterprise Server
+
+The behavior in this section needs a release newer than v5.6.0.
+
+On GitHub Enterprise Server and other hosts that run Actions, `${{ github.token }}` belongs to that server and github.com rejects it, so `github_token` defaults to empty there. Most tools are downloaded from github.com, so pass a github.com token, stored as a secret, to avoid rate limits:
+
+```yaml
+- uses: jdx/mise-action@v5
+  with:
+    github_token: ${{ secrets.GH_DOTCOM_TOKEN }}
+```
+
+Tools installed from your own server (for example a `github:` tool with `api_url` set) need no setup: the action passes that server's `${{ github.token }}` to mise as `MISE_GITHUB_ENTERPRISE_TOKEN`, which mise does not send to github.com. For your own server, mise prefers this variable over `MISE_GITHUB_TOKEN`, so to use a different token there, for example to read other private repositories, set it yourself or pass it as `github_server_token`:
+
+```yaml
+- uses: jdx/mise-action@v5
+  with:
+    github_server_token: ${{ secrets.GHES_TOKEN }}
+```
+
+With `persist_github_token: true`, `MISE_GITHUB_ENTERPRISE_TOKEN` is also exported to later steps.
+
+mise also reads `GITHUB_TOKEN` and `GITHUB_API_TOKEN` for github.com. When you give no github.com token, the action removes either one from its own mise commands if it holds the server's token, including the automatic one when you override `github_server_token`. Later steps still see your variables, so do not put the server's token in them for steps that run mise.
 
 ### GitHub token persistence (unreleased)
 
@@ -424,6 +501,10 @@ will be added automatically unless you already included it yourself.
 This auto-detection is intended for repo-managed config files. If you provide
 `mise_toml` or `tool_versions` inputs, the action does not automatically force
 locked mode.
+
+A lock file can also be a symlink to a lock file elsewhere. `--locked` needs
+mise 2025.11.11 or later; if `version` pins an older mise, the action warns that
+the lock file is not enforced and runs a plain install.
 
 ## Monorepo installs
 

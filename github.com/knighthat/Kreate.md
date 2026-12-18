@@ -44,7 +44,7 @@ YouTube Music for music playback, OpenSubsonic server and local songs are fully 
 
 - **Multiple sources**: Supports **YouTube Music**, **OpenSubsonicAPI**, and **local songs**
 - **Lyrics**: synced and plain lyrics from several sources (**BetterLyrics**, **LyricsPlus**,
-  **LRCLIB** and others)
+  **LRCLIB** and others). FOSS builds and KreateTV leave out BetterLyrics and LyricsPlus
 - **Downloads**: offline songs, a download queue (pause, resume, retry, cancel)
 - **Song cache**: streamed songs are kept per quality and can be replayed offline.
 - **Radio**: songs similar to a given song.
@@ -127,7 +127,8 @@ by** [opening a ticket](https://github.com/knighthat/Kreate/issues/new?template=
 # 💸 Donation
 
 > Help me keep the project running longer.
-> This is completely optional, you don't have to pay to use/unlock any feature.
+> This is completely optional, the free builds stay free. Supporting on Patreon also unlocks extras,
+> like cloud backup and early betas.
 
 | Platform  | Address                                                                                         |
 |-----------|-------------------------------------------------------------------------------------------------|

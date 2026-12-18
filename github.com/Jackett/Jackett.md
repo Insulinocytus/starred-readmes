@@ -83,6 +83,7 @@ Prior versions of Jackett are no longer supported.
  * 1337x
  * 1TamilMV
  * 52BT
+ * 97D
  * ACG.RIP
  * Anibt
  * AniLibria
@@ -229,7 +230,6 @@ Prior versions of Jackett are no longer supported.
  * RGFootball
  * RinTor
  * RiperAM
- * RUDUB (ex-BaibaKoTV)
  * Rustorka
  * RuTracker.org
  * seleZen
@@ -271,6 +271,7 @@ Prior versions of Jackett are no longer supported.
  * AmigosShareClub (ASC)
  * Angel-of-Liberty
  * AnimeBytes (AB)
+ * AnimeCove (AC)
  * AnimeTorrents.ro (Anime Torrents Romania)
  * AnimeZ (AnimeTorrents)
  * AnimeWorld (AW)
@@ -351,7 +352,6 @@ Prior versions of Jackett are no longer supported.
  * Das Unerwartete (D-U)
  * DataScene (DS)
  * DaXiangJiao (大香蕉)
- * Deep-Water [![(invite needed)][inviteneeded]](#)
  * Depth Studio
  * DesiGaane (DG) [![(invite needed)][inviteneeded]](#)
  * DesiTorrents
@@ -686,6 +686,7 @@ Prior versions of Jackett are no longer supported.
  * XtremeBytes (TorrentSurf)
  * XWT-Classics
  * XWTorrents (XWT)
+ * YemaPT (野马) [![(invite needed)][inviteneeded]](#)
  * YggReborn
  * YUSCENE
  * Zappateers
