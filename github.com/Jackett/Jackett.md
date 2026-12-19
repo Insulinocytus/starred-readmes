@@ -161,7 +161,6 @@ Prior versions of Jackett are no longer supported.
  * TorrentDownload
  * TorrentGalaxyClone
  * TorrentKitty
- * TorrentProject2
  * Torrents.csv
  * Torrentsome (토렌트썸)
  * Torrenttip (토렌트팁)
@@ -238,7 +237,6 @@ Prior versions of Jackett are no longer supported.
  * themixingbowl (TMB)
  * Toloka
  * TorrentMasters
- * TR4KER
  * TrahT
  * TribalMixes
  * UATorrent
@@ -898,7 +896,7 @@ For legacy ARM systems.
 2. Install libcurl:
    - Debian/Ubuntu: `apt-get install libcurl4-openssl-dev`
    - Redhat/Fedora: `yum install libcurl-devel`
-   - For other distributions, see the [Curl documentation](http://curl.haxx.se/dlwiz/?type=devel)
+   - For other distributions, see the [curl download page](https://curl.se/download.html)
 
 3. Download and extract the latest `Jackett.Binaries.Mono.tar.gz` from the [releases page](https://github.com/Jackett/Jackett/releases/latest)
 

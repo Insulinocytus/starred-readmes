@@ -74,6 +74,8 @@ npx ffmpeg-skill
 
 After an edit, ask your agent for the review page ("show me the review page"), or run `npx ffmpeg-skill review project.json --result run.json` yourself (`python3 scripts/_review.py` from a checkout). It writes one local HTML file. It shows the sources, every step with its checks, the result in a phone frame with the platform's safe area, and a timeline. Press the number of a clip or a caption, write what should change, and copy the instruction it builds back to your agent. Nothing is uploaded; the page speaks English, Japanese, Korean and Chinese.
 
+One round can carry many marks: each number you press becomes its own row of the same instruction, so you can mark every spot before you copy anything. The page is a snapshot of one run and does not update itself. After your agent renders again, build it again from the new result (`--overwrite` replaces it in the same folder). The instruction you composed lives only in the open page, so copy it before you rebuild. The viewer plays the rendered output file itself. The timeline's tracks are stills and a waveform, and nothing is composited in the browser, so more tracks do not make the preview heavier.
+
 <p align="center">
   <a href="https://kajisho5.github.io/ffmpeg-skill/#review"><img src="site/media/review_en.png" width="820" alt="the review page: sources and work steps on the left, the source frames and the vertical result with a timeline in the middle, the selected caption and the instruction for the agent on the right"></a><br>
   <sub>The talk above as a vertical short, on the review page (AI-generated footage).</sub>
@@ -408,12 +410,15 @@ This lists tools to inspect, cut, reframe, export and check a clip. Add `caption
 or use a recipe from `prompts/list`. Tool names are comma-separated and the response keeps
 contract order. `FFMPEG_SKILL_MCP_FULL=1` takes precedence and lists all tools. Unlisted tools
 remain callable by name. See the [named list contract](docs/contract.md#default-toolslist-surface-core-12-opt-in-for-all-41).
+An agent that edits through a project file needs only `render,probe,look,check`, the smallest
+list: `render.py` runs every stage the project names.
 
-| `tools/list` profile | Measured JSON-RPC response | Rough tokens at 4 bytes per token |
+| `tools/list` profile (measured on 4.40.25) | JSON-RPC response | Rough tokens at 4 bytes per token |
 | --- | ---: | ---: |
-| Default 12 | 75.4 kB | 19,000 |
-| Full 41 | 193.8 kB | 48,000 |
-| Five-tool editing list above | 26.4 kB | 6,600 |
+| Default 12 | 81.4 kB | 20,000 |
+| Full 41 | 200.2 kB | 50,000 |
+| Five-tool editing list above | 27.4 kB | 6,800 |
+| `render,probe,look,check` | 17.6 kB | 4,400 |
 
 The byte counts include the JSON-RPC envelope and the final newline. Token counts
 depend on the client and tokenizer.
@@ -504,6 +509,20 @@ Without the other 29, an agent writes raw ffmpeg for those jobs, and a mistake t
 - `sync.py` and `multicam.py` find the offset between two recordings by audio cross-correlation. No ffmpeg filter measures it.
 
 Every command a tool records as run is in its `--json` `commands` (`batch.py` lists none of its steps' commands, and a measurement pass is listed only where the tool records it), shell-quoted so it can be pasted and run again, except a line that names a file the tool wrote for the run and removed when it exited (such as a concat list, an ffmetadata file, a drawtext text file, a two-pass log or a stage's intermediate), and `--dry-run` on a writing tool prints the commands without writing the output (some dry runs still run a measurement, and `verify.py` ignores `--dry-run`: see below). In the 100-prompt agent eval (1.17.0, [Tested on real footage](#tested-on-real-footage)) the agent made no raw ffmpeg calls and reported no false successes.
+
+### Are the 41 tools fixed commands?
+
+No. Each tool takes typed flags (times, sizes, `--codec`, `--quality`, a platform, a caption style) and builds its ffmpeg command from those flags and from a probe of the input: its size, frame rate, colour tags and audio layout. The same flags on two clips can therefore give two different commands. The agent picks the tool and the flags for each request. Raw ffmpeg arguments are not accepted (see [above](#can-i-pass-raw-ffmpeg-arguments-or-a-filter_complex)).
+
+### Can I run the same edit on the next clip?
+
+Yes, by keeping what you ran and changing the input. A tool does not save a reusable preset by itself.
+
+- **One tool:** run it again with the same flags and the new input. It builds the commands again for that clip, so a different size, frame rate or audio layout is handled.
+- **A whole edit:** keep its `project.json` and change the clip paths, then run `render.py` (with `--dry-run` first to read the planned commands).
+- **A folder of clips:** `batch.py` applies a step recipe or a project to every file, with a cache.
+- **The commands themselves:** `--dry-run` prints them and `--json` lists them in `commands`, with the exceptions named above. They were built for the first clip's size, frame rate and length, so pasting them onto a different clip can give a wrong result where rerunning the tool would not.
+- **`--plan FILE`** saves a dry run for later, but it is tied to its inputs: `render.py FILE` refuses it once an input's fingerprint changed. It is for running the same edit on the same files later, not on the next clip.
 
 ### What does `verified` check, and what can it not tell me?
 

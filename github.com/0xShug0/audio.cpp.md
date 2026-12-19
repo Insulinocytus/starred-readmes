@@ -138,6 +138,7 @@ Core and community models are grouped by task and listed alphabetically within e
 | **kitten_tts** (C)<br>Community | TTS | en + 15 | [Mini 0.8, TTS2 Mini](docs/models/kitten_tts.md) | GGUF FP32 |
 | **kitten_tts2** (C)<br>[@dignome](https://github.com/dignome) | TTS, Clone | en, ar, zh, fr, de, hi, it, pt, ru, es, nl, id, ja, ko, pl, tr | [Kitten TTS 2](docs/models/kitten_tts2.md) | GGUF Q8/Q4; BF16 (previous checkpoint) |
 | **kokoro_tts** | TTS | en-us, en-gb, es, fr, hi, it, ja, pt-br, zh | [Kokoro 82M](docs/models/kokoro_tts.md) | Safetensors, local GGUF BF16/Q8, Stream |
+| **chotu_tts** | TTS | en | [Chotu-TTS v0.3](docs/models/chotu_tts.md) | Experimental, CPU, GGUF F32, Stream |
 | **kugelaudio** | TTS, Clone | European multilingual | [KugelAudio-0-Open](docs/models/kugelaudio.md) | GGUF BF16 / Q8_0 / Q4_K, Stream |
 | **lfm2_audio** (C)<br>[@ykhrustalev](https://github.com/ykhrustalev) / Liquid AI | ASR, TTS, S2S · Conversation | en, ja | [LFM2.5-Audio](docs/models/lfm2_audio.md) | GGUF F32/16/Q8/Q4, Stream |
 | **lfm3_audio** (C)<br>Community | ASR, TTS, S2S · Conversation | en, ar, da, de, el, es, fi, fr, he, it, ja, ko, nl, pl, pt, sv, tr, zh | [LFM3-Audio](docs/models/lfm3_audio.md) | GGUF BF16/16/Q8/Q4, Safetensors, Stream, experimental |
@@ -255,6 +256,7 @@ Core and community models are grouped by task and listed alphabetically within e
 |---|---|---|---|---|
 | **apollo** | S2S · Music restoration | lang agnostic | [Apollo](docs/models/apollo.md) | GGUF F32 |
 | **audiosr** | S2S · Super-resolution | lang agnostic | [AudioSR Basic](docs/models/audiosr.md) | GGUF F32 |
+| **beat_this** (C) | MIDI · Beat tracking | music | [Beat This! final0 / small0](docs/models/beat_this.md) | GGUF F32 |
 | **dbs** | Sep · Cinematic soundtrack separation | lang agnostic | [DBS](docs/models/dbs.md) | GGUF F32 |
 | **bs_roformer**<br>[@mirek190](https://github.com/mirek190) | Sep | lang agnostic | [BS-RoFormer ep368 / SW six-stem](docs/audio_tools.md#bs-roformer) | GGUF Q8; F32 (SW) |
 | **builtin_audio_utils** | S2S · Denoising / Enhancement | lang agnostic | [RNNoise](docs/audio_tools.md#built-in-audio-utilities)<br>DeepFilterNet2<br>ZipEnhancer<br>GTCRN Streaming<br>GTCRN DNS3<br>GTCRN VCTK<br>FlashSR | Safetensors |
@@ -962,6 +964,65 @@ More server examples are in [app/server/README.md](app/server/README.md).
 Pipelines are an experimental JSON workflow feature for chaining multiple model and audio-processing steps behind one CLI command. A pipeline can define default inputs, let users override them with `--workflow-input key=value`, split long media into model-sized chunks, merge text or audio outputs back together, write intermediate artifacts under `--out-dir`, and copy the declared `final_audio` to `--out`.
 
 This is the higher-level layer for production-style audio jobs: redubbing, batch cleanup, long-form narration, voice conversion, source-separation workflows, transcription-plus-alignment, and future workflows that combine translation, diarization, denoise, enhancement, or review steps as those model surfaces are wired into the framework.
+
+For batch voice cloning, [verify speaker similarity](docs/models/speaker_encoders.md#batch-voice-cloning) and pass only accepted clips to later steps.
+
+To reuse one offline session across steps, give the first step a literal `session_id` and set its model, task and session settings there. Later steps with that ID supply their own requests and outputs. For example, these two steps load the ASR model once.
+
+```json
+{
+  "steps": [
+    {"id":"first", "type":"model", "session_id":"asr", "family":"qwen3_asr", "model":"asr.gguf", "task":"asr",
+     "request":{"audio":"first.wav"}, "text_out":"${out_dir}/first.txt"},
+    {"id":"second", "type":"model", "session_id":"asr",
+     "request":{"audio":"second.wav"}, "text_out":"${out_dir}/second.txt"}
+  ]
+}
+```
+
+A session stays resident through intervening steps and is released after its last use in that run. Both `model` and `chunked_model` can reuse it, including with `foreach`. Declare the session before a `chunked_model` loop. Omit `session_id` when steps need independent model state.
+
+Use a step's `inputs` map to pass results directly from an earlier single `model` step. For example, an ASR step can use `"inputs":{"audio":"clone.audio"}` alongside `"request":{"language":"en"}`. Supply each input only once.
+
+| Destination | Source |
+| --- | --- |
+| `model` audio or voice_ref | `clone.audio` or a named output such as `separate.outputs.vocals` |
+| `model` artifacts | `encode.artifacts` (all artifacts) |
+| `format_subtitles` words | `transcribe.words` (requests timestamps automatically) |
+
+A referenced producer skips automatic file output unless you specify `audio_out` or `out_dir`. Explicit `text_out` and `words_out` still work. Results remain in memory until the last consuming step finishes. Use `${step.text}` for text and the existing path references for file-based steps.
+
+**Bounded batches**
+
+Set `"batch_size": 4` at the top level of a pipeline JSON file to process up to four inputs through consecutive linked `foreach` steps before starting the next group. Omit the field or set it to zero to finish each step across all inputs before moving on.
+
+Items run sequentially in input order. Steps sharing a named model session run in separate groups. A step that needs a completed count, report or whole batch waits for its producer to finish. The manifest reports totals across all groups. The cap limits work in progress. Input discovery, reports, batches needed by later branches and files on disk can still scale with the full input set. Model sessions stay loaded across groups, which can increase peak VRAM when several models share a GPU.
+
+**Adding a pipeline or step type**
+
+Compose existing steps in a JSON file and pass it to `--pipeline`. New pipelines require no C++ registration.
+
+For a new built-in step type, make two changes in [workflow.cpp](app/workflow/workflow.cpp).
+
+1. Implement `void handle_example(const engine::io::json::Value & step, WorkflowContext & context)` inside `namespace handlers`. Read the step's parameters there.
+2. Add `{"example", {handle_example}}` to `builtin_step_handlers` and rebuild. JSON steps can now use `"type": "example"`.
+
+[WorkflowHandler](app/workflow/workflow.h) accepts these fields in order. Only `run` is required.
+
+| Field | When to use it |
+| --- | --- |
+| `run` | Execute the step. The runner calls it once per item for `foreach` by default. |
+| `plan` | Validate raw parameters or plan shared resources before any step runs. |
+| `produces_result` | Allow later steps to reference a single result. If `context.outputs` contains the step ID, store the result in that entry. |
+| `handles_foreach` | Take control of iteration or reject it. By default the runner calls `run` once for the whole step. |
+| `finish` | Run once after the step succeeds and last-use inputs are released. Use RAII for resources that must also be released on failure. |
+| `supports_slices` | For handlers that own iteration, allow one `run` per group. Use `context.slice_state(local)` for per-step state and `context.last_slice` to finalize reports. |
+
+**When to use `plan`**
+
+The runner calls each step's optional `plan` callback once in JSON order, before it expands workflow inputs or executes any step. Use it to check the raw configuration or count shared resources. Leave checks that need expanded values or earlier results to `run`.
+
+For example, if three steps share a `session_id`, their `plan` callbacks count three uses and reject conflicting session settings. The first `run` loads the model and creates the session. Each successful step's `finish` subtracts one use. The third releases the session. A `foreach` step counts as one use regardless of its item count.
 
 The included same-language speech redub pipeline transcribes long speech in chunks with Qwen3 ASR, merges the transcript, then regenerates the speech in a target reference voice with Qwen3 TTS. The default test input `assets/resources/speech.wav` is about 418 seconds long and was generated from an 8,091-character speech text, so it exercises long-audio split and merge behavior rather than a short one-shot request:
 
