@@ -22,15 +22,22 @@ GcTools (Grasscutter Tools) is a Windows desktop app for players and server host
 
 ![GcTools home screen with search, shortcuts and data tools](Doc/Home/en-US.webp)
 
+## Quick start
+
+Download the release `.exe` and run it on Windows with .NET Framework 4.8.
+
+- **Local server**　Select **Connect to a local server** and choose or drop the server folder. Stop the server before installing a plugin or changing its configuration. Restart it and connect.
+- **Remote server**　Grasscutter, LunaGC and AstaPS use [OpenCommand](https://github.com/jie65535/gc-opencommand-plugin). Sign in to the game, enter the plugin address and your UID in GcTools, then enter the four-digit code sent in game.
+- **Open-Shen (experimental)**　Enter the gRPC admin address, admin token and target UID. Only some actions are supported. Keep the token private.
+
+Press **Ctrl + K** to find items, characters or actions. Check the target and press **F5** to run a pending command.
+
 ## Features
 
-- **Remote commands.** Sign in with an in-game code or console token, run actions individually or in batches, and review server replies.
-- **Characters and inventory.** Give characters, weapons and materials. Set levels, constellations and talents, customize artifact stats or try a community build.
-- **Players and world.** Change player attributes, world level and unlocks. Spawn enemies and objects, teleport by coordinates or landmark, and adjust the weather and time.
-- **Quests and achievements.** Find, accept and finish quests. Grant or revoke achievements in batches and adjust progress.
-- **Server administration.** Create accounts, manage permissions and bans, and send mail with attachments to individual players or the entire server.
-- **Automation.** Save custom commands, assign hotkeys and schedule actions with a repeat count and interval.
-- **Data tools.** Browse localized game text and edit banners, shops, drops and events. Load the saved files on the server to apply changes.
+- **Characters and items**　Manage characters and loadouts, grant weapons and materials, and edit artifacts.
+- **World and quests**　Teleport, spawn enemies, change the weather and manage quests and achievements.
+- **Server management**　Manage accounts and permissions, send mail and edit banners, shops, drops and events.
+- **Commands**　Preview and run batches, assign hotkeys and schedule tasks.
 
 ## Screenshots
 
@@ -44,27 +51,6 @@ GcTools (Grasscutter Tools) is a Windows desktop app for players and server host
     <td width="50%" align="center"><a href="Doc/Home/Landmarks.webp"><img src="Doc/Home/Landmarks.webp" alt="Landmarks" width="100%"></a><br>Landmarks</td>
   </tr>
 </table>
-
-## Server support
-
-| Server | Connection |
-| --- | --- |
-| Grasscutter | Connect through OpenCommand with an in-game code or a console token. |
-| LunaGC / LunaGC-Renewed | Select **LunaGC / LunaGC-Renewed** and connect through OpenCommand. Available commands vary by fork. |
-| Open-Shen (experimental) | Requires a gRPC admin address, admin token and target UID. Supports a subset of actions. |
-
-If commands already work, keep your current plugin. For a new Grasscutter, LunaGC or LunaGC-Renewed server, try the same [OpenCommand plugin](https://github.com/jie65535/gc-opencommand-plugin/releases/latest). Stop the server, place the downloaded `.jar` file in its `plugins` folder and restart it. Select **Test address** in GcTools to check that it detects OpenCommand.
-
-## Quick start
-
-Download the release `.exe` and run it on Windows with .NET Framework 4.8. To switch back to the original interface, select **Classic** in the lower left.
-
-**Sign in with an in-game code**
-
-1. Enter the game. Once your character can move, select **Connect to a server** in the upper right of Grasscutter Tools.
-2. Select the server type, enter the OpenCommand address and select **Test address**. If you run the server on this PC, try the default address first.
-3. Select **In-game code**, enter the UID shown at the bottom right of the game screen and select **Send code**. Enter the four digits you receive in the game to finish signing in.
-4. Press **Ctrl + K**, search for “Sweet Flower” and prepare one item. Press **F5** if the action is waiting to run. If auto-run is enabled, check your inventory before sending anything again.
 
 ## FAQ
 
