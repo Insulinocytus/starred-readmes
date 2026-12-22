@@ -2,7 +2,48 @@
 
 A Python MCP server that gives AI assistants full control over [Aseprite](https://www.aseprite.org/) for creating pixel art and animated sprites.
 
-**123 tools across 18 categories** — canvas, drawing, layers, animation, palettes, effects, slices, tilemaps, exports, visual-feedback/analysis tools, and a raw Lua escape hatch. The tool set is designed so an LLM has everything it needs to produce *good* pixel art, not just primitives: shading ramps with hue shifting, ordered dithering, outlines, retro palette presets with quantization, onion-skin renders, and frame diffing, bounds and lint checks for animation work.
+**145 tools across 24 categories** — canvas, drawing, layers, animation, palettes, effects, slices, tilemaps, exports, visual-feedback/analysis tools, and a raw Lua escape hatch. The tool set is designed so an LLM has everything it needs to produce *good* pixel art, not just primitives: shading ramps with hue shifting, ordered dithering, outlines, retro palette presets with quantization, onion-skin renders, and frame diffing, bounds and lint checks for animation work.
+
+## Studio workflow
+
+These 21 tools cover safe editing, reference conversion, variants, motion checks and delivery. Use absolute paths: relative paths resolve inside the server's working directory. Frame indices are 1-based; pixels start at (0, 0). This is a disk-based workflow, not a connection to an open editor. Save any GUI edits first.
+
+### Safe editing and batch operations
+
+`create_canvas` refuses to overwrite an existing file unless `overwrite=true`. Use `create_snapshot(filename, label)` before risky edits. `list_snapshots` lists IDs newest first. `compare_snapshots(filename, snapshot_id, other_id="", frame_index=1)` compares file hashes, dimensions and the selected frame's visible RGBA pixels. `restore_snapshot` verifies the checksum before restoring and returns `undo_id` for the version it replaced. Snapshots are keyed by absolute source path, persist under `~/.aseprite-mcp/snapshots` (override: `ASEPRITE_SNAPSHOT_DIR`), and are not pruned automatically.
+
+With an existing 16×16 `hero.aseprite`, call `batch_operations` with:
+
+```json
+{
+  "filename": "/absolute/path/hero.aseprite",
+  "operations": [
+    {"type":"add_layer", "layer_name":"body"},
+    {"type":"draw_rows", "layer_name":"body", "frame_index":1, "x":4, "y":5,
+     "rows":[".AA.","AAAA",".AA."], "legend":{"A":"#73C26B"}},
+    {"type":"outline_cel", "layer_name":"body", "frame_index":1, "color":"#20263A"},
+    {"type":"add_frame"},
+    {"type":"set_cel_position", "layer_name":"body", "frame_index":2, "x":0, "y":-1},
+    {"type":"set_tag", "name":"idle", "from_frame":1, "to_frame":2}
+  ]
+}
+```
+
+One Aseprite launch and one staged save. An invalid step discards the batch. Use `list_batch_operations` for the 40 supported tools. Pass each tool's normal arguments except `filename`, using `type` for the tool name (1–128 steps, up to 2 MB). Raw Lua, exports and other file operations cannot be batched. `set_frame` and `set_layer` affect basic drawing calls in this server process only; use explicit layer/frame tools for repeatable results. Raw Lua bypasses staged saves and should only be used with trusted scripts.
+
+### References and variants
+
+- `pixelate_image`: still image → optional edge-connected color removal → BOX resize → binary alpha → reduced or supplied palette. This is deterministic conversion, not generative redrawing or subject segmentation.
+- `remove_background`, `resize_nearest_neighbor`, `clean_pixel_art`, `extract_reference_palette`, `match_reference_palette` expose individual operations. Use a separate PNG or editable `.aseprite` destination. The latter creates a single-frame sprite. For large references, palette extraction samples up to 1024×1024.
+- `mirror_animation` transforms all frames and layers. `generate_direction_variants` maps labels to `original`, `horizontal`, `vertical`, `cw`, `ccw`, `half_turn`. A rotation is suitable for top-down art, not a new perspective. `recolor_character` applies simultaneous RGB substitutions to selected layers and preserves alpha. All three create separate sprites.
+
+### Review and deliver
+
+- `animation_contact_sheet` returns a labeled PNG, sampling up to 16 frames. `check_loop_continuity` compares the seam to the median adjacent pixel difference in playback order. `check_foot_sliding` measures consecutive ground contacts on one foot layer, with optional travel compensation. These are diagnostics, not proof that motion looks natural.
+- `save_style_profile` writes JSON rules, e.g. `{"palette":["#73C26B","#20263A"],"width":16,"height":16,"padding":1,"hard_alpha":true,"max_colors":8}`. `validate_sprite_style` checks visible frames and returns violations. Free-text `notes` are for the artist. The motion and style analyzers accept up to 512 frames and 16 megapixels total per clip.
+- `export_asset_pack` takes `filenames`, a **new** `output_directory`, optional sheet `padding` and optional `profile_filename`. It stages all files before publishing PNG sheets, Aseprite JSON (frame durations and tags), and a portable `manifest.json`. Use `create_slice` with `hitbox:body` for a static rectangle and `set_slice_pivot` for a slice-local origin. No game engine is required.
+
+Run `uv run --locked pytest -q` with a real Aseprite executable on PATH or configured via `ASEPRITE_PATH`.
 
 ## Examples
 
@@ -94,6 +135,12 @@ The Fable 5 tasks recreate the benchmark from [Draw Me a Swordsman](https://ljvm
 | [Scene](#scene) | 1 | Copy layers between sprite files |
 | [Preview & Guide](#preview--guide) | 3 | Local HTTP preview server, workflow guide |
 | [Scripting](#scripting) | 1 | Raw Lua escape hatch for anything not covered above |
+| [Batch](#safe-editing-and-batch-operations) | 2 | Several edits in one Aseprite launch with one all-or-nothing save |
+| [Snapshots](#safe-editing-and-batch-operations) | 4 | Checksummed checkpoints, visual comparison, restore with undo |
+| [Reference conversion](#references-and-variants) | 6 | Still image to pixel art: background removal, nearest-neighbor resize, cleanup, palette extraction and matching |
+| [Variants](#references-and-variants) | 3 | Mirrored animations, direction variants, character recolors |
+| [Motion checks](#review-and-deliver) | 3 | Contact sheets, loop-seam and foot-sliding diagnostics |
+| [Style & asset packs](#review-and-deliver) | 3 | Shared style profiles, style validation, PNG/JSON asset packs |
 
 ### Canvas
 
@@ -135,6 +182,7 @@ draw_rows(filename="mug.aseprite", layer_name="mug", frame_index=1, x=4, y=2,
 | `fill_area` / `fill_area_at` | Paint-bucket flood fill |
 | `apply_gradient_rect` | Smooth linear gradient fill in a rectangle |
 | `draw_rows` | Pixels as rows of characters plus a colour legend, like ASCII art, with an optional 1px outline — the compact way to place hand-chosen detail (faces, hands, animals, handles) |
+| `draw_frames` | A whole animation or sheet of variants from character rows in one call: creates the layer, the frames, their durations and tags |
 | `draw_iso_box` | Solid 2:1 isometric box with clean 2-1 edges and a colour per face, for furniture and props |
 
 ### Text
@@ -300,7 +348,7 @@ Native filters run Aseprite's own engine commands on a layer and frame:
 |------|-------------|
 | `export_sprite` | Export to PNG, GIF, JPG, ... |
 | `export_frame` | Export one frame as PNG with integer upscaling (to look at your work, use `view_sprite`) |
-| `export_spritesheet` | Sprite sheet (horizontal/vertical/rows/columns/packed) with optional JSON metadata and per-tag filtering |
+| `export_spritesheet` | Sprite sheet (horizontal/vertical/rows/columns/packed) with optional JSON metadata and per-tag filtering; `trim` cuts each frame to its pixels |
 | `export_layers` | One PNG per layer |
 | `export_tag` | Export an animation tag as GIF or PNG sequence |
 | `export_animation` | GIF or PNG sequence of every frame or one tag, scaled, optionally on a solid background — the sprite itself is never changed |
@@ -333,6 +381,8 @@ Batch-mode equivalents of what a human artist gets from the Aseprite UI.
 | `get_color_stats` | Color histogram of a frame — catches palette drift and near-duplicate colors |
 
 `view_sprite` is the drawing loop's eyes: it returns the picture as MCP image content, so the model sees its work without exporting a file and opening it, and works in clients that cannot read local files. Pick frames with `"3"`, `"1-4"` or `"1,3,6-8"`, `layer_name` to isolate one layer, and `region="x,y,w,h"` to zoom into a detail with rulers still in sprite coordinates.
+
+For `lint_sprite`, set `layer_name` when checking for detached pieces on a sprite with a solid background. Without it, visible layers are checked together, so the background can join pieces that are separate on the drawing layer. Check reported orphan pixels before removing them: a deliberate one-pixel highlight can be reported too.
 
 ### Quality
 
@@ -417,7 +467,7 @@ If installed, the binary will be at `/opt/steamapps/common/Aseprite/aseprite` an
 - `uv` package manager
 - Aseprite (set `ASEPRITE_PATH` in `.env` if it is not on your PATH)
 
-An Aseprite run that takes longer than 60 seconds is stopped and reported as an error. Set `ASEPRITE_TIMEOUT_SECONDS` in `.env` to change that limit.
+An Aseprite run that takes longer than 60 seconds is stopped and reported as an error. Set `ASEPRITE_TIMEOUT_SECONDS` in `.env` to change that limit. Calls run side by side, except that calls naming the same file wait for each other.
 
 ### Configure your MCP client
 

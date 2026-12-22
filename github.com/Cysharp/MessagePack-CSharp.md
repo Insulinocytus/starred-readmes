@@ -981,6 +981,16 @@ The `MessagePackSerializer` class is the entry point of MessagePack for C#.
 
 `Serialize` and `Deserialize` also have non-generic overloads that take a `Type`.
 
+These methods do not report where the value ended. To read one value out of a buffer that goes on, such as values that follow one another or MessagePack inside another protocol, read it from a [buffer](#buffers-serializerfoundation), which keeps the position:
+
+```csharp
+var buffer = new ReadOnlySpanReadBuffer(source);
+var message = MessagePackSerializer.Deserialize<ReadOnlySpanReadBuffer, Event>(ref buffer, options);
+source = source.Slice((int)buffer.BytesConsumed);
+```
+
+On `netstandard` and Unity, [`MessagePackReader`](#messagepackreader) does the same with `reader.Deserialize<Event>(options)` and `reader.BytesConsumed`. Neither accepts options with compression or framing. For a `Stream` or a `PipeReader`, use `DeserializeMessagesAsync` below.
+
 Every method takes an optional `MessagePackSerializerOptions`. Without it, `MessagePackSerializerOptions.Default` is used. There is no mutable process-wide default: pass your options to each call.
 
 ### Multiple MessagePack structures on a single `Stream`
@@ -1465,6 +1475,30 @@ public sealed partial class TemperatureFormatter<TWriteBuffer, TReadBuffer> : IM
 }
 ```
 
+On a generic type, the formatter is generic over the two buffers and then the type's own type parameters, in their order and with their constraints. It needs a public parameterless constructor. A factory can be named instead, and is asked for every instantiation.
+
+```csharp
+[MessagePackFormatter(typeof(BoxFormatter<,,>))]
+public class Box<T>
+{
+    public T? Value { get; set; }
+}
+
+public sealed partial class BoxFormatter<TWriteBuffer, TReadBuffer, T> : IMessagePackFormatter<TWriteBuffer, TReadBuffer, Box<T>?>
+{
+    IMessagePackFormatter<TWriteBuffer, TReadBuffer, T?> valueFormatter = null!;
+
+    public void Initialize(MessagePackFormatterResolver resolver)
+    {
+        valueFormatter = resolver.GetFormatter<TWriteBuffer, TReadBuffer, T?>();
+    }
+
+    // Serialize and Deserialize as in any formatter
+}
+```
+
+`Box<int>` used as a member of a `[MessagePackObject]` type, or declared with `[MessagePackSerializable(typeof(Box<int>))]`, gets its formatter at compile time, which is what Native AOT needs. Any other instantiation is created at run time, which `DefaultAot` does not do.
+
 On a member, the formatter applies to that member only. The built-in factories can be used this way too:
 
 ```csharp
@@ -1524,7 +1558,7 @@ The minimum Unity version is 2022.3.12f1. There are two installation steps; do b
 2. Install the `MessagePack.Unity` package by git URL: open the Package Manager window, press `Add Package from git URL...` and enter
 
    ```
-   https://github.com/Cysharp/MessagePack-CSharp.git?path=src/MessagePack.Unity#v4.1.1
+   https://github.com/Cysharp/MessagePack-CSharp.git?path=src/MessagePack.Unity#v4.1.2
    ```
 
 `MessagePack.Unity` adds formatters for `Vector2`, `Vector3`, `Vector4`, `Quaternion`, `Color`, `Color32`, `Bounds`, `Rect`, `Keyframe`, `AnimationCurve`, `Matrix4x4`, `Gradient`, `RectOffset`, `LayerMask`, `Vector2Int`, `Vector3Int`, `RangeInt`, `RectInt` and `BoundsInt`. Enable them with `WithUnity()`:
@@ -1580,6 +1614,8 @@ The contractless tier uses reflection, so it is not available on Native AOT.
 You can use `[DataContract]` instead of `[MessagePackObject]`. On such a type, `[DataMember]` replaces `[Key]` and `[IgnoreDataMember]` replaces `[IgnoreMember]`: `[DataMember(Order = int)]` behaves like `[Key(int)]`, `[DataMember(Name = string)]` like `[Key(string)]`, and a bare `[DataMember]` uses the member name.
 
 This keeps shared classes independent of MessagePack for C#. However, `[DataContract]` types are not source generated: they are served through reflection at run time, so they are not available on Native AOT. We recommend the MessagePack for C# annotations when possible.
+
+A collection class is written as its elements, with or without `[DataContract]` (`[DataContract] class Tags : List<string>`). `[DataMember]` members of such a class are not written.
 
 ### Typeless
 

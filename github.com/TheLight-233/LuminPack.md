@@ -2,9 +2,9 @@
 
 # ✨ LuminPack
 
-**Binary and JSON serialization for .NET and Unity**
+**High-performance serialization for .NET and Unity**
 
-*Source-generated C# for games and networking*
+*Native binary · Protobuf compatibility · Strongly typed JSON · Zero-copy DOM reads*
 
 [![NuGet](https://img.shields.io/nuget/v/LuminPack.svg?style=flat-square&logo=nuget&label=NuGet)](https://www.nuget.org/packages/LuminPack)
 [![Downloads](https://img.shields.io/nuget/dt/LuminPack.svg?style=flat-square&logo=nuget&label=Downloads)](https://www.nuget.org/packages/LuminPack)
@@ -28,48 +28,48 @@
 <tr>
 <td width="50%" align="center" valign="middle">
 
-### ⚡ Source generation
+### ⚡ High-speed native binary
 
-Mark a model with `[LuminPackable]` to generate binary and JSON readers and writers. The binary writer can copy eligible unmanaged blocks directly.<br><br>
-
-</td>
-<td width="50%" align="center" valign="middle">
-
-### ♻️ Object reuse
-
-Pass an existing object by `ref` to read the next frame into it. Lists can keep their capacity and dictionaries can reuse values by key.<br><br>
-
-</td>
-</tr>
-<tr>
-<td width="50%" align="center" valign="middle">
-
-### 📝 Version tolerance
-
-Add, remove or reorder fields in a versioned save. When you rename a field, declare its old name to keep reading values from earlier saves.<br><br>
+Copy unmanaged data in bulk when layouts match.<br>Reuse buffers for **zero-allocation writes** and [reuse objects and collections](docs/reuse.md) on reads.<br><br>
 
 </td>
 <td width="50%" align="center" valign="middle">
 
-### 🔗 Object graphs
+### 🔌 Faster Protobuf, same wire format
 
-Use Unions to preserve concrete types behind interfaces and base classes. Reference tracking restores shared instances and cycles.<br><br>
+Generate [Protobuf readers and writers](docs/protobuf.md) directly from C# models. Keep your existing protocol and upgrade clients and servers independently.<br><br>
 
 </td>
 </tr>
 <tr>
 <td width="50%" align="center" valign="middle">
 
-### 🎮 Unity & AOT
+### 🚀 Fast, strongly typed JSON
 
-Target Unity Mono, IL2CPP and NativeAOT. The Unity adapter handles vectors, quaternions and curves, with optional Burst acceleration.<br><br>
+Generated C# code reads and writes UTF-8 directly. It matches [property names](docs/json-name-lookup.md) without allocating temporary strings.<br><br>
 
 </td>
 <td width="50%" align="center" valign="middle">
 
-### 🌐 Shared contracts
+### 🌳 Zero-copy JSON DOM reads
 
-Export a C# contract to generate bindings for C++, Java, Go, TypeScript, Rust and Python. Clients and servers can share the same data definitions.<br><br>
+The [JSON DOM](docs/json-dom.md) can index your original UTF-8 buffer in place. Query and edit individual fields or deserialize just the subtree you need.<br><br>
+
+</td>
+</tr>
+<tr>
+<td width="50%" align="center" valign="middle">
+
+### 🎮 Unity with Burst acceleration
+
+Target Unity Mono, IL2CPP and NativeAOT. Enable [Burst](src/unity/LuminPack.Burst/README.md) in Unity to accelerate bulk memory copies and UTF-8 conversion.<br><br>
+
+</td>
+<td width="50%" align="center" valign="middle">
+
+### 🌐 One C# model across languages
+
+[Generate bindings](#languages) for C++, Java, Go, TypeScript, Rust and Python. Every client and server shares the same binary and JSON formats.<br><br>
 
 </td>
 </tr>
@@ -80,12 +80,13 @@ Export a C# contract to generate bindings for C++, Java, Go, TypeScript, Rust an
 ## 📦 Installation
 
 ```shell
-dotnet add package LuminPack --version 2.0.0-rc.4
+dotnet add package LuminPack --version 2.0.0-rc.5
 ```
 
-[**NuGet · 2.0.0-rc.4**](https://www.nuget.org/packages/LuminPack/2.0.0-rc.4) bundles the runtime, Next generator, IDE fixes and IL rewriter. Enable **Include prerelease** in your IDE.
+[**NuGet · 2.0.0-rc.5**](https://www.nuget.org/packages/LuminPack/2.0.0-rc.5) bundles the runtime, Next generator, IDE fixes and IL rewriter. Enable **Include prerelease** in your IDE.
 
 > **.NET** &nbsp; [Project references](docs/getting-started.md#installation) · .NET Standard 2.1 and .NET 8–11<br>
+> **Included in the package** &nbsp; [Protobuf](docs/protobuf.md) · [JSON DOM](docs/json-dom.md)<br>
 > **Unity** &nbsp; [Setup and IL2CPP](docs/unity.md) · [Unity types](src/unity/LuminPack.Unity/README.md) · [Burst](src/unity/LuminPack.Burst/README.md)
 
 <a id="quick-start"></a>
@@ -277,21 +278,21 @@ The program prints `True`. Following both exits returns to the same room instanc
   <img alt="Game save benchmark" src="docs/assets/benchmarks/SerializeBenchmark-light.svg" width="100%">
 </picture>
 
-The four .NET bar charts show **reference time ÷ LuminPack time**. [CI run #101](https://github.com/TheLight-233/LuminPack/actions/runs/50052752864) · `cb92c3e` · Linux x64 · Intel Xeon Platinum 8573C
+Each panel has its own scale. Multipliers show **library time ÷ first-row time**. The Protobuf panels compare LuminPack Protobuf with protobuf-net using identical wire bytes and reusable output buffers. [CI run #118](https://github.com/TheLight-233/LuminPack/actions/runs/50967669925) · `598f3943` · Linux x64 · AMD EPYC 9V45
 
 <details>
 <summary><b>🔬 Environment and reproduction</b></summary>
 
 | Test machine | |
 | --- | --- |
-| Runner | GitHub Actions `ubuntu-latest`, `Benchmark (linux-x64)` job of the [CI workflow](.github/workflows/ci.yml) |
-| CPU | Intel Xeon Platinum 8573C · 2 cores / 4 threads |
+| Runner | GitHub Actions `ubuntu-latest`, `Benchmark (linux-x64, main)` job of the [CI workflow](.github/workflows/ci.yml) |
+| CPU | AMD EPYC 9V45 · 2 cores / 4 threads |
 | OS | Ubuntu 26.04.1 LTS |
-| Benchmark runtime | .NET 11.0.0 with Satori GC (Server GC) · X64 RyuJIT x86-64-v4 (AVX-512) |
+| Benchmark runtime | .NET 11.0.0-ci with Satori GC (Server GC) · X64 RyuJIT x86-64-v4 (AVX-512) |
 | BenchmarkDotNet host | .NET 10.0.16 |
-| Tooling | BenchmarkDotNet 0.15.6 · .NET SDK 11.0.101 |
-| Settings | `TieredPGO-Satori` job (tiered compilation and dynamic PGO) · 3 processes × 15 iterations, 8–30 warmups, outliers kept |
-| Libraries | Nino 4.0.0-rc.10 · MemoryPack 1.21.4 · MessagePack 3.1.12 · System.Text.Json (in-box) · Newtonsoft.Json 13.0.4 · RE:Dox (CAPCOM.REDox 1.0.0) |
+| Tooling | BenchmarkDotNet 0.15.8 · .NET SDK 11.0.101 |
+| Settings | `TieredPGO-Satori` · 3 processes, 8–30 warmups and 15 measurements per process, 250 ms target per iteration, outliers kept |
+| Libraries | Nino 4.0.0-rc.10 · MemoryPack 1.22.0 · MessagePack 4.1.1 · protobuf-net 3.4.68 · System.Text.Json (in-box) · Newtonsoft.Json 13.0.4 · RE:Dox (CAPCOM.REDox 1.0.14) |
 
 [Run locally](CONTRIBUTING.md#benchmarks) · [Chart data](docs/assets/benchmarks/summary.json)
 
@@ -332,15 +333,15 @@ The same game save as JSON text, against .NET JSON libraries (System.Text.Json w
 <details>
 <summary><b>🖥️ Ratios across three hosts</b></summary>
 
-Each cell averages **LuminPack time ÷ reference time** on one host using `TieredPGO-Satori`. We compare reads and writes for three binary models (six operations) and one JSON game save (two operations). Below 1 means LuminPack took less time.
+Each cell is the arithmetic mean of **LuminPack time ÷ reference time** on one host with `TieredPGO-Satori`. Lower is better. The protobuf-net column uses LuminPack Protobuf. The other binary columns use native LuminPack. Binary comparisons cover reads and writes for three models (six operations). JSON comparisons cover one game save (two operations).
 
-| Host | Nino | MemoryPack | MessagePack | System.Text.Json | Newtonsoft.Json | RE:Dox |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Linux x64 · Intel Xeon Platinum 8573C | 0.73 | 0.41 | 0.11 | 0.50 | 0.20 | 0.32 |
-| Linux Arm64 · Neoverse-N2 | 0.68 | 0.32 | 0.09 | 0.55 | 0.21 | 0.32 |
-| macOS x64 · Intel Core i7-8700B | 0.73 | 0.40 | 0.09 | 0.59 | 0.22 | 0.31 |
+| Host | Nino | MemoryPack | MessagePack | protobuf-net | System.Text.Json | Newtonsoft.Json | RE:Dox |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Linux x64 · AMD EPYC 9V45 | 0.76 | 0.38 | 0.19 | 0.20 | 0.43 | 0.17 | 0.28 |
+| Linux Arm64 · Neoverse-N2 | 0.69 | 0.33 | 0.18 | 0.16 | 0.45 | 0.17 | 0.29 |
+| macOS x64 · Intel Core i7-8700B | 0.76 | 0.41 | 0.17 | 0.16 | 0.37 | 0.15 | 0.28 |
 
-Process means varied by more than 10% in 11 of 32 benchmarks on macOS, one on Linux Arm64 and none on Linux x64. Treat small differences on macOS with caution.
+Process means varied by more than 10% in 21 of 44 benchmarks on macOS, two on Linux x64 and none on Linux Arm64. Treat small differences on macOS with caution.
 
 </details>
 
@@ -354,7 +355,7 @@ The matrix compares LuminPack with MemoryPack, Nino and System.Text.Json across 
   <img alt="Serialization matrix" src="docs/assets/benchmarks/matrix-light.svg" width="100%">
 </picture>
 
-The [matrix data](docs/assets/benchmarks/matrix-summary.json) comes from a separate `ubuntu-latest` runner in the same run (AMD EPYC 9V74, .NET 10.0.16, Server GC, tiered compilation off). Each of the three processes ran nine rounds, shuffling the library order each round. Pairs exclude failed round-trip checks (MemoryPack 28, Nino 92 and System.Text.Json 225 across the scenarios). System.Text.Json has no root reuse operation.
+The [matrix data](docs/assets/benchmarks/matrix-summary.json) comes from a separate `ubuntu-latest` runner in the same run (Intel Xeon Platinum 8573C, .NET 11.0.0-ci, Satori GC, tiered compilation off). Each of the three processes ran nine rounds, shuffling the library order each round. Pairs exclude failed round-trip checks (MemoryPack 28, Nino 92 and System.Text.Json 225 across the scenarios). System.Text.Json has no root reuse operation.
 
 </details>
 
@@ -374,7 +375,7 @@ Each language uses the same `SimpleClass` and `CharacterSaveData` models for def
 
 <!-- portable-benchmark-charts:start -->
 
-Measured in [CI](https://github.com/TheLight-233/LuminPack/actions/runs/50052752864) (commit `cb92c3ecc4a8`). Lower time is better.
+Measured in [CI](https://github.com/TheLight-233/LuminPack/actions/runs/50967669925) (commit `598f39437999`). Lower time is better.
 
 #### C++
 
@@ -449,6 +450,7 @@ Define your model in C#, [export its contract](docs/portable-runtime.md) and gen
 | | Guide | What you can do |
 | :---: | --- | --- |
 | 🚀 | [**Reading and writing**](docs/getting-started.md) | Choose byte arrays, buffers or streams and use asynchronous I/O. |
+| 🔌 | [**Protobuf**](docs/protobuf.md) | Map field numbers, scalar encodings, presence and `oneof` cases to C# models. |
 | 🌳 | [**JSON DOM**](docs/json-dom.md) | Query and edit JSON, keep dynamic fields or read a subtree as a typed model. |
 | 🎯 | [**Defining types**](docs/defining-types.md) | Choose fields and properties, select a constructor and add callbacks. |
 | 📝 | [**Version tolerance**](docs/versioning.md) | Read older saves after adding, removing or renaming fields. |

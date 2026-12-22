@@ -4,15 +4,15 @@
 
 [![Stars](https://img.shields.io/github/stars/studyzy/imewlconverter)](https://github.com/studyzy/imewlconverter/stargazers)
 ![Actions Check](https://github.com/studyzy/imewlconverter/actions/workflows/ci.yml/badge.svg)
-![License](https://img.shields.io/github/license/studyzy/imewlconverter)
+[![License](https://img.shields.io/badge/license-GPLNC--1.0%20(No%20Claude)-blue)](LICENSE)
 ![Repo size](https://img.shields.io/github/repo-size/studyzy/imewlconverter)
-[![Code Count](https://tokei.rs/b1/github/studyzy/imewlconverter)](https://github.com/studyzy/imewlconverter)
+![Developed by dsh + DeepSeek](https://img.shields.io/badge/developed%20by-dsh%20%2B%20DeepSeek-blue)
 
 [![Join the chat](https://badges.gitter.im/studyzy/imewlconverter.svg)](https://gitter.im/studyzy/imewlconverter?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
 [![Release](https://badgen.net/github/release/studyzy/imewlconverter)](https://github.com/studyzy/imewlconverter/releases)
 ![Downloads](https://badgen.net/github/assets-dl/studyzy/imewlconverter)
 
-一款输入法词库转换软件，支持 58 种词库格式（56 种可导入、49 种可导出）
+一款输入法词库转换软件，支持 60 种词库格式（58 种可导入、51 种可导出）
 
 </div>
 
@@ -161,7 +161,7 @@ imewlconverter -i <输入格式> -o <输出格式> -O <输出文件> <输入文�
 
 ### 格式代码速查表
 
-下表列出当前代码注册的全部 58 个格式代码（56 个可导入、49 个可导出），按格式代码排序：
+下表列出当前代码注册的全部 60 个格式代码（58 个可导入、51 个可导出），按格式代码排序：
 
 | 格式代码 | 说明 | 文件扩展名 | 支持导入 | 支持导出 |
 |---------|------|-----------|:-------:|:-------:|
@@ -211,6 +211,7 @@ imewlconverter -i <输入格式> -o <输出格式> -O <输出文件> <输入文�
 | `sspy` | 水杉输入法全拼词库（设置 → 词库 → 全拼 → 批量导入） | .txt | ✅ | ✅ |
 | `sxpy` | 手心输入法 | .txt | ✅ | ✅ |
 | `uwl` | 紫光拼音分类词库 uwl | .uwl | ✅ | ❌ |
+| `wanxiang` | 万象拼音（Rime 词典格式，带声调拼音） | .txt | ✅ | ✅ |
 | `wb86` | 五笔 86 版 | .txt | ✅ | ✅ |
 | `wb98` | 五笔 98 版 | .txt | ✅ | ✅ |
 | `wbnewage` | 五笔新世纪版 | .txt | ✅ | ✅ |
@@ -404,3 +405,9 @@ powershell -ExecutionPolicy Bypass -File tests\integration\windows-gui-matrix.ps
 ## Star History
 
 [![Star History Chart](https://star-history.dera.page/svg?repos=studyzy/imewlconverter&type=Date)](https://star-history.dera.page/#studyzy/imewlconverter&Date)
+
+## 许可证
+
+本项目采用 **GPLNC-1.0**（GPLv3-Derived Copyleft + NO CLAUDE License，PerryLink edition，修订日期 2026-12-21；`LicenseRef-PerryLink-GPLNC-1.0`）发布。完整条款见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)。
+
+该许可证基于 GNU GPLv3，但不对 Anthropic, PBC 及其关联方（Excluded Party）授予任何许可，所有被许可方也不得将本作品提交给 Claude、Claude Code 等 Excluded Party 的产品或服务处理。它是源代码可用（source-available）许可证，不是 OSI 认可的开源许可证。

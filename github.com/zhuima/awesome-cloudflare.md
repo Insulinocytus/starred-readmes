@@ -122,6 +122,7 @@
 | [EdgePost](https://github.com/gyq901545-rgb/edgepost) | 基于 Cloudflare Workers + Email Routing + D1 + R2 的自托管多域名邮箱，支持完整 Webmail、多发信通道（Resend/Brevo/Mailgun/SES）、AI 摘要翻译及 AI Agent 专用 API 与 Remote/stdio MCP Server（验证码/验证链接长轮询提取、提示词注入清洗）。 | | 维护中 |
 | [flaremail](https://github.com/sakibhasandev/flaremail) | 部署在你自己 Cloudflare 账户里的开源邮箱，支持多个域名和邮箱：经 Email Routing 收信，存入 Durable Objects 和 R2，经 Email Sending 发信。提供网页收件箱，通过一个小型代理支持 IMAP、POP3、SMTP 邮件客户端，并提供 HTTP API 和 Webhook。MIT。 | | 维护中 |
 | [Ownsend](https://github.com/ownsend-dev/ownsend) | 自托管的事务邮件服务，基于 Cloudflare Email Service，发信 API 兼容 Resend：每个应用独立的 API Key、完整的发信日志、Webhook、模板、收信路由规则，以及根据退信自动维护的抑制名单。单个 Worker 加 D1、KV、R2 和 Queues，全部运行在你自己的 Cloudflare 账号里，MIT 开源。 | <https://ownsend.dev> | 维护中 |
+| [unit-mail](https://github.com/unitwakes/unit-mail) | 只收信的个人邮箱：一个 Cloudflare Email Worker 把发到你域名的邮件存进 KV（30 天），附带零依赖 MIME 解析（自动提取验证码和链接）、远程 MCP 服务器（list/read/wait_for_message，适合 AI 智能体等验证邮件）、stdlib Python 命令行读取工具和一键部署按钮。MIT。 | | 维护中 |
 
 
 ## 博客
@@ -144,6 +145,7 @@
 | [HostlessWP](https://github.com/hostlesswp/hostlesswp) | 将现有 WordPress 站点迁移到 Cloudflare Workers：PHP 8.3 编译为 WebAssembly，原有 MySQL 经 Hyperdrive 连接，媒体存入 R2/S3 兼容存储，保留核心、主题和插件。GPL-2.0。 | <https://hostlesswp.com/> | 维护中 |
 | [AueXUE](https://github.com/AIOVTUE/AueXUE) | 以 Cloudflare D1 和 R2 为数据源的动态博客，支持后台编辑文章、相册、友链和页面内容，并提供 Obsidian 插件管理文章及一键分享。 | <https://aiovtue-blog.pages.dev/> | 维护中 |
 | [ym-blog](https://github.com/YiMing918/ym-blog) | 基于 Cloudflare Pages + D1 + R2 的自研动态博客：手机后台发文、图片视频直传、评论审核、自动备份 | <https://blog.ymblog.cc.cd> | 维护中 |
+| [Walnut Edge CMS](https://github.com/Meirgoo/walnut-edge-cms-community) | 基于 Cloudflare Workers + D1 + R2 的边缘原生开源 CMS（MIT）。支持文章、微内容、页面积木装配与三层自定义数据集，内置主题解耦契约、单实例无限多站点、动态多语言、内置全文搜索、两层边缘缓存与定时任务，可选 Cloudflare Zero Trust（CFA）零信任构建。 | <https://walnut.meirgoo.com> | 维护中 |
 
 
 
@@ -163,6 +165,7 @@
 | [DeepSpace](https://github.com/deepdotspace/deepspace) | 基于 Cloudflare Workers + Durable Objects 的实时协作应用 SDK：认证与角色、实时数据同步、消息、文件存储、支付，一条命令部署到 app.space。 | <https://deep.space> | 维护中 |
 | [SaaSy Land](https://github.com/saasyland/saasyland.com) | 全栈 TanStack Start (React 19) SaaS 起步套件，即 saasyland.com 的网站源码，运行在 Cloudflare Workers 上，使用 D1 + KV + R2 + Analytics Engine，用 Cloudflare 的 cf CLI 管理。内置 Better Auth（邮箱密码、GitHub / Google 登录、两步验证、角色与管理后台）、Polar 支付（Merchant of Record）、Resend 邮件、Drizzle ORM、Fumadocs 文档、9 种语言、Playwright 端到端测试和 100% 测试覆盖率。网站代码为 MIT 协议（编辑内容与美术素材除外）；生成新项目的 CLI 为付费产品。 | <https://saasyland.com> | 维护中 |
 | [a7S Builder](https://github.com/A7s-AI/a7s-builder) | 基于 TanStack Start 与 Cloudflare 原生全家桶（Workers + Static Assets、D1、R2、Containers / `@cloudflare/sandbox`、Email Service、可选 Turnstile）的免费 MIT 开源全栈 AI 产品与 SaaS 脚手架，全程使用官方 `cf` CLI 与 `cloudflare.config.ts`（零 wrangler）。面向 Coding Agent（`start.md` 驱动）支持 10 个按需模块与 `$0` 免 Docker 本地预览，内置邮箱魔法链接 / 密码 / Google 登录、个人与团队账本隔离、Waffo Pancake / Dodo Payments / Stripe 三网关（订阅 / 积分包 / 买断）、对外 REST `/api/v1/media/*` 与 `/mcp` 端点、8 语 i18n，以及可选的隐私优先 A7s Analytics 行为分析集成。 | <https://builder.a7s.ai> | 维护中 |
+| [MCP Server Kit](https://github.com/mvoties/mcp-server-kit) | 用 TypeScript 构建远程 MCP 服务器的开源模板（MIT）：基于官方 MCP TypeScript SDK v2 与 Hono，Streamable HTTP（MCP 2026-07-28，兼容 2025-11-25 / 2025-06-18 客户端），OAuth 2.1 资源服务器（RFC 9728 元数据、JWT 签名与 audience 校验、按工具划分 scope），同一份代码部署到 Cloudflare Workers（示例数据存 KV）或 Node / Docker，CI 中运行官方 MCP 一致性测试。 |  | 维护中 |
 
 ## 短链
 
@@ -200,6 +203,7 @@
 | [edge-funnel](https://github.com/ridloabelian/edge-funnel) | 基于 Cloudflare Workers + D1 + Cron Triggers 构建的无服务器第一方内容归因与同龄群组分析引擎（D+1/D+3/D+7）。支持无 Cookie 追踪、<10ms 智能跳转、<2KB 采集脚本与收入归因 Webhook。MIT 开源。 | | 维护中 |
 | [A7s](https://github.com/A7s-AI/a7s) | 为 AI Agent 时代打造的轻量级（`< 2 KB`）网站与 AI 爬虫分析工具：原生接入 Cloudflare 边缘日志永久归档非 JS AI 爬虫（GPTBot/ClaudeBot/PerplexityBot）与 `4xx`/`5xx` 路径，交叉比对 Google Search Console 自然点击、收入归因与 41 工具远程 MCP（`https://a7s.ai/mcp`）；配套 MIT 开源离线代码审计与爬虫体检套件。 | <https://a7s.ai/zh/share/demo> | 维护中 |
 | [HeatmapSEO](https://github.com/BennettBlackCode/heatmapseo) | 面向 SEO 代理机构的开源本地 SEO 工具。它在网格上的每个点运行同一个 Google 地图搜索，并把商家在每个点的排名画成彩色热力图；还能审核 Google 商家资料（GBP）、检查引用（citations），并生成白标客户报告门户。部署到你自己的 Cloudflare 账号（Workers、D1 和 Cron），使用你自己的 DataForSEO 密钥。需要 Workers 付费计划（每月 5 美元）。AGPL-3.0 许可。 | <https://heatmapseo.com> | 维护中 |
+| [DotRelay](https://github.com/getdotrelay/tracker) | 基于 Cloudflare Workers 构建的超轻量（`< 2 KB`，1,836 B gzipped）无 Cookie 网站分析与服务端广告转化中继（Meta CAPI & TikTok Events API），支持 `event_id` 去重、自动 WhatsApp 点击追踪、单提示词 AI Coding Agent 安装及托管远程 MCP 服务器（`https://api.dotrelay.app/mcp`）。 | <https://dotrelay.app> | 维护中 |
 
 
 
@@ -254,6 +258,7 @@
 | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------------- | ------ |
 | [awesome-object-storage](https://github.com/mixpeek/awesome-object-storage) | 21个S3兼容对象存储提供商的全面比较，包括Cloudflare R2。涵盖定价、陷阱和迁移成本。 | <https://storage.mixpeek.com> | 维护中 |
 | [Nubbo](https://nubbo.app/) | Take control of your object storage. One workspace for all your S3-compatible storage, on your own or with your team. | <https://nubbo.app/> | 维护中 |
+| [Nette Cloudflare R2](https://github.com/nks-hub/nette-cloudflare-r2) | 面向 Nette 框架的 Cloudflare R2 扩展和 PHP 客户端，基于 AWS SDK for PHP：支持分片上传、预签名 URL、生命周期规则和自定义域名管理，并提供 Tracy 调试面板。在使用 R2 的 PHP 应用里运行，不部署到 Workers。 | [Packagist](https://packagist.org/packages/nks-hub/nette-cloudflare-r2) | 维护中 |
 
 ## 测速
 
@@ -374,6 +379,19 @@
 | [Onyxcine PDF API & MCP](https://github.com/THANGHYPER/onyxcine-pdf-mcp) | 运行在 Cloudflare Workers 边缘节点的无 Chromium HTML/Markdown/JSON 转 PDF 与 1200x630 OG 图生成 API（含 50 次/月沙盒、零依赖 MIT MCP Server 与 n8n 工作流套件，无需运维 Puppeteer/Gotenberg 容器）。 | <https://onyxcine.com/pdf> | 维护中 |
 | [CleanPage Edge API](https://github.com/bugkerb/cleanpage-edge-api) | 基于 Cloudflare Workers 构建的零依赖、零代理边缘 API：将任意公开网页转换为干净的 LLM Markdown（含 Token 估算）、提取 OpenGraph/Schema.org JSON-LD、识别技术栈与公开联系信号，支持 5 分钟边缘缓存、SSRF 防护与 MCP/n8n 集成。 | <https://cleanpage-landing.pages.dev> | 维护中 |
 | [Korean Romanize](https://korean-romanize.pages.dev/home) | 基于 Cloudflare Pages Functions 的韩文罗马字转写 API，按韩国官方《国语罗马字标记法》将韩文转为拉丁字母。免注册、免 API Key，一次 GET 即可调用（`/api/romanize?text=한글` → `hangeul`），同时提供 OpenAPI 规范和 MCP 端点（`/mcp`）。 | <https://korean-romanize.pages.dev> | 维护中 |
+| [NetIntel Edge API](https://github.com/bugkerb/netintel-edge-api) | 基于 Cloudflare Workers 构建的零依赖网络情报边缘 API：提供官方 IANA RDAP 域名 WHOIS（注册商、域龄、到期天数、DNSSEC）、IP CIDR/归属与滥用邮箱查询、边缘 IP 地理位置/ASN (`/v1/myip`) 及全记录并行 DNS 查询（A/AAAA/CNAME/MX/NS/TXT/CAA/SOA）。 | <https://netintel-edge-api.jiratthapol.workers.dev> | 维护中 |
+| [LocaFact Render MCP](https://github.com/applecore2002-sketch/locafact-render-mcp) | 纯 Cloudflare Workers 边缘 SVG→PNG 模板生图 API 与 MCP Server（MIT，无 Headless 浏览器，内置 14 套模板与 OG 体检）。 | <https://locafact.com/> | 维护中 |
+| [AI-Search SEO & /llms.txt MCP](https://github.com/thanvantuan/llms-txt-seo-auditor) | 基于 Cloudflare Workers + D1 构建的零依赖开源（MIT）AI 搜索 SEO（`/llms.txt`、`GPTBot`/`ClaudeBot` `robots.txt`、Schema JSON-LD、`<sitemapindex>` 子目录解析与 WAF 403 拦截识别）10 项体检工具，提供免鉴权 Streamable HTTP 远程 MCP（6 工具，已上架官方 MCP Registry `io.github.thanvantuan/vn-seller-nd117-xml-mcp`）、`npx` CLI 与 GitHub Action CI 门禁。 | <https://radar-day-gia.radardaygia.workers.dev/> | 维护中 |
+| [天纪紫微 (Tianji Ziwei MCP)](https://github.com/xuejinwei97/tianji-ziwei-skill) | 基于 Cloudflare Pages 边缘部署的零 LLM 确定性紫微斗数三层叠宫排盘、阳宅 64 卦与 2027 丁未流年工具（含 1,104 页中英双语零登录静态站、免鉴权远程 Streamable HTTP MCP `/mcp`、A2A 1.0 Agent Card 与 WebMCP，MIT 开源）。 | <https://tianji-ziwei-a26.pages.dev/en/> | 维护中 |
+| [SpecForge](https://github.com/specforge-dev/specforge-openapi-cli) | 基于 Cloudflare Pages + Workers + D1 构建的零上传本地优先 OpenAPI 3.x / Swagger 2.0 差异对比工具（含 `#diff=` 分享链接、确定性 Mock 预览）、Webhook 签名调试与回放沙盒（`replay.specforge.dev`），以及 3 个零依赖 MIT 边缘包（`polar-cf-gate`、`webhook-verify-edge`、`specforge-openapi-cli`）。 | <https://specforge.dev> | 维护中 |
+| [LevelPDF & EU E-Invoice MCP](https://github.com/francis-lhj1994/levelpdf-mcp) | 基于 Cloudflare Workers 构建的 100% 免费零上传 PDF 与欧盟 EN 16931 电子发票（德国 XRechnung 3.0、法国 Factur-X PDF/A-3b、比利时 Peppol BIS 3.0、DATEV EXTF、SEPA pain.001 批量付款 XML 及 IBAN 防篡改审计）套件：包含 32 个纯浏览器本地工具、免 API Key 零数据留存边缘 REST API、OpenAPI 3.1 与 Streamable HTTP 远程 MCP 端点（`/mcp`），配套 MIT 开源 MCP Server、CLI 与 GitHub Action。 | <https://levelpdf.com> | 维护中 |
+| [PatchBeam](https://patchbeam.nvkhang96.workers.dev) | Lightweight <8KB Shadow DOM changelog widget, public SSR release page, RSS 2.0/JSON Feed, and GitHub Release auto-publish API built on Cloudflare Workers + D1. | <https://patchbeam.nvkhang96.workers.dev/c/patchbeam> | Actively maintained |
+| [Minuteform](https://github.com/vedetile-code/minuteform) | MIT 开源表单后端与零依赖 WordPress 白标线索提醒插件，基于 Cloudflare Pages + D1 构建，支持将 CF7/WPForms/Gravity Forms/Elementor 表单提交秒级推送至 Slack、Teams、Discord、ntfy 或 HMAC-SHA256 签名 Webhook。 | <https://minuteform.pages.dev/> | 维护中 |
+| [Freeploy](https://github.com/pullely/freeploy) | 用 TypeScript 重写的 Coolify：控制面运行在 Cloudflare Workers，数据存于 Supabase Postgres，把应用部署到你自己的服务器。Apache-2.0 开源，可 fork 后部署到自己的 Cloudflare 与 Supabase 账户。 | <https://freeploy.io> | 维护中 |
+| [Points & Stays MCP](https://github.com/DPWonder/pointsandstays-mcp) | 基于 Cloudflare Workers 部署的免鉴权只读 Streamable HTTP 远程 MCP 服务器（6 个工具）与 CC BY 4.0 旅游细则开放数据集：覆盖信用卡积分转点奖励、即将过期旅行额度、墨西哥与加勒比海旅游税费、美国航司行李及延误现金退款规则、酒店度假村费免除政策及全包度假村真实总价计算，MIT 开源。 | <https://pointsandstays.com/data/> | 维护中 |
+| [CineShot Studio](https://github.com/ylty1516/cineshot-studio) | 部署在 Cloudflare Workers + Static Assets + KV 上的 Windows 与浏览器端开源 Screen Studio 平替：支持阻尼弹簧平滑自动缩放、拖入任意 OBS/系统录屏 MP4 一键本地「智能变焦」热区扫描、320 档时间轴音频波形 + 48kHz AAC 同步，以及浏览器原生硬件 WebCodecs H.264 MP4 / GIF 零上传导出（MIT 开源核心，中英双语免登录免费用）。 | <https://jungal.live/studio/> | 维护中 |
+| [EU Trade Preflight API & MCP](https://github.com/xiaomo945/eu-trade-preflight-api) | 无状态 Cloudflare Workers 微服务与 MIT 开源 stdio MCP 服务器，提供欧盟 EN 16931 / XRechnung 3.0 XML、EUDR GeoJSON 与 GS1 Digital Link DPP 确定性校验（零数据库留存，附 OpenAPI 3.1 规范）。 | <https://eu-trade-preflight-api.f76560453.workers.dev/health> | 维护中 |
+| [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) | 基于 Cloudflare Pages 与 Workers 构建的 15 语言开源健康工具与 WHO 亚太临床计算器平台：60 款零登录纯前端临床计算器（60/60 支持 MCP）、52 套循证健康测评（含公开方法学中心），集成免鉴权 Streamable HTTP 远程 MCP 端点（`https://healthvietnam.com/mcp`，12 个只读工具）、OpenAPI 3.1（`/openapi.json`）、`/llms.txt`、A2A Agent Card 与 5 个可安装 `SKILL.md` 技能包（`npx skills add healthvietnam/healthvietnam.com`）。仅供教育参考，不构成医疗诊断。 | <https://healthvietnam.com/en/tools> | 维护中 |
 
 ## 文章
 
@@ -504,6 +522,8 @@
 | [Signal Brief（信号早报）](https://github.com/ChengTang1205/signal-brief) | 零成本无服务器中英双语财经与 AI 情报终端，基于 Cloudflare Pages + 3 个 Workers（实时行情与技术指标、7 工具免鉴权 Remote MCP、D1 独立访客统计与邮件订阅）+ GitHub Actions 构建，聚合 116 全球信源、45 资产 K 线、每日双人 AI 播客与 45 标的 SEO 页面，MIT 开源。 | <https://signal-brief-e8i.pages.dev> | 维护中 |
 | [TrueDraft CAD](https://github.com/truedraftcad/truedraft-cad) | 基于 Cloudflare Workers + D1 与 SvelteKit + Three.js 构建的开源（AGPL-3.0）浏览器端 2D/3D 多层平面图 CAD 编辑器，支持客户端 AutoCAD DXF 导入/导出、1/4"=1' 比例蓝图 PDF、可 3D 打印 STL/OBJ 模型与实时材料清单，无需注册即可免费绘图。 | <https://www.truedraftcad.com> | 维护中 |
 | [order-activation-gate](https://github.com/tianliang1/order-activation-gate) | 在小红书店铺、闲鱼等平台卖数字商品时，自动发货只能发固定链接+提取码、做不到一单一码；本项目用 Workers+KV 补上按订单校验：买家用提取码+自己的订单号激活，每单限绑设备数，付费内容激活后才下发，支持一键换码防泄露。零依赖，免费版够用。 | <https://order-activation-gate-demo.sky-radar.workers.dev/> | 维护中 |
+| [Offline GIF Editor](https://offlinegifeditor.com/) | 基于 Cloudflare Workers 静态分片托管（`/editor-assets/` 内容哈希不可变缓存）与浏览器本地 WebCodecs / `gifsicle-wasm` 打造的零上传、零水印 GIF/WebP/APNG/MP4 编辑工作室：35 项专精工具、6 语种、核心包 `<95 KB`、零 `COOP/COEP`，配套 MIT 开源解析库 [gif89a-frame-disposal-inspector](https://github.com/soler-yang/gif89a-frame-disposal-inspector)。 | <https://offlinegifeditor.com/> | 维护中 |
+| [Prefectures Tea — Japanese Tea Tools & Daily Games](https://www.prefecturestea.com/japanese-tea-tools#daily-games) | 部署在 Cloudflare Workers 上的免费免登录日本茶工具与每日小游戏合集，包含每日 4×4 茶叶单词归类游戏（[Daily Tea Connections](https://www.prefecturestea.com/daily-tea-connections)）、24 小时咖啡因半衰期与睡前截止时间计算器（[Caffeine Half-Life Calculator](https://www.prefecturestea.com/caffeine-half-life-calculator)）、每日日本产区地图猜谜与 16 款茶饮实用计算器，支持浏览器本地进度保存与可嵌入微件。 | <https://www.prefecturestea.com/japanese-tea-tools#daily-games> | 维护中 |
 
 ## 教程
 
