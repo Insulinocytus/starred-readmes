@@ -1,3 +1,20 @@
+<!-- gamsgo-promotion:start -->
+> **推广｜停止给自动续费送钱！数字订阅“打折大招”来了 🚀**
+>
+> **GamsGo**：AI 工具与影音订阅拼车平台，提供 ChatGPT Plus、Netflix、YouTube Premium 等订阅优惠。
+>
+> AI 效率工具加影音娱乐，订阅预算也能精打细算。查看这些高频订阅的拼车优惠：
+>
+> - 🤖 ChatGPT Plus：参考价 **$4.77/月**
+> - 🎬 Netflix 4K：参考价 **$3.67/月**
+> - 📺 YouTube Premium：参考价 **$5.67/月**
+> - 🎨 Claude / Midjourney：查看平台当前优惠套餐
+>
+> **[查看 GamsGo 订阅优惠 →](https://www.gamsgo.com/share/5zGER)**
+>
+> 以上为参考价格，实际套餐内容与价格以 GamsGo 结算页面为准；实际节省金额取决于原有套餐和订阅组合。
+<!-- gamsgo-promotion:end -->
+
 <div align="center">
 
 <h1 align="center">Awesome Cloudflare <img src="https://img.shields.io/github/stars/zhuima/awesome-cloudflare?label=Stars" alt="stars"></h1>
@@ -9,16 +26,6 @@
 ![awesome-cloudflare](./docs/awesome-cloudflare.svg)
 
 </div>
-
-## 赞助 / Sponsors
-
-支持这个清单的持续维护。拟开放 **$5/月 致谢、$25/月 README 赞助位、$50 起/月 在线版首页赞助位**，详情见 [赞助方案](./SPONSORS.md)。
-
-**GitHub Sponsors 尚未完成开户，暂未开放付款。当前暂无付费赞助。** 付费展示将明确标注「赞助」，普通项目仍按原有标准收录。
-
-<!-- sponsors:start -->
-<!-- sponsors:end -->
-
 
 # [<img src="https://img.techrk1688.eu.org/file/e44951f61086ae4dc9591.png" width="250" align="right" alt="Cloudflare">](https://www.cloudflare.com)
 
@@ -44,6 +51,10 @@
 ## 群组
 
 [一个群](https://t.me/indiehackertools)
+
+<!-- gamsgo-community-promotion:start -->
+**推广**：[GamsGo 数字订阅优惠](https://www.gamsgo.com/share/5zGER) — AI 工具与影音订阅拼车平台，提供 ChatGPT Plus、Netflix、YouTube Premium 等订阅优惠。
+<!-- gamsgo-community-promotion:end -->
 
 
 ## Contents
@@ -204,6 +215,8 @@
 | [A7s](https://github.com/A7s-AI/a7s) | 为 AI Agent 时代打造的轻量级（`< 2 KB`）网站与 AI 爬虫分析工具：原生接入 Cloudflare 边缘日志永久归档非 JS AI 爬虫（GPTBot/ClaudeBot/PerplexityBot）与 `4xx`/`5xx` 路径，交叉比对 Google Search Console 自然点击、收入归因与 41 工具远程 MCP（`https://a7s.ai/mcp`）；配套 MIT 开源离线代码审计与爬虫体检套件。 | <https://a7s.ai/zh/share/demo> | 维护中 |
 | [HeatmapSEO](https://github.com/BennettBlackCode/heatmapseo) | 面向 SEO 代理机构的开源本地 SEO 工具。它在网格上的每个点运行同一个 Google 地图搜索，并把商家在每个点的排名画成彩色热力图；还能审核 Google 商家资料（GBP）、检查引用（citations），并生成白标客户报告门户。部署到你自己的 Cloudflare 账号（Workers、D1 和 Cron），使用你自己的 DataForSEO 密钥。需要 Workers 付费计划（每月 5 美元）。AGPL-3.0 许可。 | <https://heatmapseo.com> | 维护中 |
 | [DotRelay](https://github.com/getdotrelay/tracker) | 基于 Cloudflare Workers 构建的超轻量（`< 2 KB`，1,836 B gzipped）无 Cookie 网站分析与服务端广告转化中继（Meta CAPI & TikTok Events API），支持 `event_id` 去重、自动 WhatsApp 点击追踪、单提示词 AI Coding Agent 安装及托管远程 MCP 服务器（`https://api.dotrelay.app/mcp`）。 | <https://dotrelay.app> | 维护中 |
+| [clx](https://github.com/investblog/clx) | 开源（AGPL-3.0）无 Cookie 访问统计与短链服务：clx 在你自己的 Cloudflare 账户中安装一个 Worker，统计请求发往你自己网站上的路径；短链使用你自己的域名，每条链接都有二维码，可按国家、设备和机器人类型设置规则。报表在 clx.cx 查看，有免费方案。 | <https://clx.cx> | 维护中 |
+| [Domain Audit Starter](https://github.com/timothee1981/domain-audit-starter) | MIT 开源的 Node.js 单域名检查工具，通过 Cloudflare DNS over HTTPS 查询 SPF、DMARC 和 MX 记录，并检查 robots.txt 与 llms.txt。另有 Cloudflare Workers 托管版，公开仓库提供命令行脚本和 n8n 示例。 | <https://domain-audit-free.timotheebusch.workers.dev/> | 维护中 |
 
 
 
@@ -248,6 +261,7 @@
 | [cv.cm](https://github.com/mantoufan/cvcm) | 跑在 Cloudflare Workers + D1 上的云剪切板，粘贴文字、图片、视频或文件后生成超短链接，支持 Markdown / HTML 渲染和代码高亮，查看 10 次或 24 小时后自动删除，无需注册。同站还有图片转换、图片转 PDF、水印、音频剪辑等工具，都在浏览器本地处理，文件不上传。MIT 开源。 | <https://cv.cm/zh-cn/clip/> | 维护中 |
 | [ym-transfer](https://github.com/YiMing918/ym-transfer) | 浏览器直传的文件分享工具（Pages + R2 + D1）：免注册，单文件最大 5 GB，文件 24 小时后自动删除、每个链接最多下载 3 次 | | 维护中 |
 | [mshare](https://github.com/minorcell/mshare) | 把本地 HTML 报告、交互原型或前端预览 10 秒变成带密码、默认 7 天自动过期的私有链接，完整运行在你自己的 Cloudflare 免费账号（Workers + R2 + KV）下。适合发给客户或团队点开即看、又不放心放公网的场景：支持全子资源拦截、默认防收录、独立管理域隔离、CLI、内置后台与 AI 3 分钟代部署，MIT 开源。 | <https://share.minorcell.dev/mshare/> | 维护中 |
+| [Clipboard Share](https://github.com/Kangchanghwan/only_ai_project) | MIT 开源的网页剪贴板，在手机和电脑之间分享文本、截图和文件，支持二维码或链接加入房间。使用 Vue 3、Socket.IO 和 Cloudflare R2。单文件默认上限 5 GB，按项目说明最多保留约 1 天。同一公网 IP 下的设备可能自动加入同一共享空间，请注意分享范围。 | <https://www.clipboardapp.org> | 维护中 |
 
 
 
@@ -392,6 +406,12 @@
 | [CineShot Studio](https://github.com/ylty1516/cineshot-studio) | 部署在 Cloudflare Workers + Static Assets + KV 上的 Windows 与浏览器端开源 Screen Studio 平替：支持阻尼弹簧平滑自动缩放、拖入任意 OBS/系统录屏 MP4 一键本地「智能变焦」热区扫描、320 档时间轴音频波形 + 48kHz AAC 同步，以及浏览器原生硬件 WebCodecs H.264 MP4 / GIF 零上传导出（MIT 开源核心，中英双语免登录免费用）。 | <https://jungal.live/studio/> | 维护中 |
 | [EU Trade Preflight API & MCP](https://github.com/xiaomo945/eu-trade-preflight-api) | 无状态 Cloudflare Workers 微服务与 MIT 开源 stdio MCP 服务器，提供欧盟 EN 16931 / XRechnung 3.0 XML、EUDR GeoJSON 与 GS1 Digital Link DPP 确定性校验（零数据库留存，附 OpenAPI 3.1 规范）。 | <https://eu-trade-preflight-api.f76560453.workers.dev/health> | 维护中 |
 | [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) | 基于 Cloudflare Pages 与 Workers 构建的 15 语言开源健康工具与 WHO 亚太临床计算器平台：60 款零登录纯前端临床计算器（60/60 支持 MCP）、52 套循证健康测评（含公开方法学中心），集成免鉴权 Streamable HTTP 远程 MCP 端点（`https://healthvietnam.com/mcp`，12 个只读工具）、OpenAPI 3.1（`/openapi.json`）、`/llms.txt`、A2A Agent Card 与 5 个可安装 `SKILL.md` 技能包（`npx skills add healthvietnam/healthvietnam.com`）。仅供教育参考，不构成医疗诊断。 | <https://healthvietnam.com/en/tools> | 维护中 |
+| [Webmaster Tools](https://github.com/investblog/webmaster-tools) | 开源（MIT）浏览器扩展，用于批量操作 Google Search Console。批量添加网站时，可以用 Cloudflare API Token 自动创建 DNS TXT 记录完成验证；也可以批量请求编入索引、批量提交站点地图。 | <https://webmaster.software> | 维护中 |
+| [AI Slopsquat & OSV License Guard MCP](https://github.com/xiaomo945/ai-slopsquat-osv-license-guard-mcp) | 基于 Cloudflare Workers 的 Streamable-HTTP MCP 网关与 MIT 开源本地 stdio MCP 服务器，用于检查 npm/PyPI 包是否存在及包龄、查询 OSV.dev 漏洞与提示 GPL/AGPL 许可证风险；托管网关需订阅 API Key，附 OpenAPI 3.1 与 `/.well-known/mcp.json`。 | <https://ai-slopsquat-osv-license-guard-mcp-gateway.f76560453.workers.dev/health> | 维护中 |
+| [FreeWeave](https://github.com/xjvmdutl/freeweave) | 开源 CLI（MIT），用一个 `stack.yaml` 把前端、后端、数据库、存储和队列放到 Cloudflare（Workers、D1、R2、Queues、Durable Objects）及其他云的免费套餐上，自动部署并连接各组件，在免费额度用完前提醒。`npx freeweave demo` 无需账号即可体验。 | <https://xjvmdutl.github.io/freeweave/> | 维护中 |
+| [MCP Security & Token FinOps Gateway](https://github.com/xiaomo945/mcp-security-token-auditor) | MIT 开源的本地 stdio MCP 服务，按规则检查配置权限和疑似密钥泄漏，估算提示缓存与 Token 成本。另有 Cloudflare Workers 托管网关，文档标注每日 20 次免费试用。含敏感信息的配置建议仅在本地检查。 | <https://mcp-secops-finops-gateway.f76560453.workers.dev/health> | 维护中 |
+| [Hatch MCP](https://github.com/wized2/Hatch) | 可自托管的远程 MCP 服务器，运行在你自己的 Cloudflare Worker 与 KV 上：在带密码保护的管理页面中添加自定义工具（文本或 HTTPS API），无需重新部署；内置笔记、网页抓取与 GitHub 工具。MIT 开源，支持一键部署。 |  | 维护中 |
+| [Second Brain](https://github.com/rahilp/second-brain-cloudflare) | 开源（MIT）的 MCP 记忆服务器，部署在你自己的 Cloudflare 账号上，基于 Workers、D1 和 Vectorize。只需存储一次，即可在 Claude、ChatGPT、Cursor 或任何 MCP 客户端中检索。 | <https://www.thesecondbrain.dev> | 维护中 |
 
 ## 文章
 
@@ -524,6 +544,8 @@
 | [order-activation-gate](https://github.com/tianliang1/order-activation-gate) | 在小红书店铺、闲鱼等平台卖数字商品时，自动发货只能发固定链接+提取码、做不到一单一码；本项目用 Workers+KV 补上按订单校验：买家用提取码+自己的订单号激活，每单限绑设备数，付费内容激活后才下发，支持一键换码防泄露。零依赖，免费版够用。 | <https://order-activation-gate-demo.sky-radar.workers.dev/> | 维护中 |
 | [Offline GIF Editor](https://offlinegifeditor.com/) | 基于 Cloudflare Workers 静态分片托管（`/editor-assets/` 内容哈希不可变缓存）与浏览器本地 WebCodecs / `gifsicle-wasm` 打造的零上传、零水印 GIF/WebP/APNG/MP4 编辑工作室：35 项专精工具、6 语种、核心包 `<95 KB`、零 `COOP/COEP`，配套 MIT 开源解析库 [gif89a-frame-disposal-inspector](https://github.com/soler-yang/gif89a-frame-disposal-inspector)。 | <https://offlinegifeditor.com/> | 维护中 |
 | [Prefectures Tea — Japanese Tea Tools & Daily Games](https://www.prefecturestea.com/japanese-tea-tools#daily-games) | 部署在 Cloudflare Workers 上的免费免登录日本茶工具与每日小游戏合集，包含每日 4×4 茶叶单词归类游戏（[Daily Tea Connections](https://www.prefecturestea.com/daily-tea-connections)）、24 小时咖啡因半衰期与睡前截止时间计算器（[Caffeine Half-Life Calculator](https://www.prefecturestea.com/caffeine-half-life-calculator)）、每日日本产区地图猜谜与 16 款茶饮实用计算器，支持浏览器本地进度保存与可嵌入微件。 | <https://www.prefecturestea.com/japanese-tea-tools#daily-games> | 维护中 |
+| [contact-relay](https://github.com/investblog/contact-relay) | 开源（MIT）的网站联系表单转发服务，运行在 Cloudflare Workers 上，把表单提交发送到 Telegram：不同域名的表单可以发往不同的 Telegram 聊天，内置蜜罐字段、提交时间检查和限流，可选 Turnstile 验证。 | | 维护中 |
+| [Nimbus](https://github.com/svviitzerland/nimbus) | 免费开源的互动课程，用 200 多节像游戏一样的课从零讲解网络、Web、云、安全和 AI，支持印尼语和英语。基于 SvelteKit，部署在 Cloudflare Workers（静态资源 + D1）。MIT 许可，无需注册。 | <https://nimbus.farhanaulianda.my.id> | 维护中 |
 
 ## 教程
 
