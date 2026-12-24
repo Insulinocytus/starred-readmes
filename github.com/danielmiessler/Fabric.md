@@ -372,6 +372,7 @@ Fabric supports a wide range of AI providers:
 - Atlara
 - AtlasCloud
 - AtmoRouter
+- BeatAPI
 - BF16
 - Brocoding
 - BullModel
@@ -388,6 +389,7 @@ Fabric supports a wide range of AI providers:
 - GMI Cloud
 - GrokAI
 - Groq
+- Guts Verse
 - Hopscotch
 - Hostinger Router
 - Impact Relay
@@ -419,6 +421,7 @@ Fabric supports a wide range of AI providers:
 - Requesty
 - RuAPI
 - Scrokroad
+- Sidehop
 - SiliconCloud
 - StandardCompute
 - Straitly
@@ -433,6 +436,7 @@ Fabric supports a wide range of AI providers:
 - Vuto
 - Wiro
 - WorldRouter
+- Xindu (Responses API, select a model available to your key group)
 - Y-API
 - Z AI
 
@@ -881,6 +885,16 @@ manager at runtime.
 If you display search results on a web page, sanitize the rendered HTML and
 allow only HTTP and HTTPS links.
 
+### Optional TinyFish web search
+
+Use `fabric --tinyfish_search "golang generics tutorial"` to print the top
+search results without an inference provider. Add `-p summarize` to send the
+results to a configured model. See the [TinyFish API docs](https://docs.tinyfish.ai)
+for details.
+
+Set `TINYFISH_API_KEY` in the environment, in the Fabric `.env` file, or
+with `fabric --setup`. You can get a key at [TinyFish](https://www.tinyfish.ai).
+
 ### Dry Run Mode
 
 Use `--dry-run` to preview what would be sent to the AI model without making an API call:
@@ -980,7 +994,7 @@ Now let's look at some things you can do with Fabric.
     pbpaste | fabric --stream --pattern analyze_claims
     ```
 
-3. Run the `extract_wisdom` Pattern with the `--stream` option to get immediate and streaming results from any      Youtube video (much like in the original introduction video).
+3. Run the `extract_wisdom` Pattern with the `--stream` option to get immediate and streaming results from any      YouTube video (much like in the original introduction video).
 
     ```bash
     fabric -y "https://youtube.com/watch?v=uXs-zPc63kM" --stream --pattern extract_wisdom

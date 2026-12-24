@@ -86,3 +86,5 @@ Disallow: /
 ## License
 
 This repository itself is licensed under [`MITNC-1.0`](LICENSE).
+
+Created by [@lotar_vk](https://x.com/lotar_vk).

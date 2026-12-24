@@ -94,6 +94,30 @@ MPL-2.0, the same licence as OpenTofu. There is no paid tier.
 
 ![The workspace list](docs/images/workspaces.png)
 
+## What it is shaped around
+
+Terrapod is built for Terraform or OpenTofu, and for Terraform **plus** Ansible — the
+engine creates the infrastructure, and a configure phase finishes it. That shape runs
+through the whole design: a workspace is one unit of state, a run is a phase you
+review and a phase that executes what you reviewed, and configure sits after apply
+because its two jobs both assume the apply has happened — configuring what Terraform
+created, and filling the gaps where there is an API call or an action no provider
+covers properly, or that is not stateful.
+
+**You can also run it as purely an Ansible orchestrator, and that is a supported
+configuration rather than a side effect.** Plan-and-apply and configure are
+independent per-workspace switches, so a workspace with plan and apply turned off is
+an ordinary workspace that happens to have no Terraform half. It keeps the same RBAC,
+run tasks, notifications, audit trail and review gate as any other, and policy sets
+still apply — a configure is evaluated against its resolved inventory where a plan is
+evaluated against its plan JSON. What it does not get is a shape of its own: it lives
+inside the run lifecycle that was designed around Terraform.
+
+So the honest summary is that single-engine Ansible works and is not second-class,
+while the thing Terrapod is architected for is Terraform carrying the infrastructure
+and Ansible completing it. A Helm compare-and-deploy phase pair is in development for
+2.2 and will sit in the same place for the same reason.
+
 ## About that AI card
 
 Terrapod can summarise a plan, assess its risk, explain a failure and answer
@@ -154,7 +178,7 @@ See [getting started](docs/getting-started.md) for the values you actually need,
 
 ## Is it for you?
 
-Three things rule Terrapod out for some teams, and a fourth worth weighing:
+Some of these rule Terrapod out for a team, and the last is worth weighing:
 
 - **Kubernetes is the only deployment target.** No VM or compose install, and there
   won't be one. One Helm release onto a single-node [k3s](https://k3s.io/) VM is
@@ -165,6 +189,9 @@ Three things rule Terrapod out for some teams, and a fourth worth weighing:
 - **The TFE API compatibility covers the slice the CLI uses.** That is the `cloud`
   backend, `terraform login` and the registry protocols. Automation written against
   the full `go-tfe` surface will find gaps.
+- **There is no support contract**, and none is planned — the maintainer works full
+  time elsewhere. [SUPPORT.md](SUPPORT.md) says what support does look like, and what
+  still works when Terrapod is down.
 - **There is a more mature peer.** [Terrakube](https://terrakube.io/) has the longer
   track record, a larger community and a more permissive licence; on the core
   platform surface the two are at rough parity. If multi-org tenancy or project
@@ -220,7 +247,8 @@ Python, and there is no CLA to sign.
 Start with an issue, branch from `main`, run the checks for whatever you touched, and
 open a pull request referencing that issue. [CONTRIBUTING.md](CONTRIBUTING.md) has the
 detail; [AGENTS.md](AGENTS.md) has the architecture and conventions, and is the file
-to point an AI assistant at. [SECURITY.md](SECURITY.md) covers disclosure.
+to point an AI assistant at. [SECURITY.md](SECURITY.md) covers disclosure, and [SUPPORT.md](SUPPORT.md) covers
+getting help.
 
 [`good first issue`](https://github.com/mattrobinsonsre/terrapod/labels/good%20first%20issue)
 and [`help wanted`](https://github.com/mattrobinsonsre/terrapod/labels/help%20wanted)
