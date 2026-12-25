@@ -74,9 +74,11 @@ The table below identifies the services this tool supports and some example serv
 
 | Notification Service | Service ID | Default Port | Example Syntax |
 | -------------------- | ---------- | ------------ | -------------- |
+| [Amonit](https://appriseit.com/services/amonit/) | amonit:// | (TCP) 443 | amonit://Token@Instance<br />amonit://Token@Instance?priority=P1<br />amonit://Token@Instance?alias=key
 | [AMQP](https://appriseit.com/services/amqp/) | amqp:// or amqps:// | (TCP) 5672 or 5671 | amqp://hostname/queue<br />amqp://user:pass@hostname/queue1/queue2<br />amqps://user:pass@hostname/?exchange=alerts<br />amqps://user:pass@hostname/?version=1.0&to=/queues/name
 | [anypush](https://appriseit.com/services/anypush/) | anypush:// | (TCP) 443 | anypush://Token
 | [Apprise API](https://appriseit.com/services/apprise_api/)  | apprise:// or apprises:// | (TCP) 80 or 443 | apprise://hostname/Token<br/>apprise://:password@hostname/Token<br/>apprise://user:password@hostname/Token
+| [ArabyBot](https://appriseit.com/services/arabybot/) | arabybot:// | (TCP) 443 | arabybot://ApiKey/ToPhoneNo<br/>arabybot://ApiKey/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN<br/>arabybot://ApiKey/ToPhoneNo?template=TemplateName&lang=Language&:body=1
 | [AWS End User Messaging Social (WhatsApp)](https://appriseit.com/services/awswhatsapp/) | awswhatsapp:// | (TCP) 443 | awswhatsapp://AccessKeyID/AccessSecretKey/RegionName/FromPhoneID/ToPhoneNo<br/>awswhatsapp://AccessKeyID/AccessSecretKey/RegionName/FromPhoneID/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN
 | [AWS SES](https://appriseit.com/services/ses/)  | ses://   | (TCP) 443   | ses://user@domain/AccessKeyID/AccessSecretKey/RegionName<br/>ses://user@domain/AccessKeyID/AccessSecretKey/RegionName/email1/email2/emailN
 | [Azure Communication Services](https://appriseit.com/services/acs/) | acs:// | (TCP) 443 | acs://FromEmail/AccessKey/Endpoint<br />acs://FromEmail/AccessKey/Endpoint/ToEmail<br />acs://FromEmail/AccessKey/Endpoint/ToEmail1/ToEmail2/ToEmailN
@@ -253,6 +255,7 @@ SMS Notifications for the most part do not have a both a `title` and `body`.  Th
 | [DAPNET](https://appriseit.com/services/dapnet/) | dapnet://  | (TCP) 80   | dapnet://user:pass@callsign<br/>dapnet://user:pass@callsign1/callsign2/callsignN
 | [D7 Networks](https://appriseit.com/services/d7networks/) | d7sms://  | (TCP) 443   | d7sms://token@PhoneNo<br/>d7sms://token@ToPhoneNo1/ToPhoneNo2/ToPhoneNoN
 | [DingTalk](https://appriseit.com/services/dingtalk/)  | dingtalk://   | (TCP) 443   | dingtalk://token/<br />dingtalk://token/ToPhoneNo<br />dingtalk://token/ToPhoneNo1/ToPhoneNo2/ToPhoneNo1/
+| [EasySendSMS](https://appriseit.com/services/easysendsms/) | easysendsms:// | (TCP) 443 | easysendsms://ApiKey/SenderID/ToPhoneNo<br/>easysendsms://ApiKey/SenderID/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN |
 | [Exotel](https://appriseit.com/services/exotel/) | exotel://  | (TCP) 443   | exotel://sid:token@FromPhoneNo<br/>exotel://sid:token@FromPhoneNo/ToPhoneNo<br/>exotel://sid:token@FromPhoneNo/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN
 | [Faraz SMS](https://appriseit.com/services/farazsms/) | farazsms://  | (TCP) 443   | farazsms://ApiKey/FromPhoneNo/ToPhoneNo<br/>farazsms://ApiKey/FromPhoneNo/ToPhoneNo1/ToPhoneNo2/ToPhoneNoN
 | [Free-Mobile](https://appriseit.com/services/freemobile/)  | freemobile://   | (TCP) 443   | freemobile://user@password/

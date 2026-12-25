@@ -21,6 +21,12 @@
 
 </div>
 
+## 2026 默认主题（主分支）
+
+新安装默认使用 **2026**，取件和寄件在同一页面，支持深色模式。升级保留已保存的主题；如需切换，在后台将主题目录设为 `themes/2026`。镜像仍包含 2023、2024 主题。
+
+在 **后台 → 设置 → 站点 → 页脚** 编辑文字或链接，留空恢复 [FileCodeBox 仓库](https://github.com/vastsa/FileCodeBox)链接。从源码部署时，将 [FileCodeBoxNext](https://github.com/vastsa/FileCodeBoxNext) 与后端放在同级目录，在前端目录执行 `pnpm install --frozen-lockfile` 和 `pnpm build:theme`。
+
 ## 一条命令开始
 
 ```bash
@@ -32,7 +38,7 @@ docker run -d --restart unless-stopped \
   --log-opt max-size=10m \
   --log-opt max-file=3 \
   --name filecodebox \
-  lanol/filecodebox:2.9.4 # x-release-please-version
+  lanol/filecodebox:2.10.0 # x-release-please-version
 ```
 
 访问 `http://localhost:12345`，完成首次初始化。生产环境建议固定版本号；`latest` 指向最新正式版。
@@ -81,7 +87,7 @@ FileCodeBox 支持 **MCP Streamable HTTP**，可从兼容的 AI 客户端创建�
 - [存储配置](https://fcb-docs.aiuo.net/guide/storage) · 本地与对象存储
 - [安全设置](https://fcb-docs.aiuo.net/guide/security) · 限流、会话与访问保护
 - [API 文档](https://fcb-docs.aiuo.net/api/) · 上传、取件与管理接口
-- [前端源码](https://github.com/vastsa/FileCodeBoxFronted) · 当前 2024 主题
+- [2026 默认主题源码](https://github.com/vastsa/FileCodeBoxNext) · [2024 主题源码](https://github.com/vastsa/FileCodeBoxFronted)
 
 ## 参与项目
 
