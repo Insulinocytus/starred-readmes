@@ -27,7 +27,7 @@ pi install npm:pi-multi-skills
 From a reproducible GitHub release:
 
 ```bash
-pi install git:github.com/QuangThai/pi-multi-skills@v1.2.2
+pi install git:github.com/QuangThai/pi-multi-skills@v1.2.3
 ```
 
 Reload Pi and verify discovery:
@@ -91,7 +91,7 @@ Apply $code- [Tab]
 
 | Step | Component | Role |
 |---|---|---|
-| 1 | `resolver.ts` | Builds a cached, filesystem-free registry from Pi's loaded `/skill:name` commands |
+| 1 | `resolver.ts` | Builds a filesystem-free registry from Pi's live, already-loaded `/skill:name` commands |
 | 2 | `parser.ts` | Finds installed references outside Markdown code while preserving token boundaries and escapes |
 | 3 | `expander.ts` | Lazily reads only requested skill files, preserves surrounding formatting, and marks successful mentions for theme-aware rendering |
 | 4 | `index.ts` | Handles Pi input, commands, notifications, widgets, and autocomplete |

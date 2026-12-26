@@ -378,10 +378,10 @@ The Compose file is a **personal installation**: it runs in [single-user mode](#
 <summary><b>Slow-network / China build acceleration</b></summary>
 
 Docker builds support two optional build arguments. Both are empty by default,
-so the standard command above keeps using the upstream Alpine and npm
+so the standard command above keeps using the upstream Debian and npm
 registries.
 
-- `ALPINE_MIRROR` is an Alpine mirror hostname without `https://`.
+- `DEBIAN_MIRROR` is a Debian mirror hostname without `http://`.
 - `NPM_REGISTRY` is a complete npm registry URL.
 
 Use public mirror endpoints only. Do not embed usernames, passwords, or access
@@ -391,7 +391,7 @@ or build provenance.
 With Docker Compose:
 
 ```bash
-ALPINE_MIRROR=mirrors.tuna.tsinghua.edu.cn \
+DEBIAN_MIRROR=mirrors.tuna.tsinghua.edu.cn \
 NPM_REGISTRY=https://registry.npmmirror.com \
 docker compose up --build
 ```
@@ -400,13 +400,13 @@ For a direct image build:
 
 ```bash
 docker build \
-  --build-arg ALPINE_MIRROR=mirrors.tuna.tsinghua.edu.cn \
+  --build-arg DEBIAN_MIRROR=mirrors.tuna.tsinghua.edu.cn \
   --build-arg NPM_REGISTRY=https://registry.npmmirror.com \
   -t openmaic:local .
 ```
 
 These arguments do not accelerate Docker Hub pulls, including the Dockerfile
-frontend and the `node:24-alpine` base image. Configure a Docker daemon registry
+frontend and the `node:24-trixie-slim` base image. Configure a Docker daemon registry
 mirror separately if those pulls are slow. The pnpm store cache is reused by the
 same BuildKit builder across builds, subject to normal cache garbage collection;
 the cache only improves performance and is not required for a correct build.
@@ -975,7 +975,7 @@ Optional config in `~/.openclaw/openclaw.json`:
 
 See [Exporting a classroom](packages/docs/content/docs/getting-started.mdx#export-a-classroom) for the options, the ZIP that classrooms over 400 MB are saved as, and opening an exported file on a phone.
 
-Importing a classroom ZIP stores its embedded audio, images, video, and posters in the server asset pool before saving the course, so other browsers resolve those assets without the importing browser's cache. A ZIP is also a way to move a course between deployments: export it from one and import it on the other.
+A classroom ZIP is imported by the server, in the background: once it is uploaded you can close the page. It may have up to 1 GB, and each audio, image or video file in it up to 200 MB. A ZIP is also a way to move a course between deployments: export it from one and import it on the other.
 
 **Offline / intranet classrooms:** When you export a classroom (`.maic.zip`) or a Resource Pack, OpenMAIC inlines the external assets referenced by interactive scenes (KaTeX, Three.js incl. `three/addons`, Tailwind CDN, Google Fonts, images) into the exported HTML as `data:` URIs. The exported course then plays fully offline after import into an air-gapped/intranet instance — no public CDN is contacted at playback time. Assets that can't be fetched at export time (e.g. CORS-restricted image hosts) are reported and left as URLs. Classrooms exported *before* this feature still reference CDNs and must be re-exported to gain offline support.
 
@@ -1047,8 +1047,7 @@ OpenMAIC/
 │   │   ├── chat/               #     Multi-agent discussion (SSE streaming)
 │   │   ├── pbl/                #     Project-Based Learning endpoints
 │   │   ├── persistence/        #     Embedded persistence service (Runtime/Document Store HTTP contracts)
-│   │   ├── export-video/       #     MP4 video export (backs onto render-service)
-│   │   └── ...                 #     generation-runs, materials, quiz-grade, parse-pdf, transcription, etc.
+│   │   └── ...                 #     generation-runs, materials, parse-pdf, transcription, etc.
 │   ├── classroom/[id]/         #   Classroom playback page
 │   └── page.tsx                #   Home page (generation input)
 │

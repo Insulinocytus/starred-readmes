@@ -77,11 +77,13 @@ For code contributions, submit your PR to the corresponding repository:
 
 * [PipePipeClient](https://github.com/InfinityLoop1308/PipePipeClient) - Android client
 * [PipePipeExtractor](https://github.com/InfinityLoop1308/PipePipeExtractor) - Core service extraction
-* [builtin-plugins](https://github.com/InfinityLoop1308/builtin-plugins) - Built-in service plugins
+* [builtin-plugins](https://github.com/InfinityLoop1308/PipePipe-builtin-plugins) - Built-in service plugins
 
-Anyone can create a PipePipe plugin for their favorite streaming service. It's easier than you might think!
+### Add a streaming service
 
-Start with the [Plugin Template](https://github.com/InfinityLoop1308/PipePipePluginTemplate) and share your plugin through [awesome-pipepipe-plugins](https://github.com/InfinityLoop1308/awesome-pipepipe-plugins) so others can install it directly from the app.
+Use the [plugin guide](https://priveetee.github.io/Docs-PipePipe/plugin-guide/) to plan which features your service needs. For most sites, start with search and playback using the [plugin template](https://github.com/InfinityLoop1308/PipePipePluginTemplate).
+
+Once your plugin is ready, [submit it to awesome-pipepipe-plugins](https://github.com/InfinityLoop1308/awesome-pipepipe-plugins#submit-your-plugin) so others can install it from PipePipe.
 
 ## Donations
 
@@ -89,7 +91,7 @@ If you find PipePipe useful, please consider becoming a supporter on Ko-fi. Your
 
 * Ko-fi (recommended): https://ko-fi.com/pipepipe
 * Liberapay: https://liberapay.com/PipePipe
-* Crypto: https://donation.pipepipe.dev/crypto
+* Crypto: https://donate.pipepipe.dev/crypto
 
 ## Community
 
