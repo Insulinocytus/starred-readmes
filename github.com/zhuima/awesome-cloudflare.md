@@ -134,6 +134,7 @@
 | [flaremail](https://github.com/sakibhasandev/flaremail) | 部署在你自己 Cloudflare 账户里的开源邮箱，支持多个域名和邮箱：经 Email Routing 收信，存入 Durable Objects 和 R2，经 Email Sending 发信。提供网页收件箱，通过一个小型代理支持 IMAP、POP3、SMTP 邮件客户端，并提供 HTTP API 和 Webhook。MIT。 | | 维护中 |
 | [Ownsend](https://github.com/ownsend-dev/ownsend) | 自托管的事务邮件服务，基于 Cloudflare Email Service，发信 API 兼容 Resend：每个应用独立的 API Key、完整的发信日志、Webhook、模板、收信路由规则，以及根据退信自动维护的抑制名单。单个 Worker 加 D1、KV、R2 和 Queues，全部运行在你自己的 Cloudflare 账号里，MIT 开源。 | <https://ownsend.dev> | 维护中 |
 | [unit-mail](https://github.com/unitwakes/unit-mail) | 只收信的个人邮箱：一个 Cloudflare Email Worker 把发到你域名的邮件存进 KV（30 天），附带零依赖 MIME 解析（自动提取验证码和链接）、远程 MCP 服务器（list/read/wait_for_message，适合 AI 智能体等验证邮件）、stdlib Python 命令行读取工具和一键部署按钮。MIT。 | | 维护中 |
+| [FlareMail（arctan303）](https://github.com/arctan303/FlareMail) | 基于 Cloudflare Workers 的自托管域名邮箱（MIT），通过 Email Routing 收信，使用 D1 和 KV，R2 对象存储可选。支持多域名别名、命令行和 MCP 接口。可通过 Resend 或 Cloudflare Email Sending 发信，费用取决于所选服务。 | <https://flaremail.arcinks.com/> | 维护中 |
 
 
 ## 博客
@@ -157,6 +158,7 @@
 | [AueXUE](https://github.com/AIOVTUE/AueXUE) | 以 Cloudflare D1 和 R2 为数据源的动态博客，支持后台编辑文章、相册、友链和页面内容，并提供 Obsidian 插件管理文章及一键分享。 | <https://aiovtue-blog.pages.dev/> | 维护中 |
 | [ym-blog](https://github.com/YiMing918/ym-blog) | 基于 Cloudflare Pages + D1 + R2 的自研动态博客：手机后台发文、图片视频直传、评论审核、自动备份 | <https://blog.ymblog.cc.cd> | 维护中 |
 | [Walnut Edge CMS](https://github.com/Meirgoo/walnut-edge-cms-community) | 基于 Cloudflare Workers + D1 + R2 的边缘原生开源 CMS（MIT）。支持文章、微内容、页面积木装配与三层自定义数据集，内置主题解耦契约、单实例无限多站点、动态多语言、内置全文搜索、两层边缘缓存与定时任务，可选 Cloudflare Zero Trust（CFA）零信任构建。 | <https://walnut.meirgoo.com> | 维护中 |
+| [arumi-blog](https://github.com/kshooto-cmyk/arumi-blog) | 用于创建和维护 Markdown 静态博客的开源智能体技能（MIT），提供通过 GitHub Actions 发布到 Cloudflare Workers 静态资源的模板，支持站内搜索、RSS 和定时发布。 | <https://arumi-blog-demo.arumi-contact.workers.dev/> | 维护中 |
 
 
 
@@ -177,6 +179,7 @@
 | [SaaSy Land](https://github.com/saasyland/saasyland.com) | 全栈 TanStack Start (React 19) SaaS 起步套件，即 saasyland.com 的网站源码，运行在 Cloudflare Workers 上，使用 D1 + KV + R2 + Analytics Engine，用 Cloudflare 的 cf CLI 管理。内置 Better Auth（邮箱密码、GitHub / Google 登录、两步验证、角色与管理后台）、Polar 支付（Merchant of Record）、Resend 邮件、Drizzle ORM、Fumadocs 文档、9 种语言、Playwright 端到端测试和 100% 测试覆盖率。网站代码为 MIT 协议（编辑内容与美术素材除外）；生成新项目的 CLI 为付费产品。 | <https://saasyland.com> | 维护中 |
 | [a7S Builder](https://github.com/A7s-AI/a7s-builder) | 基于 TanStack Start 与 Cloudflare 原生全家桶（Workers + Static Assets、D1、R2、Containers / `@cloudflare/sandbox`、Email Service、可选 Turnstile）的免费 MIT 开源全栈 AI 产品与 SaaS 脚手架，全程使用官方 `cf` CLI 与 `cloudflare.config.ts`（零 wrangler）。面向 Coding Agent（`start.md` 驱动）支持 10 个按需模块与 `$0` 免 Docker 本地预览，内置邮箱魔法链接 / 密码 / Google 登录、个人与团队账本隔离、Waffo Pancake / Dodo Payments / Stripe 三网关（订阅 / 积分包 / 买断）、对外 REST `/api/v1/media/*` 与 `/mcp` 端点、8 语 i18n，以及可选的隐私优先 A7s Analytics 行为分析集成。 | <https://builder.a7s.ai> | 维护中 |
 | [MCP Server Kit](https://github.com/debanhq/mcp-server-kit) | 用 TypeScript 构建远程 MCP 服务器的开源模板（MIT）：基于官方 MCP TypeScript SDK v2 与 Hono，Streamable HTTP（MCP 2026-07-28，兼容 2025-11-25 / 2025-06-18 客户端），OAuth 2.1 资源服务器（RFC 9728 元数据、JWT 签名与 audience 校验、按工具划分 scope），同一份代码部署到 Cloudflare Workers（示例数据存 KV）或 Node / Docker，CI 中运行官方 MCP 一致性测试。 |  | 维护中 |
+| [PayOnceKit / astro-offline-license-starter](https://github.com/LiuZhiXiong/astro-offline-license-starter) | 可部署到 Cloudflare Pages 的 Astro 5 离线 PWA 脚手架。MIT 开源版支持 IndexedDB 本地存储和离线许可证验证。基于 Pages Functions 的许可证签发、Creem 支付回调和设备管理需要付费版。 | <https://kit.xiaomidi.fun> | 维护中 |
 
 ## 短链
 
@@ -265,6 +268,7 @@
 | [mshare](https://github.com/minorcell/mshare) | 把本地 HTML 报告、交互原型或前端预览 10 秒变成带密码、默认 7 天自动过期的私有链接，完整运行在你自己的 Cloudflare 免费账号（Workers + R2 + KV）下。适合发给客户或团队点开即看、又不放心放公网的场景：支持全子资源拦截、默认防收录、独立管理域隔离、CLI、内置后台与 AI 3 分钟代部署，MIT 开源。 | <https://share.minorcell.dev/mshare/> | 维护中 |
 | [Clipboard Share](https://github.com/Kangchanghwan/only_ai_project) | MIT 开源的网页剪贴板，在手机和电脑之间分享文本、截图和文件，支持二维码或链接加入房间。使用 Vue 3、Socket.IO 和 Cloudflare R2。单文件默认上限 5 GB，按项目说明最多保留约 1 天。同一公网 IP 下的设备可能自动加入同一共享空间，请注意分享范围。 | <https://www.clipboardapp.org> | 维护中 |
 | [ClipSync](https://github.com/zlylong/clipsync) | 在 Linux、Windows 和 Android 之间同步剪贴板文本与图片并传输文件。内容端到端加密，由 Cloudflare Workers 和 Durable Objects 中转。 | | 维护中 |
+| [fusen](https://github.com/souvikinator/fusen) | 为编程助手生成的 HTML 报告和原型添加批注。可用自己账号下的 Cloudflare Workers 和 Durable Objects 托管页面与评论，收到链接的人无需注册即可评论。采用 MIT 许可证。 | <https://getfusen.dev> | 维护中 |
 
 
 
@@ -431,6 +435,12 @@
 | [legends-cloudflare](https://github.com/avalonreset/legends-cloudflare) | 用于管理 Cloudflare DNS 的开源命令行工具（MIT）。可导出记录快照、预览单条记录的改动，执行前校验变更计划，写入后重新读取记录核对结果。 | <https://cto-legends.com/modules/legends-cloudflare> | 维护中 |
 | [Audio Visualizer Online](https://github.com/soler-yang/webcodecs-audio-visualizer-starter) | 浏览器音频可视化工具包，支持波形分析和 SVG 导出。工具包和示例以 MIT 许可证开源。据提交者介绍，配套在线编辑器使用 Cloudflare Pages 和 R2。 | <https://audiovisualizeronline.com/> | 维护中 |
 | [sidecart](https://github.com/tao-clstr/sidecart) | 开源命令行工具（MIT），通过 Cloudflare Workers 为 Shopify 商店接入 Whop 结账。可配置支付回调、备份商店主题并回滚改动。 | | 维护中 |
+| [LocaFact SaaS Billing UI MCP](https://github.com/applecore2002-sketch/saas-billing-ui-mcp) | 连接 LocaFact 托管服务的开源 MCP 桥接器（MIT），可获取结账、催款和订阅变更等场景的 React 与 Tailwind 组件。10 个组件免费，完整 24 个组件需付费。作者称托管服务运行在 Cloudflare Workers 上，公开仓库不含服务端源码。 | <https://locafact.com/ui> | 维护中 |
+| [tunfetch](https://github.com/oxcl/tunfetch) | 为 Cloudflare Workers 提供类似 `fetch()` 的请求接口，支持 HTTP、HTTPS 和 SOCKS5 代理。使用 Rust 和 WebAssembly 实现（MIT）。代理请求仅支持 HTTP/1.1，访问 HTTPS 目标时的 CPU 用量可能超过免费额度。 | | 维护中 |
+| [Timebox](https://github.com/prataykarali/timebox) | 可自托管的 AI 计时与提醒工具（MIT）。通过 Cloudflare Workers 提供 MCP 和 OpenAPI 接口，使用 KV 保存计时状态，结合 Cron Triggers 和 Durable Objects 触发提醒。推送通知需另行配置。 | <https://prataykarali.github.io/timebox/> | 维护中 |
+| [VeriSwarm](https://github.com/noy23777/veriswarm) | 运行在 Cloudflare Workers 上的开源网页检查工具（MIT）。分阶段检查 HTTP 响应、页面内容和站点清单，校验 JSON 数据结构，并用哈希链记录检查过程。可选接入自有模型。 | <https://veriswarm.usesitemirror.com> | 维护中 |
+| [ShipPulse Studio](https://github.com/Darren-Ter/shippulse-audit-mcp) | 检查网站首字节时间、安全响应头、技术 SEO 和 `llms.txt`。命令行工具以 MIT 许可证开源，Cloudflare Workers 上的基础检查和远程 MCP 服务免费，扩展套件另收费。 | <https://shippulse-audit.tzyong990808.workers.dev> | 维护中 |
+| [EdgeMCP Inspector](https://github.com/Darren-Ter/edgemcp-inspector-cli) | 检查远程 MCP 服务的握手、工具清单、参数结构、响应头和延迟。命令行工具以 MIT 许可证开源，Cloudflare Workers 上的在线检查免费，部署模板另收费。 | <https://edgemcp-kit.tzyong990808.workers.dev> | 维护中 |
 
 ## 文章
 

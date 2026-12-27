@@ -27,7 +27,7 @@ No fake probes — every check is a real streaming model call, capturing the tru
 
 ### 🧠 Random Challenge Validation — Built to Catch Fake Relays
 
-Each check asks something a person would actually type — a short sorting question, a detail from a note, or a name they just chose — and the wording changes every time. The model has to answer with the one correct word. Canned replies and copies of the prompt fail.
+Each check asks something a person would actually type in English: a short sum, a weekday, or a common fact. The answer is not written in the question, and the wording changes every time. A natural reply that contains the correct word passes. Canned replies and copies of the prompt fail.
 
 ### 📈 History Timeline & Uptime Stats
 
@@ -72,8 +72,11 @@ One-click light/dark theme toggle, follows your system preference automatically.
 
 ```bash
 cp .env.example .env
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
+
+从当前源码构建时，改用 `docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build`。
 
 - Panel `http://localhost:3000`
 - Admin `http://localhost:3000/admin`

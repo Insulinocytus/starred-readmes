@@ -558,7 +558,7 @@ If the executables are unavailable, the local extractor is skipped. A configured
 
 ### Optional: MP4 Video Export (Render Service)
 
-The "Export Video" menu builds a self-contained [Hyperframes](https://www.npmjs.com/package/@hyperframes/producer) project entirely in the browser. Turning that into an MP4 needs Chromium + FFmpeg on Node 24, so it runs in an isolated `render-service` container rather than the app.
+Exporting a classroom as an MP4, or as a [Hyperframes](https://www.npmjs.com/package/@hyperframes/producer) project to render yourself, needs Chromium + FFmpeg on Node 24, so it runs in an isolated `render-service` container rather than the app.
 
 It's opt-in. Start it with the `video-export` compose profile:
 
@@ -566,7 +566,7 @@ It's opt-in. Start it with the `video-export` compose profile:
 docker compose --profile video-export up --build
 ```
 
-The app auto-detects the service via `RENDER_SERVICE_URL` (preset in `docker-compose.yml`) and enables one-click MP4 rendering. Without the profile — or when `RENDER_SERVICE_URL` is unset — export degrades to downloading the project ZIP for local CLI rendering. See [`render-service/README.md`](render-service/README.md) for standalone setup and tuning (`RENDER_MAX_CONCURRENCY`, etc.). When upgrading, upgrade the render-service together with the app or before it: render jobs are bound to their owner, and a mix of old and new versions fails closed.
+The app auto-detects the service via `RENDER_SERVICE_URL` (preset in `docker-compose.yml`) and then offers both in the export menu. Without the service the menu offers only the subtitles. See [`render-service/README.md`](render-service/README.md) for standalone setup and tuning (`RENDER_MAX_CONCURRENCY`, etc.). When upgrading, upgrade the render-service together with the app or before it: render jobs are bound to their owner, and the menu offers no video while the service is older than the app.
 
 ### Optional: MinerU (Advanced Document Parsing)
 
@@ -975,7 +975,7 @@ Optional config in `~/.openclaw/openclaw.json`:
 
 See [Exporting a classroom](packages/docs/content/docs/getting-started.mdx#export-a-classroom) for the options, the ZIP that classrooms over 400 MB are saved as, and opening an exported file on a phone.
 
-A classroom ZIP is imported by the server, in the background: once it is uploaded you can close the page. It may have up to 1 GB, and each audio, image or video file in it up to 200 MB. A ZIP is also a way to move a course between deployments: export it from one and import it on the other.
+A classroom ZIP is made and imported by the server, in the background: you can close the page meanwhile (when importing, once the file is uploaded). It may have up to 1 GB, and each audio, image or video file in it up to 200 MB. A ZIP is also a way to move a course between deployments: export it from one and import it on the other. `openmaic export <course-id>` makes the same file on the command line, and with `--format` the other exports.
 
 **Offline / intranet classrooms:** When you export a classroom (`.maic.zip`) or a Resource Pack, OpenMAIC inlines the external assets referenced by interactive scenes (KaTeX, Three.js incl. `three/addons`, Tailwind CDN, Google Fonts, images) into the exported HTML as `data:` URIs. The exported course then plays fully offline after import into an air-gapped/intranet instance — no public CDN is contacted at playback time. Assets that can't be fetched at export time (e.g. CORS-restricted image hosts) are reported and left as URLs. Classrooms exported *before* this feature still reference CDNs and must be re-exported to gain offline support.
 
@@ -1047,7 +1047,7 @@ OpenMAIC/
 │   │   ├── chat/               #     Multi-agent discussion (SSE streaming)
 │   │   ├── pbl/                #     Project-Based Learning endpoints
 │   │   ├── persistence/        #     Embedded persistence service (Runtime/Document Store HTTP contracts)
-│   │   └── ...                 #     generation-runs, materials, parse-pdf, transcription, etc.
+│   │   └── ...                 #     v1 (the Runtime), materials, parse-pdf, transcription, etc.
 │   ├── classroom/[id]/         #   Classroom playback page
 │   └── page.tsx                #   Home page (generation input)
 │

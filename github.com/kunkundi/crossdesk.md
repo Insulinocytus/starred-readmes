@@ -194,7 +194,7 @@ Choose **Add → Add by device ID** or **Add → Add by IP** to build a wall of 
   <img src="docs/images/desktop-deskhub-en.png" width="960" alt="DeskHub with six remote desktops and its management toolbar" />
 </p>
 
-Group control sends input to all connected devices; closing DeskHub disconnects all remote connections. See the [DeskHub user guide](docs/USER_GUIDE_EN.md#deskhub) for exact scopes and controls.
+Group control sends input to all connected devices. Closing DeskHub keeps separate remote control windows connected and disconnects devices viewed only in DeskHub. See the [DeskHub user guide](docs/USER_GUIDE_EN.md#deskhub) for details.
 
 <a id="dual-pane-file-transfers"></a>
 
