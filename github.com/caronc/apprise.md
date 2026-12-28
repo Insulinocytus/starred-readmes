@@ -181,6 +181,7 @@ The table below identifies the services this tool supports and some example serv
 | [PagerDuty](https://appriseit.com/services/pagerduty/) | pagerduty:// | (TCP) 443 | pagerduty://IntegrationKey@ApiKey<br/>pagerduty://IntegrationKey@ApiKey/Source/Component
 | [PagerTree](https://appriseit.com/services/pagertree/) | pagertree:// | (TCP) 443 | pagertree://integration_id
 | [ParsePlatform](https://appriseit.com/services/parseplatform/) | parsep:// or parseps:// | (TCP) 80 or 443 | parsep://AppID:MasterKey@Hostname<br/>parseps://AppID:MasterKey@Hostname
+| [pingaling](https://appriseit.com/services/pingaling/) | pingaling://   | (TCP) 443   | pingaling://hostname/token<br />pingaling://hostname:port/token
 | [Pingram](https://appriseit.com/services/pingram/) | pingram://  | (TCP) 443   | pingram://ApiKey/Target<br />pingram://ApiKey/Target1/Target2/TargetN<br />pingram://MessageType@ApiKey/Target
 | [Pinglet](https://appriseit.com/services/pinglet/) | pinglet:// or pinglets:// | (TCP) 80 or 443 | pinglets://apikey@hostname/namespace/topic<br/>pinglets://apikey@hostname:port/namespace/topic
 | [Postmark](https://appriseit.com/services/postmark/) | postmark://  | (TCP) 443   | postmark://APIToken:FromEmail/<br />postmark://APIToken:FromEmail/ToEmail<br />postmark://APIToken:FromEmail/ToEmail1/ToEmail2/ToEmailN/
@@ -221,6 +222,7 @@ The table below identifies the services this tool supports and some example serv
 | [Stackfield](https://appriseit.com/services/stackfield/) | stackfield://  | (TCP) 443   | stackfield://WebhookToken
 | [Stoat (Formerly Revolt)](https://appriseit.com/services/revolt/) | stoat:// or stoats:// or revolt:// or revolts:// | (TCP) 80 or 443   |  stoat://bottoken/ChannelID<br />stoat://bottoken/ChannelID1/ChannelID2/ChannelIDN<br />stoats://hostname/bottoken/ChannelID |
 | [Streamlabs](https://appriseit.com/services/streamlabs/) | strmlabs:// | (TCP) 443 | strmlabs://AccessToken/<br/>strmlabs://AccessToken/?name=name&identifier=identifier&amount=0&currency=USD
+| [SupaBird](https://appriseit.com/services/supabird/) | supabird:// | (TCP) 443 | supabird://ApiKey<br />supabird://ApiKey/SocialSet<br />supabird://ApiKey/SocialSet1/SocialSet2<br />supabird://ApiKey?networks=x,linkedin<br />supabird://ApiKey?schedule=next_slot
 | [Synology Chat](https://appriseit.com/services/synology_chat/) | synology:// or synologys:// |  (TCP) 80 or 443 | synology://hostname/token<br />synology://hostname:port/token
 | [Syslog](https://appriseit.com/services/syslog/) | syslog://  | n/a | syslog://<br />syslog://Facility
 | [Taskade](https://appriseit.com/services/taskade/) | taskade:// | (TCP) 443 | taskade://AccessToken/ProjectID<br/>taskade://AccessToken/ProjectID1/ProjectID2/ProjectIDN
