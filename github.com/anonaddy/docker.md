@@ -44,6 +44,7 @@ ___
   * [Background jobs](#background-jobs)
   * [Override Postfix main configuration](#override-postfix-main-configuration)
   * [Spamhaus DQS configuration](#spamhaus-dqs-configuration)
+  * [Rspamd filtering modes](#rspamd-filtering-modes)
 * [Contributing](#contributing)
 * [License](#license)
 
@@ -193,8 +194,9 @@ linux/arm64
 ### RSPAMD
 
 * `RSPAMD_ENABLE`: Enable Rspamd service. (default `false`)
-* `RSPAMD_WEB_PASSWORD`: Rspamd web password (default `null`)
-* `RSPAMD_SECURE_IP`: Bypass password for IPs in this CIDR. `0.0.0.0/0` to disable password (default `127.0.0.1/32`)
+* `RSPAMD_MODE`: [Spam filtering policy](#rspamd-filtering-modes) (default `enforce`)
+* `RSPAMD_WEB_PASSWORD`: Controller password. Setting it makes the controller listen on all container interfaces. An empty value or the legacy value `null` keeps it on container loopback (default).
+* `RSPAMD_SECURE_IP`: When a controller password is configured, allow passwordless access from this trusted CIDR (default `127.0.0.1/32`).
 * `RSPAMD_NO_LOCAL_ADDRS`: Disable Rspamd local networks (default `false`)
 * `RSPAMD_SMTPD_MILTERS`: A list of Milter (space or comma as separated) applications for new mail that arrives (default `inet:127.0.0.1:11332`)
 * `RSPAMD_GREYLIST_ENABLE`: Whether to enable greylisting in rspamd (default `true`)
@@ -222,15 +224,28 @@ linux/arm64
 * `/data`: Contains storage
 
 > [!WARNING]
-> Note that the volume should be owned by the user/group with the specified
-> `PUID` and `PGID`. If you don't give the volume correct permissions, the
-> container may not start.
+> Startup takes root ownership of `/data`, `/data/dkim` and `/data/postfix`,
+> including on bind mounts. Use a dedicated volume. The application owns
+> `/data/storage`, `/data/config` and `/data/.gnupg` using `PUID` and `PGID`.
+>
+> Overrides at `/data/.env` and `/data/postfix-main.alt.cf` must be root-owned
+> regular files without group or other write access. Symlinks are rejected.
 
 ## Ports
 
 * `8000`: HTTP port (addy.io)
 * `11334`: HTTP port (rspamd web dashboard)
 * `25`: SMTP port (postfix)
+
+> [!IMPORTANT]
+> On port 25, Postfix strips incoming addy.io DMARC, authentication results,
+> spam and quarantine headers before passing mail to the configured milter.
+> This also applies to headers supplied by an upstream relay. The application
+> submits forwarded mail on `127.0.0.1:10025` to preserve its own headers.
+>
+> If you set `MAIL_PORT` in `/data/.env` for local submission, use `10025`.
+> If you override `MAIL_HOST` for an external relay, set `MAIL_PORT` to that
+> relay's port. Reserve loopback port 10025 if you use host networking.
 
 ## Usage
 
@@ -306,7 +321,8 @@ Keys will be stored in `/data/.gnupg` folder.
 ### Define additional env vars
 
 You can define additional environment variables that will be used by the app
-by creating a file named `.env` in `/data`.
+by creating a root-owned file named `.env` in `/data`. See the
+[volume permissions](#volumes).
 
 ### Background jobs
 
@@ -332,8 +348,8 @@ retried with `anonaddy queue:retry <id>`.
 
 In some cases you may want to override the default Postfix main configuration
 to fit your infrastructure. To do so, you can create a file named
-`postfix-main.alt.cf` in `/data` and it will be used instead of the generated
-configuration. **Use at your own risk**.
+`postfix-main.alt.cf` in `/data` with the [volume permissions](#volumes) above.
+This replaces the generated configuration. **Use at your own risk**.
 
 > [!WARNING]
 > Container has to be restarted to propagate changes
@@ -352,6 +368,27 @@ from=<sender@example.com> to=<recipient@example.com> proto=ESMTP helo=<icinga2.i
 To fix this issue, you can register a DQS key [here](https://www.spamhaustech.com/dqs/)
 and complete the registration procedure. After you register an account, you can find the DQS key in the "Access" section of
 [this page](https://portal.spamhaustech.com/dqs/).
+
+### Rspamd filtering modes
+
+Set `RSPAMD_ENABLE=true` to enable Rspamd. Choose how it handles suspicious
+mail with `RSPAMD_MODE`.
+
+* `enforce` (default) applies spam and DMARC actions, including automatic
+  quarantine at a score of 15. Only this mode uses `RSPAMD_GREYLIST_ENABLE`.
+* `tag` flags suspected spam for forwarding. At the `add_header` threshold
+  (6 by default), Rspamd adds `X-AnonAddy-Spam: Yes`. To make the flag visible
+  in your inbox, choose a banner or subject prefix in addy.io under
+  **Settings > General > Spam / DMARC Warning**.
+* `observe` records scores without adding a spam flag.
+
+Both `tag` and `observe` disable greylisting, score-based rejection and
+automatic quarantine. DMARC failures can still trigger a warning, but the
+sender's DMARC policy no longer forces rejection or spam marking.
+
+All modes retain DKIM and ARC signing and the DMARC check required for alias
+replies and sending. Explicit sender blocks, user rules and Postfix restrictions
+still apply. An unsupported mode stops startup when Rspamd is enabled.
 
 ## Contributing
 

@@ -44,6 +44,8 @@
 
 Found FunASR useful? [Star the project](https://github.com/modelscope/FunASR) so more builders can find it.
 
+**One voice per channel?** [Listen to the left and right channels](https://funaudiollm-sensevoice-web.static.hf.space/?demo=stereo) or [export time-ordered SRT with L/R labels](./docs/cli.md#stereo-calls).
+
 **[Create SRT subtitles offline on Windows 10/11 x64](https://www.funasr.com/en/deploy/llama-cpp.html#windows-subtitles)** · Verify the ZIP, extract it and open `FunASR.exe`. Drop in a WAV, MP3 or FLAC. The app includes SenseVoiceSmall and runs on CPU without Python.
 
 ### Native Transformers
@@ -143,7 +145,7 @@ results = model.generate(["audio1.wav", "audio2.wav"], language="auto")
 >
 > **Use with AI agents:** [Dictate to Ollama in Open WebUI](./docs/agent_integration.md#open-webui) · [MCP Server](examples/mcp_server/) for Claude/Cursor · [Search a recording with LangChain](./docs/agent_integration.md#langchain) · [OpenAI API](examples/openai_api/) for Dify/AutoGen
 >
-> **Use with voice agents:** [OpenClaw voice notes](./docs/agent_integration.md#openclaw) · [OpenClaw realtime plugin](integrations/openclaw/#compatibility) (experimental, tested on a released Gateway with a local server) · [Hugging Face speech-to-speech with SenseVoice](./docs/community_projects.md#speech-to-speech) (merged source checkout; not in v1.0.0)
+> **Use with voice agents:** [OpenClaw voice notes](./docs/agent_integration.md#openclaw) · [Hermes Agent voice notes](./docs/agent_integration.md#hermes-agent) · [OpenClaw realtime plugin](integrations/openclaw/#compatibility) (experimental, tested on a released Gateway with a local server) · [Hugging Face speech-to-speech with SenseVoice](./docs/community_projects.md#speech-to-speech) (merged source checkout; not in v1.0.0)
 
 ### Why FunASR?
 
@@ -284,6 +286,8 @@ funasr *.wav --output-format srt --output-dir ./output
 
 [Subtitle a two-person interview](docs/cli.md#speakers-and-hotwords) with `funasr interview.wav --speakers 2 -f srt -o ./subs`. If `--speakers` is missing from the help, follow the source installation steps in the guide.
 
+From current source, [export WebVTT for a browser player](docs/cli.md#vtt) or [download SRT and WebVTT over HTTP](examples/openai_api/README.md#http-subtitles).
+
 Available models: `sensevoice` (default), `paraformer`, `paraformer-en`, `fun-asr-nano`, [`fun-asr-mlt-nano` for 31 languages](docs/cli.md#multilingual-transcription-on-cpu)
 
 ---
@@ -372,7 +376,7 @@ inference on physical Blackwell hardware.
 
 **Prebuilt binaries:** [Releases](https://github.com/modelscope/FunASR/releases) · [v0.2.6](https://github.com/modelscope/FunASR/releases/tag/runtime-llamacpp-v0.2.6) · [Linux Vulkan tarball](https://github.com/modelscope/FunASR/releases/download/runtime-llamacpp-v0.2.6/funasr-llamacpp-linux-x64-vulkan.tar.gz) · [Windows Vulkan zip](https://github.com/modelscope/FunASR/releases/download/runtime-llamacpp-v0.2.6/funasr-llamacpp-windows-x64-vulkan.zip) · [Windows CUDA zip](https://github.com/modelscope/FunASR/releases/download/runtime-llamacpp-v0.2.6/funasr-llamacpp-windows-x64-cuda.zip) · [Windows Blackwell CUDA zip](https://github.com/modelscope/FunASR/releases/download/runtime-llamacpp-v0.2.6/funasr-llamacpp-windows-x64-cuda-blackwell.zip) · **Download & quickstart:** [funasr.com/deploy/llama-cpp](https://www.funasr.com/en/deploy/llama-cpp.html) · **GGUF models:** [Hugging Face](https://huggingface.co/FunAudioLLM) · **Docs & benchmarks:** [runtime/llama.cpp/](./runtime/llama.cpp/)
 
-[OpenAI API example →](./examples/openai_api/) · [Gradio demo →](./examples/openai_api/GRADIO.md) · [Client recipes →](./examples/openai_api/CLIENTS.md) · [JavaScript/TypeScript recipes →](./examples/openai_api/JAVASCRIPT.md) · [Kubernetes template →](./examples/openai_api/kubernetes/) · [n8n form and workflow recipes →](./examples/openai_api/WORKFLOWS.md) · [Postman collection →](./examples/openai_api/POSTMAN.md) · [OpenAPI spec →](./examples/openai_api/OPENAPI.md) · [Security guide →](./examples/openai_api/SECURITY.md) · [Deployment matrix →](./docs/deployment_matrix.md) · [Deployment docs →](./runtime/readme.md) · [Agent integration →](https://www.funasr.com/en/docs/agent-integration.html)
+[OpenAI API example →](./examples/openai_api/) · [Gradio demo →](./examples/openai_api/GRADIO.md) · [Client recipes →](./examples/openai_api/CLIENTS.md) · [JavaScript/TypeScript recipes →](./examples/openai_api/JAVASCRIPT.md) · [Vercel AI SDK](./examples/openai_api/JAVASCRIPT.md#vercel-ai-sdk) · [Kubernetes template →](./examples/openai_api/kubernetes/) · [n8n form and workflow recipes →](./examples/openai_api/WORKFLOWS.md) · [Postman collection →](./examples/openai_api/POSTMAN.md) · [OpenAPI spec →](./examples/openai_api/OPENAPI.md) · [Security guide →](./examples/openai_api/SECURITY.md) · [Deployment matrix →](./docs/deployment_matrix.md) · [Deployment docs →](./runtime/readme.md) · [Agent integration →](https://www.funasr.com/en/docs/agent-integration.html)
 
 ---
 

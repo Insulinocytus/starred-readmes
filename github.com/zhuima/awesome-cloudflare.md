@@ -135,6 +135,8 @@
 | [Ownsend](https://github.com/ownsend-dev/ownsend) | 自托管的事务邮件服务，基于 Cloudflare Email Service，发信 API 兼容 Resend：每个应用独立的 API Key、完整的发信日志、Webhook、模板、收信路由规则，以及根据退信自动维护的抑制名单。单个 Worker 加 D1、KV、R2 和 Queues，全部运行在你自己的 Cloudflare 账号里，MIT 开源。 | <https://ownsend.dev> | 维护中 |
 | [unit-mail](https://github.com/unitwakes/unit-mail) | 只收信的个人邮箱：一个 Cloudflare Email Worker 把发到你域名的邮件存进 KV（30 天），附带零依赖 MIME 解析（自动提取验证码和链接）、远程 MCP 服务器（list/read/wait_for_message，适合 AI 智能体等验证邮件）、stdlib Python 命令行读取工具和一键部署按钮。MIT。 | | 维护中 |
 | [FlareMail（arctan303）](https://github.com/arctan303/FlareMail) | 基于 Cloudflare Workers 的自托管域名邮箱（MIT），通过 Email Routing 收信，使用 D1 和 KV，R2 对象存储可选。支持多域名别名、命令行和 MCP 接口。可通过 Resend 或 Cloudflare Email Sending 发信，费用取决于所选服务。 | <https://flaremail.arcinks.com/> | 维护中 |
+| [BurnerMail](https://github.com/anxkhn/burnermail) | 基于 Cloudflare Workers 和 Email Routing 的自托管临时邮箱。使用 D1 保存邮件、R2 存储附件，可转发至已验证的 Gmail 地址。请勿用公开演示接收真实验证码。 | <https://labs.anaskhan.me/burnermail/> | 维护中 |
+| [Cloudmail (ferdousbhai)](https://github.com/ferdousbhai/cloudmail) | 基于 Cloudflare Workers、D1、R2 和 Durable Objects 的自托管域名邮箱（MIT），支持收取域名下任意地址的邮件和筛选发件人。通过 Cloudflare Email Sending 向未验证地址发信需 Workers 付费套餐。 | <https://ferdousbhai.com/cloudmail> | 维护中 |
 
 
 ## 博客
@@ -174,7 +176,7 @@
 | [TANSHIP Template](https://tanship.app) | 面向 Cloudflare Workers 的付费 TanStack Start SaaS 模板，集成 Better Auth、Creem/Stripe/PayPal、Drizzle/D1、Resend、Workers AI 和中英文路由；一次付费、永久许可。 | <https://tanship.app> | 维护中 |
 | [telegram-stars-bot-boilerplate](https://github.com/kraiwen23/telegram-stars-bot-boilerplate) | 基于 Cloudflare Workers + D1 的 Telegram Stars (XTR) 收款机器人模板：一个文件、零依赖，/buy 发票、pre_checkout 校验、幂等的订阅入账、/refund 退款，免费套餐即可运行。MIT。 | <https://t.me/crypto_price_alerts_777_bot> | 维护中 |
 | [EdgePay](https://github.com/buiphucminhtam/edgepay-cloudflare-paypal) | 基于 Cloudflare Workers + Hono + D1 + PayPal Business Orders API v2 的轻量级 USD 收款 SaaS 脚手架，无需 Stripe 即可面向全球收款。仓库免费开源 PayPal 兼容 CSP 安全头辅助代码与服务端 Capture 校验清单，完整模板一次付费 $19。 | <https://edgepay.feedmycode.com> | 维护中 |
-| [Sextant](https://github.com/AllureCurtain/sextant) | Cloudflare 原生开源 SaaS 模板（MIT）：TanStack Start + Hono + Better Auth + Stripe，独立 Astro 内容站做 SEO/GEO（sitemap/llms.txt/Pagefind），D1 或 PostgreSQL + Drizzle，R2/KV/Queues/Cron，可选 PostHog、Ghost、Chatwoot，CLI 一键创建独立项目。 | <https://sextant.785777.xyz> | 维护中 |
+| [Sextant](https://github.com/AllureCurtain/sextant) | Cloudflare 原生开源 SaaS 模板（MIT）：TanStack Start + Hono + Better Auth + Stripe，独立 Astro 内容站做 SEO/GEO（sitemap/llms.txt/Pagefind），D1 或 PostgreSQL + Drizzle，R2/KV/Queues/Cron，可选 PostHog、Ghost、Chatwoot，CLI 一键创建独立项目。 | <https://sextant.ofyao.com/> | 维护中 |
 | [DeepSpace](https://github.com/deepdotspace/deepspace) | 基于 Cloudflare Workers + Durable Objects 的实时协作应用 SDK：认证与角色、实时数据同步、消息、文件存储、支付，一条命令部署到 app.space。 | <https://deep.space> | 维护中 |
 | [SaaSy Land](https://github.com/saasyland/saasyland.com) | 全栈 TanStack Start (React 19) SaaS 起步套件，即 saasyland.com 的网站源码，运行在 Cloudflare Workers 上，使用 D1 + KV + R2 + Analytics Engine，用 Cloudflare 的 cf CLI 管理。内置 Better Auth（邮箱密码、GitHub / Google 登录、两步验证、角色与管理后台）、Polar 支付（Merchant of Record）、Resend 邮件、Drizzle ORM、Fumadocs 文档、9 种语言、Playwright 端到端测试和 100% 测试覆盖率。网站代码为 MIT 协议（编辑内容与美术素材除外）；生成新项目的 CLI 为付费产品。 | <https://saasyland.com> | 维护中 |
 | [a7S Builder](https://github.com/A7s-AI/a7s-builder) | 基于 TanStack Start 与 Cloudflare 原生全家桶（Workers + Static Assets、D1、R2、Containers / `@cloudflare/sandbox`、Email Service、可选 Turnstile）的免费 MIT 开源全栈 AI 产品与 SaaS 脚手架，全程使用官方 `cf` CLI 与 `cloudflare.config.ts`（零 wrangler）。面向 Coding Agent（`start.md` 驱动）支持 10 个按需模块与 `$0` 免 Docker 本地预览，内置邮箱魔法链接 / 密码 / Google 登录、个人与团队账本隔离、Waffo Pancake / Dodo Payments / Stripe 三网关（订阅 / 积分包 / 买断）、对外 REST `/api/v1/media/*` 与 `/mcp` 端点、8 语 i18n，以及可选的隐私优先 A7s Analytics 行为分析集成。 | <https://builder.a7s.ai> | 维护中 |
@@ -198,6 +200,7 @@
 | [short](https://github.com/molikai-work/short)                                          | 基于 x-dr/short 的项目修改，新增了可以设置短链密码和管理短链、使用 Turnstile 人机验证、黑名单域名管理、跳转页面配置、多域名配置使用。                                                                                                                                                                            | [Demo 地址](https://c1n.top/)                                    | 维护中         |
 | [CFWorkerUrls](https://github.com/PIKACHUIM/CFWorkerUrls)                               | 一个基于CF Worker的短链接跳转服务，支持Lucky STUN自动化 。                                                                                                                                                                                                                                                       | <https://1web.us.kg/>                                            | 维护中         |
 | [Linkrovia](https://github.com/enjoydarts/linkrovia) | 基于 Cloudflare Workers 和 D1 的自托管短链服务，支持按设备、国家或语言设置跳转规则并统计点击量。 | <https://linkrovia.com> | 维护中 |
+| [minrl](https://github.com/anxkhn/minrl) | 部署在 Cloudflare Workers 和 KV 上的开源短链服务（GPL-3.0），支持自定义短网址路径、生成二维码和管理链接。 | <https://labs.anaskhan.me/minrl/> | 维护中 |
 
 
 
@@ -315,6 +318,7 @@
 | [edge-pulse](https://github.com/ridloabelian/edge-pulse) | 基于纯 Web Standard API 构建的零运行时依赖、100% 免费套餐多边缘服务器与 HTTP 可用性监控系统。同一份代码可部署到 Cloudflare Workers + D1（以及 Vercel/Netlify/Deno + Turso 或 Node 22），内置 365 天聚合统计、事件时间线、SVG 状态徽章与 Webhook 告警。MIT 开源。 | | 维护中 |
 | [lastping](https://github.com/unitwakes/lastping) | 定时任务的“死人开关”（心跳监控，类似 healthchecks.io 的轻量版）：任务定期 ping 一个 URL，超时未 ping 就通过 Slack/Discord/ntfy webhook 告警，恢复时再通知。Worker + D1 + Cron 触发器，首次 ping 自动创建检查项，带状态页、徽章和 JSON，一键部署。 | <https://ping.unitwakes.dev/> | 维护中 |
 | [Loglane](https://github.com/coreplanelabs/loglane) | 部署在自己 Cloudflare 账号上的可观测性平台（Workers + R2 + Analytics Engine）：通过 OpenTelemetry 接收日志、链路追踪和指标，支持告警、仪表盘、错误追踪和 MCP 服务器。开源，采用 MIT 许可证。 | <https://loglane.dev> | 维护中 |
+| [Uptime](https://github.com/just-every/run-uptime) | 在自己的 Cloudflare 账户中用 Workers 定时检查网站和 API。可分别设置连续失败多少次判定故障、连续成功多少次判定恢复。MIT 许可。 | [在本地运行](https://justevery.com/uptime/#keep-h) | 维护中 |
 
 ## 开发者工具
 
@@ -441,6 +445,14 @@
 | [VeriSwarm](https://github.com/noy23777/veriswarm) | 运行在 Cloudflare Workers 上的开源网页检查工具（MIT）。分阶段检查 HTTP 响应、页面内容和站点清单，校验 JSON 数据结构，并用哈希链记录检查过程。可选接入自有模型。 | <https://veriswarm.usesitemirror.com> | 维护中 |
 | [ShipPulse Studio](https://github.com/Darren-Ter/shippulse-audit-mcp) | 检查网站首字节时间、安全响应头、技术 SEO 和 `llms.txt`。命令行工具以 MIT 许可证开源，Cloudflare Workers 上的基础检查和远程 MCP 服务免费，扩展套件另收费。 | <https://shippulse-audit.tzyong990808.workers.dev> | 维护中 |
 | [EdgeMCP Inspector](https://github.com/Darren-Ter/edgemcp-inspector-cli) | 检查远程 MCP 服务的握手、工具清单、参数结构、响应头和延迟。命令行工具以 MIT 许可证开源，Cloudflare Workers 上的在线检查免费，部署模板另收费。 | <https://edgemcp-kit.tzyong990808.workers.dev> | 维护中 |
+| [cf-pages-agentic-markdown](https://github.com/nexuslinkproductions/cf-pages-agentic-markdown) | 零依赖 Cloudflare Pages Functions 中间件与静态生成套件（MIT）。支持 `Accept: text/markdown` 内容协商、`X-Markdown-Tokens`、`/llms.txt`、`/llms-full.txt` 与 RFC 9727 `/.well-known/api-catalog` 发现，并防止 SPA 回退误将 HTML 当作 Markdown 返回。 | [示例代码](https://github.com/nexuslinkproductions/cf-pages-agentic-markdown/tree/main/examples) | 维护中 |
+| [Herdlake](https://github.com/herdlake/herdlake) | 将 Cloudflare D1、使用 SQLite 的 Durable Objects 和 Turso 的变更同步到 DuckLake，支持跨库 SQL 查询。Rust 引擎采用 AGPL-3.0 许可证，自托管需单独部署并配置 PostgreSQL，另有托管版。 | <https://herdlake.com/d1-analytics> | 维护中 |
+| [miuAgent](https://github.com/tianshanghong/miuagent) | 在浏览器中运行 DeepSeek Harness 的开源工作台（MIT），提供 OPFS 本地存储、兼容 Bash 的终端、离线 Python 沙盒和 PDF 预览。网关可部署到 Cloudflare Workers，调用模型需要联网。 | <https://miuagent.com> | 维护中 |
+| [Cloudflare Edge Shield](https://github.com/pluginmd/cloudflare-edge-shield) | 用于 Cloudflare Workers 的开源反爬虫组件（MIT）。结合已验证的机器人信息、Durable Objects 请求计数和 Turnstile 验证，按规则放行或限制自动化流量。 | [集成文档](https://github.com/pluginmd/cloudflare-edge-shield/blob/main/docs/INTEGRATION.md) | 维护中 |
+| [cf-workers-d1-preflight](https://github.com/arnabm14/production-guardrails-cli/tree/main/tools/cf-workers-d1-preflight) | 用于 Cloudflare Workers、Pages Functions 和 D1 的离线命令行检查工具（MIT）。部署前提示 SQL 查询可能超限、缺少 `nodejs_compat` 或 Wrangler 配置中疑似硬编码密钥等问题。 | | 维护中 |
+| [edgepolar-webhooks](https://github.com/Matteo-Manzoni/edgepolar-webhooks) | 面向 Cloudflare Workers 的零依赖 Polar.sh Standard Webhooks 校验库（MIT），基于 Web Crypto，并用 D1 账本对重试投递做原子去重。 | | 维护中 |
+| [AgentRoute](https://github.com/adityawirawan002/agentroute) | 基于 Cloudflare Workers 的开源 API 和 MCP 服务（MIT），提供 EVM 和 Solana 兑换报价、跨链路由及未签名交易。交易由用户签署，执行时可能产生路由费或推荐费。 | | 维护中 |
+| [cloudflare-workers-pseo-kv-starter](https://github.com/buibuibui9527/cloudflare-workers-pseo-kv-starter) | Cloudflare Workers 的 KV 写入节流示例（MIT）。通过 Cache API 设置默认 6 小时的缓存标记，减少重复写入。上游数据异常时可回退到 KV 中最近一次保存的有效数据。缓存标记仅在当前数据中心生效。 | | 维护中 |
 
 ## 文章
 
@@ -587,6 +599,8 @@
 | [声屿（Shengyu）](https://github.com/HuaBofeng/neteasemusic-cloudflare) | 基于 Cloudflare Workers 和静态资源托管的非官方网易云音乐网页客户端，支持搜索和歌单管理。默认使用第三方 API。 | <https://music.blueni.dpdns.org/> | 维护中 |
 | [FlareTune](https://github.com/arctan303/FlareTune) | 部署在 Cloudflare Workers 上的私人音乐服务器。D1 管理曲库索引，私有 R2 存储音频和封面。 | <https://flaretune.arcinks.com/> | 维护中 |
 | [Brave Sync Server](https://github.com/zlylong/brave-sync-server) | 基于 Cloudflare Workers 的自托管 Brave 浏览器同步服务，每条同步链使用独立的 SQLite Durable Object。 | | 维护中 |
+| [BetterRewards](https://github.com/betterrewards/betterrewards) | 面向 SaaS 和移动应用的开源联盟推广管理系统（MIT）。根据已核实的付款记录计算推广费用，支持通过 PayPal 或 Wise 付款，也可导出 CSV 供人工处理。在 Cloudflare 自部署需 Workers 付费套餐和 PostgreSQL，另有付费托管版。 | <https://betterrewards.network> | 维护中 |
+| [social0-cf](https://github.com/indiefleet/social0-cf) | 单用户社交媒体定时发布工具（AGPL-3.0），使用 Cloudflare Workers、D1、R2 和 Durable Objects。支持 Bluesky、X、LinkedIn、Threads、Instagram、Facebook 主页和 TikTok。启用 R2 需绑定支付卡，通过 X API 发帖另收费。 | [自托管文档](https://docs.social0.app/docs/self-host) | 维护中 |
 
 ## 教程
 

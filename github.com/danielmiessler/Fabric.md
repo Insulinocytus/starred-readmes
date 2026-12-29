@@ -83,6 +83,12 @@ Below are the **new features and capabilities** we've added (newest first):
 
 ### Recent Major Features
 
+- [v1.4.695](https://github.com/danielmiessler/fabric/releases/tag/v1.4.695) (Dec 28, 2026) — **Faster CI and Release Builds**: Release builds can now reuse their dedicated Go build cache, introduced in [v1.4.660](https://github.com/danielmiessler/fabric/releases/tag/v1.4.660), even after dependency updates. CI also runs race detection tests ([v1.4.670](https://github.com/danielmiessler/fabric/releases/tag/v1.4.670)) and Nix formatting checks ([v1.4.654](https://github.com/danielmiessler/fabric/releases/tag/v1.4.654)) in parallel with the main Go tests, can refresh its test caches every four hours from `main` ([v1.4.690](https://github.com/danielmiessler/fabric/releases/tag/v1.4.690)), and has fixes for order-dependent tests and wider race detection coverage ([v1.4.692](https://github.com/danielmiessler/fabric/releases/tag/v1.4.692)).
+- [v1.4.693](https://github.com/danielmiessler/fabric/releases/tag/v1.4.693) (Dec 28, 2026) — **More Efficient Streaming**: Fabric accumulates streamed replies without repeatedly copying the text received so far, reducing memory allocations for long responses while keeping terminal output and saved sessions unchanged.
+- [v1.4.689](https://github.com/danielmiessler/fabric/releases/tag/v1.4.689) (Dec 28, 2026) — **YouTube Playlist and Transcript Options**: Adds `--playlist-skip-errors`, which continues through a YouTube playlist when some videos fail and lists the failed videos on stderr, along with Suprsonic as a third opt-in transcript source ([v1.4.677](https://github.com/danielmiessler/fabric/releases/tag/v1.4.677)).
+- [v1.4.687](https://github.com/danielmiessler/fabric/releases/tag/v1.4.687) (Dec 28, 2026) — **HaryAI, Wafer, and OakLM Providers**: Adds OakLM as an OpenAI-compatible provider, following HaryAI and Wafer in [v1.4.675](https://github.com/danielmiessler/fabric/releases/tag/v1.4.675). See [Supported AI Providers](#supported-ai-providers).
+- [v1.4.683](https://github.com/danielmiessler/fabric/releases/tag/v1.4.683) (Dec 28, 2026) — **Terminal UI**: Adds `fabric --tui`, an interactive terminal UI for picking a pattern and a model, entering input, and watching the reply stream. See [Terminal UI](#terminal-ui).
+- [v1.4.679](https://github.com/danielmiessler/fabric/releases/tag/v1.4.679) (Dec 28, 2026) — **SerpApi Web Search**: Adds `--serpapi_search`, bringing Fabric to 13 standalone web search flags. See [Optional web search](#optional-web-search).
 - [v1.4.668](https://github.com/danielmiessler/fabric/releases/tag/v1.4.668) (Dec 26, 2026) — **Many More AI Providers**: Since April, the README's provider list has grown by 71 providers, including Claude Code through the local CLI ([v1.4.481](https://github.com/danielmiessler/fabric/releases/tag/v1.4.481)), llama.cpp ([v1.4.496](https://github.com/danielmiessler/fabric/releases/tag/v1.4.496)), local Apple Foundation Models ([v1.4.497](https://github.com/danielmiessler/fabric/releases/tag/v1.4.497)), OpenCode Zen and Go ([v1.4.504](https://github.com/danielmiessler/fabric/releases/tag/v1.4.504)), OVHcloud, DropRouter, Ainestra Cloud, Voight, and dozens of OpenAI-compatible providers and routers contributed by the community. See [Supported AI Providers](#supported-ai-providers).
 - [v1.4.651](https://github.com/danielmiessler/fabric/releases/tag/v1.4.651) (Dec 26, 2026) — **Smarter `--thinking=off`**: Fabric now discovers how each model turns reasoning off, using the OpenRouter model list and the public OpenAI model pages, instead of relying on a list of model names, so new models work without a Fabric release.
 - [v1.4.633](https://github.com/danielmiessler/fabric/releases/tag/v1.4.633) (Dec 24, 2026) — **Exa and Olostep Web Search**: Adds `--exa_search` and `--olostep_search`. Fabric now ships 12 standalone web search flags, including Serply, Firecrawl, Keenable (no API key required), Sofya, SearchApi, Parallel, SpecStream, Context.dev, TinyFish, and Perplexity, all documented in one [Optional web search](#optional-web-search) reference.
@@ -431,6 +437,7 @@ Fabric supports a wide range of AI providers:
 - Nodecode
 - NotHoly
 - Novita AI
+- OakLM
 - Obscurify AI
 - OpenCode Go
 - OpenCode Zen
@@ -793,6 +800,7 @@ Application Options:
   -y, --youtube=                    YouTube video or play list "URL" to grab transcript, comments from it and
                                     send to chat or print it put to the console and store it in the output file
       --playlist                    Prefer playlist over video if both ids are present in the URL
+      --playlist-skip-errors        Skip failed videos in a YouTube playlist and report them on stderr
       --transcript                  Grab transcript from YouTube video and send to chat (it is used per
                                     default).
       --transcript-with-timestamps  Grab transcript from YouTube video with timestamps and send to chat
@@ -832,6 +840,7 @@ Application Options:
       --dry-run                     Show what would be sent to the model without actually sending it
       --serve                       Serve the Fabric Rest API
       --serveOllama                 Serve the Fabric Rest API with ollama endpoints
+      --tui                         Open the interactive terminal UI
       --address=                    The address to bind the REST API (default: :8080)
       --api-key=                    API key used to secure server routes
       --cors-origins=               Browser origins that can call the server (repeatable; * for all)
@@ -929,6 +938,22 @@ fabric --keenable_search "golang generics tutorial" -p summarize
 - **Olostep:** new accounts get 500 free credits. A 5-result search uses about 20 credits.
 - **Perplexity:** the search key is separate from `PERPLEXITY_API_KEY`, which the Perplexity model vendor uses.
 - **Keenable:** with `KEENABLE_API_KEY`, Fabric uses the keyed endpoint. Without it, Fabric uses the public endpoint.
+
+### Terminal UI
+
+`fabric --tui` opens a terminal UI. Pick a pattern and a model, type or paste the input, and press `ctrl+s` to run. The reply streams into the Output tab.
+
+Keys: `tab` and `shift+tab` switch tabs, `enter` chooses the item under the cursor, `/` filters a list, `ctrl+s` runs, and `esc` or the first `ctrl+c` cancels a run. A second `ctrl+c` quits.
+
+- With `-V` and no `-m`, the run goes to that vendor, also when the Models tab shows the default model. `FABRIC_MODEL_<PATTERN>` applies in that case too. With `-m` and no `-V`, a model that two vendors offer is an error. Use `-V` to choose one.
+- The reply goes to the Output tab only. These flags are refused: `--output`, `--copy`, `--notification`, `--notification-command`, `--workflow`, `--print-prompt`, `--image-file`, `--suppress-think`, `--extract`, `--extract-last`, `--show-metadata` and `--output-session`. A value set in the YAML config file refuses the TUI too.
+- The input stops at 10000 lines. A tab in the input is sent as typed. A tab in the reply shows as four spaces.
+- The TUI needs a terminal for its screen. Redirected output stops the TUI with an error. Piped input works when a controlling terminal gives the keys. Without one, the TUI stops with an error.
+- An unknown `-p` pattern shows a notice in the status line. The TUI starts with no pattern selected.
+- Model list failures and a `--readability` error show as notices in the status line, not on the screen. Extension commands run without their `Executing command` line, so it does not draw over the screen.
+- The colors follow the terminal background when the terminal reports it.
+- With `--debug`, debug output goes to a private temporary file while the TUI runs. The path is printed when the TUI exits.
+- The `create_coding_feature` pattern and TTS models do not run in the TUI.
 
 ### Dry Run Mode
 
