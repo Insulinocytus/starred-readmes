@@ -163,6 +163,7 @@
 | [Walnut Edge CMS](https://github.com/Meirgoo/walnut-edge-cms-community) | 基于 Cloudflare Workers + D1 + R2 的边缘原生开源 CMS（MIT）。支持文章、微内容、页面积木装配与三层自定义数据集，内置主题解耦契约、单实例无限多站点、动态多语言、内置全文搜索、两层边缘缓存与定时任务，可选 Cloudflare Zero Trust（CFA）零信任构建。 | <https://walnut.meirgoo.com> | 维护中 |
 | [arumi-blog](https://github.com/kshooto-cmyk/arumi-blog) | 用于创建和维护 Markdown 静态博客的开源智能体技能（MIT），提供通过 GitHub Actions 发布到 Cloudflare Workers 静态资源的模板，支持站内搜索、RSS 和定时发布。 | <https://arumi-blog-demo.arumi-contact.workers.dev/> | 维护中 |
 | [cloudflare-pages-blog](https://github.com/clouddrive-code/cloudflare-pages-blog) | 基于 Cloudflare Pages 和 D1 的个人博客（MIT），支持 Markdown 写作、主题切换、留言板和 Workers AI 翻译。 | <https://notebook.kz.ci/> | 维护中 |
+| [Edgequill](https://github.com/u-things/edgequill)                                 | 开源（MIT）、面向智能体的无头 CMS，运行在 Cloudflare Workers、D1 和 R2 上。智能体和人都可以写草稿，每篇草稿由人通过签名预览链接审批，每个网站保留自己的模板。                                                                                                                    |                                            | 维护中         |
 
 
 
@@ -324,6 +325,7 @@
 | [Loglane](https://github.com/coreplanelabs/loglane) | 部署在自己 Cloudflare 账号上的可观测性平台（Workers + R2 + Analytics Engine）：通过 OpenTelemetry 接收日志、链路追踪和指标，支持告警、仪表盘、错误追踪和 MCP 服务器。开源，采用 MIT 许可证。 | <https://loglane.dev> | 维护中 |
 | [Uptime](https://github.com/just-every/run-uptime) | 在自己的 Cloudflare 账户中用 Workers 定时检查网站和 API。可分别设置连续失败多少次判定故障、连续成功多少次判定恢复。MIT 许可。 | [在本地运行](https://justevery.com/uptime/#keep-h) | 维护中 |
 | [EdgePulse Monitor](https://github.com/bugkerb/edge-pulse-monitor) | 基于 Cloudflare Workers 的 HTTP 可用性监控（MIT）。开源 Lite 版通过 Cron Triggers 每 5 分钟检查一个网址，记录响应状态和延迟。 | <https://edge-pulse-saas.pages.dev/> | 维护中 |
+| [Fyr](https://github.com/stellar-pxl/fyr) | 基于 Cloudflare Workers 和 D1 的零运行时依赖 HTTP 监控与状态页（MIT）。通过单个 `monitors.json` 配置一个或多个自定义域名，提供 90 天可用率与延迟图表、JSON API、SVG 状态徽章以及 Slack/Discord/Webhook 告警，适合免费套餐部署。 | <https://status.reportbin.dev> | 维护中 |
 
 ## 开发者工具
 
@@ -468,6 +470,7 @@
 | [crypto-cloudflare-agent](https://github.com/harbourlark/crypto-cloudflare-agent) | 基于 Cloudflare Agents SDK、Workers 和 Durable Objects 的 TypeScript 行情工具（MIT）。查询多个交易所的买卖报价和 Hyperliquid 订单簿，支持价格提醒。 | | 维护中 |
 | [TxGuard](https://github.com/idioma/txguard) | 部署在 Cloudflare Workers 上的 MCP 服务（MIT），用于签名前模拟 EVM 和 Solana 交易、查看代币风险提示。部分接口收费。 | | 维护中 |
 | [SwapRail](https://github.com/idioma/swaprail) | 基于 Cloudflare Workers 的多链 DEX 报价与路由工具（MIT），通过 MCP 和 REST API 提供代币价格、兑换报价及交易参数。部分功能收费。 | | 维护中 |
+| [IsIPOK CLI](https://github.com/RogueAI2077/isipok) | MIT 开源的零依赖 Node.js CLI。通过 Cloudflare 的 `cdn-cgi/trace` 查看出口 IP、边缘节点和 WARP 状态，可对照 ASN、RDAP 和 PTR 记录。配套网页运行在 Cloudflare Workers 上。 | <https://isipok.com/> | 维护中 |
 
 ## 文章
 

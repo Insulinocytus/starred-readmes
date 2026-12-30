@@ -54,15 +54,16 @@ Checked on v1.116.2.0, December 29, 2026:
 - **It doesn't stop your agent to ask about commands.** By default the command check only refuses a wipe of a disk, the home folder, or a system or personal folder. `/careful` turns on every check for one session and asks before things like `rm -rf`, a force-push or `DROP TABLE`. On v1.115.0.0, in [a replay of 254,322 agent commands](https://github.com/garrytan/gstack-evals/blob/main/wiki/board/2026-12-25-geva-990-destructive-guard-v1-115-0-0/README.md) all of those checks together caught 931 of 948 destructive ones and wrongly questioned or blocked 0.39% of the harmless ones. With nobody there to answer (`claude -p`, the Agent SDK), it mostly just warns: it blocked 5 of the 948. The checks were improved on this same set, so that's no forecast for new commands. Since then they ask about more deletes outside your project. We haven't repeated the replay.
 - **The skills did what their instructions say** in all 53 [release checks](https://github.com/garrytan/gstack/actions/runs/52610309646) on Claude Opus 5.6. No check covers the new `/land-and-deploy` page. That doesn't tell you whether they make your agent's work better.
 
-To find out, we compare gstack with the same model working without it, publish the losses too, and delete what loses. No skill has shown a clear benefit on Opus 5.6 yet, and no new test is running right now.
+To find out, we compare gstack with the same model working without it, publish the losses too, and delete what loses. No skill has shown a clear benefit on Opus 5.6 yet.
 
 | On Claude Opus 5.6 | Compared with no gstack |
 |---|---|
 | `/review` | Unclear, for this version and for v1.115.0.0. Numbers below. |
 | `/gstack-ship` | [No benefit shown](https://github.com/garrytan/gstack-evals/blob/main/wiki/board/2026-12-26-geva-994-plain-opus-shipping-result.md). Plain Opus 5.6 got 9 of 11 tricky branches right in all three tries. That left too little room to improve, so we didn't run the skill. |
 | `/plan-eng-review` | Unclear, from a few runs. On three real features, the code passed as many hidden checks as without it, or more. Asking Claude for the gaps in one sentence [did as well](https://github.com/garrytan/gstack/pull/5988). In November, on Opus 5.5, an older version [made no clear difference](https://github.com/garrytan/gstack-evals/blob/main/wiki/board/2026-11-23-geva-543-eng-review-planted-results/README.md) on 64 real bugs, against a plain review of the plan. |
+| `/plan-ceo-review` | No benefit shown. On 24 changes that were later taken back, it was right on 5 and plain Opus on 3, too close to tell them apart. Neither held up any of 12 healthy plans. |
 | `/autoplan` | Not compared on this version |
-| `/plan-ceo-review`, `/office-hours` | Not compared on this version |
+| `/office-hours` | Not compared on this version |
 | `/qa` | Tie: as many planted bugs found, at about twice the cost. **Removed.** |
 | `/design-review` | Loss: the plain request gave better pages for less money. **Removed.** |
 

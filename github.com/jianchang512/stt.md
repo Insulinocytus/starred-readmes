@@ -133,6 +133,16 @@ subtitle_gap_ms=800
     > 土耳其语：tr
     > 罗马尼亚语：ro
     > 粤语：yue（需使用支持粤语的多语言模型，如 large-v3）
+    > 多语言（分段检测）：multi
+
+    录音中有分段的中文、英文等多种语言时，可选「多语言（分段检测）」。
+    网页可设置 `default_language=multi`，两个转录接口都可传 `language=multi`。
+    请选择多语言模型（例如 `tiny`，不要选 `tiny.en`），并使用支持
+    `multilingual` 的 faster-whisper 版本。此模式在各音频窗口重新检测语言，
+    不自动添加默认中文提示词，仍可通过 `/api` 或 `/v1/audio/transcriptions` 传入自己的 `prompt`。
+    为避免静音过滤将两种语言拼进同一检测窗口，`multi` 模式不启用 VAD。
+    长停顿较多时可能耗时更长。短句和同一句内的语种切换仍可能识别错误。
+    已有 `auto` 和固定语言选项继续使用原来的 VAD 设置。
     >
 
     model: 模型名称，可选如下
@@ -151,18 +161,30 @@ subtitle_gap_ms=800
 
 这个选项不会删除以前的文件或网页排队任务。进程被强制终止时临时目录可能残留。
 
-Api 请求示例
+### 批量上传和长音频
+
+网页可以一次选择多个文件，上传完成后点击「立即开始识别」。`/api` 每次接收一个文件。
+先启动本地服务，在项目目录另开终端。示例客户端会依次提交每个文件，逐个打印文件名和结果。
+
+```bash
+python test.py "第一段.wav" "第二段.mp3" --model base --language zh --read-timeout 3600
+```
+
+长音频的转录时间可能超过示例默认的 600 秒。`--read-timeout 3600` 允许客户端等待响应数据的间隔最长为 3600 秒，连接超时仍为 10 秒。
+收到读取超时不代表服务器停止了转录。示例遇到失败时停止，不会自动重复上传。检查服务端日志后再决定是否重试。
+
+在自己的 Python 代码中可用 `timeout=(连接超时, 读取超时)`。
 
 ```python
-    import requests
-    # 请求地址
-    url = "http://127.0.0.1:9977/api"
-    # 请求参数  file:音视频文件，language：语言代码，model：模型，response_format:text|json|srt
-    # 返回 code==0 成功，其他失败，msg==成功为ok，其他失败原因，data=识别后返回文字
-    files = {"file": open("C:/Users/c1/Videos/2.wav", "rb")}
-    data={"language":"zh","model":"base","response_format":"json"}
-    response = requests.request("POST", url, timeout=600, data=data,files=files)
-    print(response.json())
+import requests
+
+data = {"language": "zh", "model": "base", "response_format": "json"}
+with open("第一段.wav", "rb") as audio:
+    response = requests.post(
+        "http://127.0.0.1:9977/api", data=data, files={"file": audio}, timeout=(10, 3600)
+    )
+response.raise_for_status()
+print(response.json())
 ```
 
 # 兼容 openai 语音转文字接口
