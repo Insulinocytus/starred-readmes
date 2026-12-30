@@ -119,7 +119,7 @@ linux/arm64
 * `ANONADDY_BANDWIDTH_LIMIT_ENABLED`: If set to false this will disable the monthly bandwidth enforcement (default `true`)
 * `ANONADDY_NEW_ALIAS_LIMIT`: Number of new aliases a user can create each hour (default `10`)
 * `ANONADDY_ADDITIONAL_USERNAME_LIMIT`: Number of additional usernames a user can add to their account (default `10`)
-* `ANONADDY_SIGNING_KEY_FINGERPRINT`: GPG key used to sign forwarded emails. Should be the same as your mail from email address
+* `ANONADDY_SIGNING_KEY_FINGERPRINT`: Fingerprint of the [GPG key](#generate-gpg-key) used to sign forwarded emails.
 * `ANONADDY_DKIM_SIGNING_KEY`: Path to the private DKIM signing key to be used to sign emails for custom domains.
 * `ANONADDY_DKIM_SELECTOR`: Selector for the current DKIM signing key (default `default`)
 
@@ -162,6 +162,7 @@ linux/arm64
 * `POSTFIX_DEBUG`: Enable debug (default `false`)
 * `POSTFIX_MYNETWORKS`: Trusted SMTP clients that may relay outbound mail through Postfix (default `127.0.0.0/8 [::ffff:127.0.0.0]/104 [::1]/128`)
 * `POSTFIX_MESSAGE_SIZE_LIMIT`: The maximal size in bytes of a message, including envelope information (default `26214400`)
+* `POSTFIX_REJECT_UNKNOWN_HELO_HOSTNAME`: Reject clients whose HELO or EHLO hostname cannot be resolved in DNS (default `true`). Set to `false` to skip this lookup while still requiring a valid, fully qualified hostname.
 * `POSTFIX_REJECT_UNKNOWN_REVERSE_CLIENT_HOSTNAME`: Reject clients when their IP address has no reverse DNS entry (default `true`)
 * `POSTFIX_STRIP_SENDER_HEADER`: Strip the Sender header from incoming emails to prevent SES rejection issues (default `false`)
 * `POSTFIX_SMTPD_TLS`: Enabling TLS in the Postfix SMTP server (default `false`, possible values: `true`|`may`|`encrypt`|`ask`|`require`, see [Postfix TLS README](https://www.postfix.org/TLS_README.html#client_tls_levels))
@@ -195,6 +196,8 @@ linux/arm64
 
 * `RSPAMD_ENABLE`: Enable Rspamd service. (default `false`)
 * `RSPAMD_MODE`: [Spam filtering policy](#rspamd-filtering-modes) (default `enforce`)
+* `RSPAMD_LOG_LEVEL`: Set the log level to `error` (default), `warning`, `notice`, `info`, `silent` or `debug`.
+* `RSPAMD_HISTORY_ROWS`: Scans kept in Redis, 1 to 999999999 (default `200`).
 * `RSPAMD_WEB_PASSWORD`: Controller password. Setting it makes the controller listen on all container interfaces. An empty value or the legacy value `null` keeps it on container loopback (default).
 * `RSPAMD_SECURE_IP`: When a controller password is configured, allow passwordless access from this trusted CIDR (default `127.0.0.1/32`).
 * `RSPAMD_NO_LOCAL_ADDRS`: Disable Rspamd local networks (default `false`)
@@ -206,6 +209,10 @@ linux/arm64
 > [!NOTE]
 > `RSPAMD_WEB_PASSWORD_FILE` can be used to fill in the value from a file,
 > especially for Docker's secrets feature.
+
+Rspamd uses the container hostname in its Redis history key. Set a stable
+`hostname` as in the [Rspamd example](examples/rspamd/compose.yml) to keep
+history visible across container recreations.
 
 > [!WARNING]
 > DKIM private key must be located in `/data/dkim/${ANONADDY_DOMAIN}.private`.
@@ -222,6 +229,7 @@ linux/arm64
 ## Volumes
 
 * `/data`: Contains storage
+* `/var/lib/rspamd`: Optional storage for Rspamd statistics, throughput graphs and caches. Keep this directory private as it also contains DKIM key copies.
 
 > [!WARNING]
 > Startup takes root ownership of `/data`, `/data/dkim` and `/data/postfix`,
@@ -309,14 +317,24 @@ The keypair will be available in `/data/dkim`.
 
 ### Generate GPG key
 
-If you don't have an existing GPG key, you can generate a new GPG key with the
-following command:
+To sign forwarded emails without a passphrase prompt, generate a dedicated
+signing key in the running container. Replace `addy@example.com` in both
+commands with your `MAIL_FROM_ADDRESS`.
+
+> [!WARNING]
+> The private key is stored without a passphrase in `/data/.gnupg`. Anyone
+> who can read it can sign messages as you. Restrict access to the data
+> volume and its backups.
 
 ```console
-docker compose exec --user anonaddy addy gpg --full-gen-key
+docker compose exec -T --user anonaddy addy gpg --batch --pinentry-mode loopback --passphrase '' --quick-generate-key 'addy.io <addy@example.com>' default sign
+docker compose exec -T --user anonaddy addy gpg --list-secret-keys addy@example.com
 ```
 
-Keys will be stored in `/data/.gnupg` folder.
+Copy the full fingerprint shown below the `sec` line into
+`ANONADDY_SIGNING_KEY_FINGERPRINT` in `addy.env`, then run
+`docker compose up -d addy` to apply the change. Renew or replace the key
+before the expiration date shown on the `sec` line.
 
 ### Define additional env vars
 
@@ -371,8 +389,8 @@ and complete the registration procedure. After you register an account, you can 
 
 ### Rspamd filtering modes
 
-Set `RSPAMD_ENABLE=true` to enable Rspamd. Choose how it handles suspicious
-mail with `RSPAMD_MODE`.
+Set `RSPAMD_ENABLE=true` to enable Rspamd. `RSPAMD_MODE` controls how it
+handles suspicious mail received on port 25.
 
 * `enforce` (default) applies spam and DMARC actions, including automatic
   quarantine at a score of 15. Only this mode uses `RSPAMD_GREYLIST_ENABLE`.
@@ -386,9 +404,13 @@ Both `tag` and `observe` disable greylisting, score-based rejection and
 automatic quarantine. DMARC failures can still trigger a warning, but the
 sender's DMARC policy no longer forces rejection or spam marking.
 
-All modes retain DKIM and ARC signing and the DMARC check required for alias
-replies and sending. Explicit sender blocks, user rules and Postfix restrictions
-still apply. An unsupported mode stops startup when Rspamd is enabled.
+All modes retain the inbound DMARC check required for alias replies and
+sending. Explicit sender blocks, user rules and Postfix restrictions still
+apply. An unsupported mode stops startup when Rspamd is enabled.
+
+When addy.io submits mail on `127.0.0.1:10025`, the bundled Rspamd skips
+spam filtering while keeping DKIM and ARC signing where configured. These
+submissions still appear in the scan history.
 
 ## Contributing
 

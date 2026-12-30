@@ -153,6 +153,7 @@ Core and community models are grouped by task and listed alphabetically within e
 | **plapre** | TTS, Clone, Ctrl, Edit | da | [Plapre 3](docs/models/plapre.md) | GGUF F32/BF16, Stream |
 | **pocket_tts** | TTS, Clone | en, fr, de, it, pt, es, el | [PocketTTS 100M](docs/tts.md#pockettts) | GGUF 16/Q8, Stream |
 | **pocket_tts_small** | TTS, Clone | en | [PocketTTS Small 18M / 7M / 2M](docs/models/pocket_tts_small.md)<br>Base / ReFL | GGUF F32, Stream |
+| **pokka_tts** (C) | TTS | en | [Pokka Mini](docs/models/pokka_tts.md) | GGUF FP32/F16/Q8 |
 | **qwen3_tts** | TTS, Clone, Design, Ctrl | zh, en, fr, de, it, ja, ko, pt, ru, es | [Qwen3-TTS 0.6B Base / CustomVoice](docs/models/qwen3_tts.md)<br>1.7B Base / CustomVoice / VoiceDesign | GGUF 16/Q8, Stream, LoRA |
 | **reverb** (C)<br>[@JRufer](https://github.com/JRufer) | TTS, Clone | en, de, fr, es, it, pl, pt | [Reverb-TTS](docs/models/reverb.md) | GGUF 16/Q8 |
 | **sanotts** (C)<br>Ashish [@voidash](https://github.com/voidash) | TTS | en, vi, id, cs, de, es, fr, it, pt, ro, ru, tr, ne, hi | [sanoTTS voice family](docs/models/sanotts.md) | GGUF FP32 |
@@ -257,6 +258,7 @@ Core and community models are grouped by task and listed alphabetically within e
 | **deformer** (C)<br>[@ChuxiJ](https://github.com/ChuxiJ) | Sep · 12-stem music separation | lang agnostic | [DeFormer-M / DeFormer-S](docs/models/deformer.md) | GGUF F32 |
 | **dettato** (C) | MIDI | music | [Dettato · Experimental](docs/models/dettato.md) | GGUF F16 |
 | **dialogue_sidon2** | Sep · Dialogue restoration | lang agnostic | [DialogueSidon2](docs/models/dialogue_sidon2.md) | GGUF F16 / Q8_0 |
+| **gigaedge_enhance** (C) | S2S · Speech enhancement | lang agnostic | [GigaEdge Enhance quality48 / hybrid48 / fast8](docs/models/gigaedge_enhance.md) | GGUF F32, RKNN (quality48), Stream, experimental |
 | **htdemucs** | Sep | lang agnostic | [HTDemucs](docs/audio_tools.md#htdemucs)<br>HTDemucs_ft | GGUF 16/Q8 |
 | **htdemucs_6stems** | Sep | lang agnostic | [HTDemucs 6-stem](docs/audio_tools.md#htdemucs-6-stem) | GGUF 16/Q8 |
 | **meanvc2** | VC | lang agnostic | [MeanVC2 120 ms / 40 ms](docs/models/meanvc2.md) | GGUF F32/Q4, Stream |
@@ -505,6 +507,8 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\build_windows.
 ```
 
 Common presets:
+
+If PowerShell says that running scripts is disabled, run a preset through `powershell.exe -NoProfile -ExecutionPolicy Bypass -File`, as in the command above.
 
 ```powershell
 .\scripts\build_windows.ps1 -Preset windows-cuda-release -Target audiocpp_cli -DeploymentBuild

@@ -137,6 +137,8 @@
 | [FlareMail（arctan303）](https://github.com/arctan303/FlareMail) | 基于 Cloudflare Workers 的自托管域名邮箱（MIT），通过 Email Routing 收信，使用 D1 和 KV，R2 对象存储可选。支持多域名别名、命令行和 MCP 接口。可通过 Resend 或 Cloudflare Email Sending 发信，费用取决于所选服务。 | <https://flaremail.arcinks.com/> | 维护中 |
 | [BurnerMail](https://github.com/anxkhn/burnermail) | 基于 Cloudflare Workers 和 Email Routing 的自托管临时邮箱。使用 D1 保存邮件、R2 存储附件，可转发至已验证的 Gmail 地址。请勿用公开演示接收真实验证码。 | <https://labs.anaskhan.me/burnermail/> | 维护中 |
 | [Cloudmail (ferdousbhai)](https://github.com/ferdousbhai/cloudmail) | 基于 Cloudflare Workers、D1、R2 和 Durable Objects 的自托管域名邮箱（MIT），支持收取域名下任意地址的邮件和筛选发件人。通过 Cloudflare Email Sending 向未验证地址发信需 Workers 付费套餐。 | <https://ferdousbhai.com/cloudmail> | 维护中 |
+| [rssbot](https://github.com/prdai/rssbot) | 自托管的 RSS 转邮件服务。Cron 每小时抓取 RSS、Atom 和 RDF 订阅，每个新条目单独发送一封邮件。使用 KV 记录已发送的条目，通过 Cloudflare Email Sending 发信。部署前请替换示例收件地址和 KV 绑定。 | | 维护中 |
+| [Outlook Mail Hub](https://github.com/clouddrive-code/outlook-mail-hub) | 基于 Cloudflare Workers 和 D1 的自托管邮箱控制台（GPL-3.0），通过 Microsoft Graph 管理已授权的 Outlook 邮箱。请妥善保管令牌和邮件分享链接。 | | 维护中 |
 
 
 ## 博客
@@ -153,7 +155,6 @@
 | [cf-comment](https://github.com/joyance-professional/cf-comment)                   | 一个基于 Cloudflare Workers 运行的简单评论系统，支持回复、点赞、举报以及管理员后台管理功能；同时提供中英双语切换，方便更广泛地使用。                                                                                                                                             | <https://comment.joyance.page/area/test-4> | 维护中         |
 | [Gins-Blog](https://github.com/IchimaruGin728/Gins-Blog)                           | 一个高性能、Agentic-First 的博客平台。完全基于 Cloudflare 生态 (Workers, Pages, D1, KV, R2, Vectorize)。内置 MCP 协议，支持通过 OpenClaw 零人工自动部署。                                                                                                                        | <https://blog.ichimarugin728.com>          | 维护中         |
 | [讀角獸](https://ducorn.com)                                                       | 使用 Cloudflare Pages + Workers + D1 + KV + R2 全家桶構建的繁體中文深度分析出版物。Astro 4 hybrid SSR，零外部服務依賴。                                                                                                                                                          | <https://ducorn.com/>                      | 维护中         |
-| [One Stroke Fan](https://github.com/lson-lee/one-stroke)                           | 基于 Astro 构建并部署在 Cloudflare Pages 的多语言粉丝站。支持 9 种语言、100+ 页面、sitemap / hreflang / JSON-LD / llms.txt，纯静态零成本运行。                                                                                                                                   | <https://one-stroke.savetimefor.fun>       | 维护中         |
 | [华夏音画 (China Culture Media)](https://history.walkingchina.com)                   | 基于 Next.js 15 SSG + Cloudflare Pages 边缘托管的华夏先贤有声时空漫步画卷。纯静态预渲染 160+ 页面，结合 Leaflet 东方水墨地图交互与双语学者原声解说，零服务器成本。                                                                                                                | <https://history.walkingchina.com>         | 维护中         |
 | [Waline On Worker](https://github.com/wuyilingwei/Waline_On_Worker) | Waline 评论系统的 Cloudflare Workers 服务端实现，数据存 D1，无需独立服务器。兼容 @waline/client 前端与 @waline/admin 管理面板，支持社交登录、两步验证、Akismet 与 LLM 两档反垃圾、RSS 与数据导入导出。 |  | 维护中 |
 | [HostlessWP](https://github.com/hostlesswp/hostlesswp) | 将现有 WordPress 站点迁移到 Cloudflare Workers：PHP 8.3 编译为 WebAssembly，原有 MySQL 经 Hyperdrive 连接，媒体存入 R2/S3 兼容存储，保留核心、主题和插件。GPL-2.0。 | <https://hostlesswp.com/> | 维护中 |
@@ -161,6 +162,7 @@
 | [ym-blog](https://github.com/YiMing918/ym-blog) | 基于 Cloudflare Pages + D1 + R2 的自研动态博客：手机后台发文、图片视频直传、评论审核、自动备份 | <https://blog.ymblog.cc.cd> | 维护中 |
 | [Walnut Edge CMS](https://github.com/Meirgoo/walnut-edge-cms-community) | 基于 Cloudflare Workers + D1 + R2 的边缘原生开源 CMS（MIT）。支持文章、微内容、页面积木装配与三层自定义数据集，内置主题解耦契约、单实例无限多站点、动态多语言、内置全文搜索、两层边缘缓存与定时任务，可选 Cloudflare Zero Trust（CFA）零信任构建。 | <https://walnut.meirgoo.com> | 维护中 |
 | [arumi-blog](https://github.com/kshooto-cmyk/arumi-blog) | 用于创建和维护 Markdown 静态博客的开源智能体技能（MIT），提供通过 GitHub Actions 发布到 Cloudflare Workers 静态资源的模板，支持站内搜索、RSS 和定时发布。 | <https://arumi-blog-demo.arumi-contact.workers.dev/> | 维护中 |
+| [cloudflare-pages-blog](https://github.com/clouddrive-code/cloudflare-pages-blog) | 基于 Cloudflare Pages 和 D1 的个人博客（MIT），支持 Markdown 写作、主题切换、留言板和 Workers AI 翻译。 | <https://notebook.kz.ci/> | 维护中 |
 
 
 
@@ -182,6 +184,7 @@
 | [a7S Builder](https://github.com/A7s-AI/a7s-builder) | 基于 TanStack Start 与 Cloudflare 原生全家桶（Workers + Static Assets、D1、R2、Containers / `@cloudflare/sandbox`、Email Service、可选 Turnstile）的免费 MIT 开源全栈 AI 产品与 SaaS 脚手架，全程使用官方 `cf` CLI 与 `cloudflare.config.ts`（零 wrangler）。面向 Coding Agent（`start.md` 驱动）支持 10 个按需模块与 `$0` 免 Docker 本地预览，内置邮箱魔法链接 / 密码 / Google 登录、个人与团队账本隔离、Waffo Pancake / Dodo Payments / Stripe 三网关（订阅 / 积分包 / 买断）、对外 REST `/api/v1/media/*` 与 `/mcp` 端点、8 语 i18n，以及可选的隐私优先 A7s Analytics 行为分析集成。 | <https://builder.a7s.ai> | 维护中 |
 | [MCP Server Kit](https://github.com/debanhq/mcp-server-kit) | 用 TypeScript 构建远程 MCP 服务器的开源模板（MIT）：基于官方 MCP TypeScript SDK v2 与 Hono，Streamable HTTP（MCP 2026-07-28，兼容 2025-11-25 / 2025-06-18 客户端），OAuth 2.1 资源服务器（RFC 9728 元数据、JWT 签名与 audience 校验、按工具划分 scope），同一份代码部署到 Cloudflare Workers（示例数据存 KV）或 Node / Docker，CI 中运行官方 MCP 一致性测试。 |  | 维护中 |
 | [PayOnceKit / astro-offline-license-starter](https://github.com/LiuZhiXiong/astro-offline-license-starter) | 可部署到 Cloudflare Pages 的 Astro 5 离线 PWA 脚手架。MIT 开源版支持 IndexedDB 本地存储和离线许可证验证。基于 Pages Functions 的许可证签发、Creem 支付回调和设备管理需要付费版。 | <https://kit.xiaomidi.fun> | 维护中 |
+| [WorkerAI Kit](https://github.com/workerai-kit/workerai-starter) | 基于 Cloudflare Workers + Hono + Workers AI 的免费 MIT 流式 AI 聊天起步模板，可选 D1 存储对话，内置按客户端与全局的速率限制和请求大小限制，无需构建步骤。另有可选付费 Pro 版（一次付费 $99），增加魔法链接登录、Stripe 计费、多模型提供商与按用户配额、管理后台。 | <https://workerai-demo.workerai-kit.workers.dev> | 维护中 |
 
 ## 短链
 
@@ -201,6 +204,7 @@
 | [CFWorkerUrls](https://github.com/PIKACHUIM/CFWorkerUrls)                               | 一个基于CF Worker的短链接跳转服务，支持Lucky STUN自动化 。                                                                                                                                                                                                                                                       | <https://1web.us.kg/>                                            | 维护中         |
 | [Linkrovia](https://github.com/enjoydarts/linkrovia) | 基于 Cloudflare Workers 和 D1 的自托管短链服务，支持按设备、国家或语言设置跳转规则并统计点击量。 | <https://linkrovia.com> | 维护中 |
 | [minrl](https://github.com/anxkhn/minrl) | 部署在 Cloudflare Workers 和 KV 上的开源短链服务（GPL-3.0），支持自定义短网址路径、生成二维码和管理链接。 | <https://labs.anaskhan.me/minrl/> | 维护中 |
+| [url-shortner-go-wasm](https://github.com/prdai/url-shortner-go-wasm) | 用 Go 编写并编译为 WebAssembly 的短链服务（MIT），运行在 Cloudflare Workers 上。使用 KV 存储链接，用 CRC32 生成短链 ID，通过需要鉴权的 API 创建短链。 | | 维护中 |
 
 
 
@@ -319,6 +323,7 @@
 | [lastping](https://github.com/unitwakes/lastping) | 定时任务的“死人开关”（心跳监控，类似 healthchecks.io 的轻量版）：任务定期 ping 一个 URL，超时未 ping 就通过 Slack/Discord/ntfy webhook 告警，恢复时再通知。Worker + D1 + Cron 触发器，首次 ping 自动创建检查项，带状态页、徽章和 JSON，一键部署。 | <https://ping.unitwakes.dev/> | 维护中 |
 | [Loglane](https://github.com/coreplanelabs/loglane) | 部署在自己 Cloudflare 账号上的可观测性平台（Workers + R2 + Analytics Engine）：通过 OpenTelemetry 接收日志、链路追踪和指标，支持告警、仪表盘、错误追踪和 MCP 服务器。开源，采用 MIT 许可证。 | <https://loglane.dev> | 维护中 |
 | [Uptime](https://github.com/just-every/run-uptime) | 在自己的 Cloudflare 账户中用 Workers 定时检查网站和 API。可分别设置连续失败多少次判定故障、连续成功多少次判定恢复。MIT 许可。 | [在本地运行](https://justevery.com/uptime/#keep-h) | 维护中 |
+| [EdgePulse Monitor](https://github.com/bugkerb/edge-pulse-monitor) | 基于 Cloudflare Workers 的 HTTP 可用性监控（MIT）。开源 Lite 版通过 Cron Triggers 每 5 分钟检查一个网址，记录响应状态和延迟。 | <https://edge-pulse-saas.pages.dev/> | 维护中 |
 
 ## 开发者工具
 
@@ -453,6 +458,16 @@
 | [edgepolar-webhooks](https://github.com/Matteo-Manzoni/edgepolar-webhooks) | 面向 Cloudflare Workers 的零依赖 Polar.sh Standard Webhooks 校验库（MIT），基于 Web Crypto，并用 D1 账本对重试投递做原子去重。 | | 维护中 |
 | [AgentRoute](https://github.com/adityawirawan002/agentroute) | 基于 Cloudflare Workers 的开源 API 和 MCP 服务（MIT），提供 EVM 和 Solana 兑换报价、跨链路由及未签名交易。交易由用户签署，执行时可能产生路由费或推荐费。 | | 维护中 |
 | [cloudflare-workers-pseo-kv-starter](https://github.com/buibuibui9527/cloudflare-workers-pseo-kv-starter) | Cloudflare Workers 的 KV 写入节流示例（MIT）。通过 Cache API 设置默认 6 小时的缓存标记，减少重复写入。上游数据异常时可回退到 KV 中最近一次保存的有效数据。缓存标记仅在当前数据中心生效。 | | 维护中 |
+| [google-auth-edge](https://github.com/andyleeboo/google-auth-edge) | 面向 Cloudflare Workers 的零依赖 Web Crypto 库（MIT），支持 Google Cloud OAuth2、Cloud Run OIDC，以及多项目 Firebase ID Token 和会话 Cookie 验证，内置 KV 缓存并在真实 `workerd` 上运行 CI 测试。 | [npm](https://www.npmjs.com/package/google-auth-edge) | 维护中 |
+| [apple-auth-edge](https://github.com/andyleeboo/apple-auth-edge) | 面向 Cloudflare Workers 的零依赖 Web Crypto 库（MIT），支持 Apple APNs、App Store Connect、StoreKit 2 JWS（固定 Apple Root CA-G3 x5c 证书链）和 Sign in with Apple 验证。 | [npm](https://www.npmjs.com/package/apple-auth-edge) | 维护中 |
+| [fcm-edge](https://github.com/andyleeboo/fcm-edge) | 面向 Cloudflare Workers 的 Firebase Cloud Messaging HTTP v1 客户端（MIT），支持 KV 令牌缓存、受限并发批量发送和失效令牌分类。 | [npm](https://www.npmjs.com/package/fcm-edge) | 维护中 |
+| [cf-region-proxy](https://github.com/prdai/cf-region-proxy) | 基于 Cloudflare Workers 和 Durable Objects 的 HTTP 转发工具（Apache-2.0）。支持位置提示或司法管辖区约束，位置提示不保证实际出口。 | | 维护中 |
+| [drizzle-cloudflare-kv-cache-adapter](https://github.com/BitByBit-B3/drizzle-cloudflare-kv-cache-adapter) | Drizzle ORM 的 Cloudflare KV 查询缓存适配器（MIT）。实现 Drizzle 的缓存接口，适用于 Workers 和 D1 上读多写少的查询，无需额外部署 Redis。 | <https://drizzle-kv-cache.bbyb.dev/> | 维护中 |
+| [cf-pr-preview-action](https://github.com/BitByBit-B3/cf-pr-preview-action) | 为每个 Pull Request 创建独立 Cloudflare 预览环境的 GitHub Action（MIT）。每个 PR 使用单独的 Worker、D1、KV 和 R2，自动执行迁移，可同步开发数据，并在 PR 关闭时清理。 | <https://cf-pr-preview.bbyb.dev> | 维护中 |
+| [DutyMeter MCP Server](https://github.com/folkkey/dutymeter-mcp-server) | 基于 Cloudflare Workers 的 MCP 服务（MIT），使用欧洲央行汇率估算跨境订单的关税、增值税和到岸成本，可自行部署。 | <https://mcp.dutymeter.com/> | 维护中 |
+| [crypto-cloudflare-agent](https://github.com/harbourlark/crypto-cloudflare-agent) | 基于 Cloudflare Agents SDK、Workers 和 Durable Objects 的 TypeScript 行情工具（MIT）。查询多个交易所的买卖报价和 Hyperliquid 订单簿，支持价格提醒。 | | 维护中 |
+| [TxGuard](https://github.com/idioma/txguard) | 部署在 Cloudflare Workers 上的 MCP 服务（MIT），用于签名前模拟 EVM 和 Solana 交易、查看代币风险提示。部分接口收费。 | | 维护中 |
+| [SwapRail](https://github.com/idioma/swaprail) | 基于 Cloudflare Workers 的多链 DEX 报价与路由工具（MIT），通过 MCP 和 REST API 提供代币价格、兑换报价及交易参数。部分功能收费。 | | 维护中 |
 
 ## 文章
 
@@ -480,6 +495,7 @@
 | [Making a Static Site Agent-Ready on the Cloudflare Workers Free Plan](https://s.conao3.com/blog/2026/bb15df) | How to serve Accept: text/markdown on a Cloudflare Free Plan zone by generating static .md files alongside HTML and routing them with two Transform Rules instead of using Workers request quota. | <https://s.conao3.com> | Active |
 | [Building PedalSort on Cloudflare + Astro 5](https://pedalsort.com/blog/building-pedalsort-on-cloudflare-astro) | Production architecture walkthrough of running a 9,376-pedal guitar effects & 72-circuit lineage catalog on Astro 5 Hybrid SSR + 10 Cloudflare primitives (Workers, D1/FTS5, R2, Queues, Workflows, Workers AI `bge-m3`, Vectorize, KV, Turnstile, Cron Triggers) with zero external servers. | <https://pedalsort.com> | Active |
 | [在 Cloudflare Workers、D1、R2 与 Queues 上运行邮件与 PDF 解析器的四个实战教训](https://dev.to/vu_danny/running-an-email-and-pdf-parser-on-cloudflare-workers-d1-r2-and-queues-four-lessons-that-bit-me-5dgk) | MailPeel 的邮件与 PDF 解析实践。介绍如何逐条处理队列消息以控制内存占用、用 D1 限制每个账号的并发量并测试索引使用情况，以及如何保护 Webhook 请求和部署静态资源。 | <https://mailpeel.com> | 有效中 |
+| [改了 DNS 记录为什么还没生效？](https://anagnoraxis.com/builds/network-check/dns-record-propagation/) | 结合 Cloudflare DNS 文档，对比权威服务器和递归解析器的响应，区分旧 TTL 缓存、记录配置和连接问题。 | | 有效中 |
 
 ## 其他
 
@@ -601,6 +617,7 @@
 | [Brave Sync Server](https://github.com/zlylong/brave-sync-server) | 基于 Cloudflare Workers 的自托管 Brave 浏览器同步服务，每条同步链使用独立的 SQLite Durable Object。 | | 维护中 |
 | [BetterRewards](https://github.com/betterrewards/betterrewards) | 面向 SaaS 和移动应用的开源联盟推广管理系统（MIT）。根据已核实的付款记录计算推广费用，支持通过 PayPal 或 Wise 付款，也可导出 CSV 供人工处理。在 Cloudflare 自部署需 Workers 付费套餐和 PostgreSQL，另有付费托管版。 | <https://betterrewards.network> | 维护中 |
 | [social0-cf](https://github.com/indiefleet/social0-cf) | 单用户社交媒体定时发布工具（AGPL-3.0），使用 Cloudflare Workers、D1、R2 和 Durable Objects。支持 Bluesky、X、LinkedIn、Threads、Instagram、Facebook 主页和 TikTok。启用 R2 需绑定支付卡，通过 X API 发帖另收费。 | [自托管文档](https://docs.social0.app/docs/self-host) | 维护中 |
+| [VibeNavi（博越导航）](https://github.com/muyanaicode/vibenavi) | 基于 Cloudflare Workers 部署的零依赖同心圆分类互联网工具导航站（纯原生 HTML/CSS/JS，内置 12 大类 49 子类 356 个常用站点），开源免费，开箱一键部署。 | <https://boyue.ai/> | 维护中 |
 
 ## 教程
 

@@ -8,7 +8,7 @@
   <a href="https://www.bestpractices.dev/projects/17421"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17421/badge" /></a>
   <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/m/rustfs/rustfs"/>
   <img alt="Github Last Commit" src="https://img.shields.io/github/last-commit/rustfs/rustfs"/>
-  <a href="https://discord.gg/NcKBCEJp6P"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join%20Chat-5865F2?logo=discord&logoColor=white" /></a>
+  <a href="https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA"><img alt="Slack" src="https://img.shields.io/badge/Slack-Join%20Chat-4A154B?logo=slack&logoColor=white" /></a>
   <a href="https://hellogithub.com/repository/rustfs/rustfs" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=b95bcb72bdc340b68f16fdf6790b7d5b&claim_uid=MsbvjYeLDKAH457&theme=small" alt="Featured｜HelloGitHub" /></a>
 </p>
 
@@ -49,7 +49,7 @@ Unlike other storage systems, RustFS is released under the permissible Apache 2.
 - **Open Source**: Licensed under Apache 2.0, encouraging unrestricted community contributions and commercial usage.
 - **User-Friendly**: Designed with simplicity in mind for easy deployment and management.
 
-Status legend: ✅ Available — shipped and covered by CI gates; 🧪 Preview — shipped behind an opt-in flag or with a bounded compatibility claim.
+Status legend: ✅ Available — shipped and covered by CI gates; 🧪 Preview — shipped behind an opt-in flag or with a bounded compatibility claim; 🧬 Alpha — early functionality that may change.
 
 | Feature                          | Status       | Feature                            | Status       |
 | :------------------------------- | :----------- | :--------------------------------- | :----------- |
@@ -62,20 +62,23 @@ Status legend: ✅ Available — shipped and covered by CI gates; 🧪 Preview �
 | **Lifecycle Management (ILM)**   | ✅ Available | **Site Replication**               | ✅ Available |
 | **ILM Tiering (Remote S3)**      | ✅ Available | **Bucket Quota**                   | ✅ Available |
 | **S3 Select**                    | ✅ Available | **Event Notifications**            | ✅ Available |
-| **S3 Tables (Iceberg REST)**     | 🧪 Preview   | **Audit Logging**                  | ✅ Available |
+| **S3 Tables (Iceberg REST)**     | ✅ Available | **Audit Logging**                  | ✅ Available |
 | **IAM / Policies**               | ✅ Available | **Logging & Observability**        | ✅ Available |
 | **OIDC / SSO**                   | ✅ Available | **Web Console**                    | ✅ Available |
 | **Keystone Auth**                | ✅ Available | **K8s Helm Charts**                | ✅ Available |
 | **Swift API**                    | ✅ Available | **FTPS / WebDAV**                  | ✅ Available |
 | **Multi-Tenancy**                | ✅ Available | **SFTP**                           | ✅ Available |
-| **MinIO On-Disk Compatibility**  | 🧪 Preview   |                                    |              |
+| **MinIO Migration**              | ✅ Available | **Zero Downtime expansion**        | ✅ Available |
+| **S3 Over RDMA**                 | 🧬 Alpha     | **KV Bucket**                      | 🧬 Alpha     |
+| **S3 Vector**                    | 🧬 Alpha     | **Erasure Code**                   | ✅ Available |
+| **Native CLI(rc)**               | ✅ Available |                                    |              |
 
 Notes:
 
 - **RustFS KMS**: Vault (KV2 / Transit) and AWS KMS backends are supported for production. The `Local` and `Static` backends are for development and testing only. See [KMS backend security properties](docs/operations/kms-backend-security.md).
 - **Swift API / SFTP**: opt-in cargo features (`--features swift`, `--features sftp`, or `full`). FTPS and WebDAV are enabled in the default build.
 - **S3 Tables**: ships as an Iceberg REST Catalog with automated PyIceberg and DuckDB coverage; other engines and vendor profiles carry bounded claims listed in the [S3 Tables support matrix](docs/architecture/s3-tables-support-matrix.md).
-- **MinIO On-Disk Compatibility**: default builds read unencrypted MinIO `xl.meta` (meta_ver 1–3) and import `.minio.sys` bucket metadata and plaintext or root-credential-encrypted IAM records one-way into `.rustfs.sys`, failing closed on MinIO-encrypted objects. Source builds with `--features m-compatible` (absent from `default`, `full`, and release binaries/images) additionally read MinIO builtin static-KMS (`SSE-S3` / `SSE-KMS` with the shared master key) and `SSE-C` objects and static-KMS IAM records; KES / MinKMS-sealed objects are unsupported in all builds. See [MinIO file-format interoperability](docs/architecture/minio-file-format-compat.md).
+- **MinIO Migration**: default builds read unencrypted MinIO `xl.meta` (meta_ver 1–3) and import `.minio.sys` bucket metadata and plaintext or root-credential-encrypted IAM records one-way into `.rustfs.sys`, failing closed on MinIO-encrypted objects. Source builds with `--features m-compatible` (absent from `default`, `full`, and release binaries/images) additionally read MinIO builtin static-KMS (`SSE-S3` / `SSE-KMS` with the shared master key) and `SSE-C` objects and static-KMS IAM records; KES / MinKMS-sealed objects are unsupported in all builds. See [MinIO file-format interoperability](docs/architecture/minio-file-format-compat.md).
 
 ## RustFS vs MinIO Performance
 
@@ -143,7 +146,11 @@ mkdir -p data logs
 chown -R 10001:10001 data logs
 
 # Using latest version
-docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 \
+  -e RUSTFS_CONSOLE_S3_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CONSOLE_STS_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CORS_ALLOWED_ORIGINS=http://127.0.0.1:9001 \
+  -v "$(pwd)/data:/data" -v "$(pwd)/logs:/logs" rustfs/rustfs:latest
 
 # Using specific version
 docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
@@ -167,7 +174,11 @@ If you use [podman](https://github.com/containers/podman) instead of docker, you
 mkdir -p data logs
 
 # Run the container (podman will automatically set the folders ownership)
-podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
+podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 \
+  -e RUSTFS_CONSOLE_S3_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CONSOLE_STS_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CORS_ALLOWED_ORIGINS=http://127.0.0.1:9001 \
+  -v "$(pwd)/data:/data:Z,U" -v "$(pwd)/logs:/logs:Z,U" rustfs/rustfs:latest
 ```
 
 If you enable TLS with a bind-mounted certificate directory, prepare that mount the same way:
@@ -183,9 +194,13 @@ You can also use Docker Compose. Using the `docker-compose-simple.yml` file in t
 docker compose -f docker-compose-simple.yml up -d
 ```
 
+Open the local Console at `http://127.0.0.1:9001/rustfs/console/`. The browser uses `http://127.0.0.1:9000` for S3 and STS. Use `127.0.0.1` consistently because `localhost` is a different browser origin. The `dev` profile in `docker-compose.yml` uses ports 9011 and 9010 for its additional instance. The optional `proxy` profile serves S3, STS and Console assets. Use the restricted management port for the full Console and Admin V5.
+
 The Compose examples publish S3 on the host and bind management to host loopback. With `docker-compose-simple.yml`, `RUSTFS_CONSOLE_PORT` sets the host management port while the container still listens on 9001. Set `RUSTFS_MANAGEMENT_HOST_IP` to an explicit private host address when a remote management client needs access. A proxy on a restricted container network can reach `rustfs:9001` without a host management port mapping.
 
-The decommission example publishes the RustFS S3 API at `http://localhost:9100` and management at `http://127.0.0.1:9101`. The observability example publishes them at `http://localhost:9000` and `http://127.0.0.1:9001`. Both use container ports 9000 and 9001. The [site replication example](.docker/test/site-replication/README.md#ports) maps those container ports separately for each site.
+For TLS or remote browsers, override `RUSTFS_CONSOLE_S3_ENDPOINT` and `RUSTFS_CONSOLE_STS_ENDPOINT` with [browser-reachable URLs](crates/config/README.md#browser-endpoints-for-the-embedded-console) and set `RUSTFS_CORS_ALLOWED_ORIGINS` to the exact Console origin, including any non-default port. If a trusted same-origin proxy already routes S3 and STS, set all three Compose variables to empty strings to disable the local defaults.
+
+The decommission example publishes the RustFS S3 API at `http://127.0.0.1:9100` and management at `http://127.0.0.1:9101`. The observability example publishes them at `http://127.0.0.1:9000` and `http://127.0.0.1:9001`. Both use container ports 9000 and 9001. The [site replication example](.docker/test/site-replication/README.md#ports) maps those container ports separately for each site.
 
 Release and source development images advertise only the S3 port for automatic publication (`-P`). Publish management explicitly with `-p 127.0.0.1:9001:9001` when the host needs access. `RUSTFS_CONSOLE_ENABLE=false` disables the web UI while preserving the management listener. With host networking, set `RUSTFS_CONSOLE_ADDRESS` to a loopback or private host address because the container binds directly on the host network. Limit access to port 9001 on shared container or Pod networks.
 
@@ -339,7 +354,7 @@ Follow the [SwarmCLI chart guide](https://docs.rustfs.com/en/installation/cloud-
 
 ### Accessing RustFS
 
-1. **Access the Console**: Open your web browser and navigate to `http://localhost:9001` to access the RustFS console.
+1. **Open the Console** at `http://127.0.0.1:9001/rustfs/console/` for the local container examples above. For other deployments, use the configured management URL.
     - Default credentials: `rustfsadmin` / `rustfsadmin`
 2. **Create a Bucket**: Use the console to create a new bucket for your objects.
 3. **Upload Objects**: You can upload files directly through the console or use S3-compatible APIs/clients to interact with your RustFS instance.
@@ -404,15 +419,14 @@ If you have any questions or need assistance:
 
 - [Documentation](https://docs.rustfs.com) - The manual you should read
 - [Changelog](https://github.com/rustfs/rustfs/releases) - What we broke and fixed
-- [GitHub Discussions](https://github.com/rustfs/rustfs/discussions) - Where the community lives
-- [Discord](https://discord.gg/NcKBCEJp6P) - Chat with the RustFS community
+- [Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA) - Chat with the RustFS community
 
 ## Contact
 
 - **Bugs**: [GitHub Issues](https://github.com/rustfs/rustfs/issues)
 - **Business**: [hello@rustfs.com](mailto:hello@rustfs.com)
 - **Jobs**: [jobs@rustfs.com](mailto:jobs@rustfs.com)
-- **General Discussion**: [GitHub Discussions](https://github.com/rustfs/rustfs/discussions)
+- **Slack channel**: [Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA)
 - **Contributing**: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Contributors

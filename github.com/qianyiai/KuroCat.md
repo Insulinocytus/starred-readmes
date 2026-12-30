@@ -3,7 +3,7 @@
   <h1>KuroCat — 开源 3D 桌面打字小黑猫 &amp; AI 伴侣</h1>
   <p>
     <strong>免费开源的 3D / 2D 透明置顶桌面打字小黑猫 &amp; AI 编程伴侣 · 唯一官网 <a href="https://kurocat.org/">kurocat.org</a></strong><br />
-    <sub>轻量 Rust + Tauri v2 打造 · 谨防假冒木马站 kurocat.net · 一张照片把自家毛孩子放上桌 · 实时显示 AI Agent 任务进度 · 输密码自动捂眼 · OBS 免抠像</sub>
+    <sub>轻量 Rust + Tauri v2 打造 · 一张照片把自家毛孩子放上桌 · 实时显示 AI Agent 任务进度 · 输密码自动捂眼 · OBS 免抠像</sub>
   </p>
 
   <p>
@@ -53,7 +53,7 @@
 ## 🎬 实机演示 &nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=TypeScript" alt="qianyiai/KuroCat | Trendshift" width="155" height="34" align="absmiddle" /></a>&nbsp;<a href="https://trendshift.io/repositories/372353?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-372353" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/372353/daily?language=Rust" alt="qianyiai/KuroCat | Trendshift Rust #8" width="155" height="34" align="absmiddle" /></a>
 
 <a href="https://kurocat.org/" target="_blank" rel="noopener">
-  <img src="docs/hero-demo.webp" alt="KuroCat 实机演示：左 3D 经典小黑猫午睡起床气摸头呼噜 · 右大肥鱼鲸鱼娘鼠键尾三线同动与密码捂眼" width="100%" />
+  <img src="docs/hero-demo.webp" alt="KuroCat 实机演示：AI 编程实时任务进度直播（零 Token 原生 Hooks）+ 打字无缝切换 7 款 3D/2D 角色皮肤（经典小黑猫、优雅Tom叔、机甲暴龙兽、夜砂尼罗猫、Tillie、灭霸、大肥鱼）与输密码自动捂眼防偷窥" width="100%" />
 </a>
 
 <p align="center">
@@ -64,8 +64,7 @@
   <a href="https://kurocat.org/media/fishing-v519-18s.mp4">⛵ 帆船钓鱼 1080P 原片</a>
 </p>
 
-> **💡 夸克网盘全平台分流**：[**打开「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103)（口令 `/~f3813cZv6O~:/`），点开即免费支持开源！  
-> 🚨 **谨防假冒木马站 `kurocat.net`！** 唯一官方：[**kurocat.org**](https://kurocat.org/) · [GitHub](https://github.com/qianyiai/KuroCat) · [**安全公告**](https://kurocat.org/security/) · [`SECURITY.md`](./.github/SECURITY.md)
+> **💡 夸克网盘全平台分流**：[**打开「KuroCat 谦一_官方」→**](https://pan.quark.cn/s/673684ea4103)（口令 `/~f3813cZv6O~:/`），点开即免费支持开源！
 
 
 <p>
@@ -82,77 +81,12 @@
 
 ---
 
-<a id="skills"></a>
-
-## 🧩 开源技能广场（一键技能码 · 零外网沙箱 · AI 共创）
-
-<a href="https://kurocat.org/skills/" target="_blank" rel="noopener">
-  <img src="docs/skills-demo.webp" alt="KuroCat 开源技能生态实机演示：☕ 猫猫咖啡厅 3D 透明吧台手冲与交互拉花 · 📊 今日打字战绩 24h 效率曲线与专属猫咪战绩图" width="100%" />
-</a>
-
-- **一键技能码安装 · 自动适配你的猫**：客户端右键 **「互动 → 技能」** 粘贴 `KCS-` 技能码即装即用（默认零预装不臃肿），所有技能都会自动用你当前正在养的猫咪（含社区皮肤与饰品）实时展示。
-- **首发两大官方技能**：☕ **猫猫咖啡厅（`KCS-CAT-CAFE`）**（3D 透明吧台挂机手冲、5 款交互手画拉花、3 杯现点现喝）与 📊 **今日打字战绩（`KCS-DAILY-STATS`）**（24h 效率曲线、下班打卡提醒与 1080×1440 专属猫咪战绩图）。
-- **100% 开源 · 纯本地零外网沙箱**：全部技能源码公开、安装强制 SHA-256 校验、运行期锁定 `connect-src 'none'` 零网络请求；输密码自动暂停计数，绝不记录或上传任何按键内容。
-- **AI 一键造技能 · 双渠道共建**：技能广场内置 AI 技能开发提示词，复制给任意 AI 即可快速创作新技能，欢迎通过 [GitHub（`qianyiai/KuroCat-Skills`）](https://github.com/qianyiai/KuroCat-Skills) 或 [腾讯云 CNB](https://cnb.cool/kurocat/KuroCat/-/tree/skills-mirror) 提交 PR 分享给全网用户！
-
-<p align="center">
-  <strong>🎬 <a href="https://kurocat.org/media/skills-v523-18s.mp4">观看 18s 猫猫咖啡厅 &amp; 打字战绩 1080P 原片 →</a></strong> &nbsp;·&nbsp;
-  <strong>🧩 <a href="https://kurocat.org/skills/">打开开源技能广场（kurocat.org/skills）→</a></strong><br />
-  <a href="https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-cafe">☕ 猫猫咖啡厅</a> &nbsp;·&nbsp;
-  <a href="https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/daily-typing-report">📊 今日打字战绩</a> &nbsp;·&nbsp;
-  <a href="https://kurocat.org/skills/">✦ 投稿我的技能</a> &nbsp;·&nbsp;
-  <a href="https://github.com/qianyiai/KuroCat-Skills">📦 技能源码仓</a>
-</p>
-
----
-
-<a id="skins"></a>
-
-## 🎨 社区皮肤与角色广场（免费领养 · 在线捏猫 · AI 投稿）
-
-<a href="https://kurocat.org/skins/" target="_blank" rel="noopener">
-  <img src="docs/skins-plaza-demo.webp" alt="KuroCat 社区皮肤与角色广场：免费领养 3D/2D 社区桌宠、饰品库、网页捏猫工坊与 AI 零代码投稿" width="100%" />
-</a>
-
-- **不止是猫，全网社区免费领养**：汇聚 **3D / 2D 参数猫** 与 **开放角色**（`sprite_2d` / `procedural_3d` / `glb_3d`，如像素柴犬、机甲猫、二次元形象等），复制 `KC-` 领养码即可在桌面端一键导入上桌。
-- **头饰 / 脸饰 / 颈饰自由叠戴**：内置光环、礼帽、墨镜、蝴蝶结等饰品库，3D 骨骼跟随与 2D 矢量实时同步，并按皮肤独立记忆。
-- **网页在线捏猫工坊 &amp; AI 零代码投稿**：浏览器免安装实时定制毛色、五官与配饰；也能把照片或脑洞发给 `豆包 / DeepSeek / Claude / Cursor`，AI 自动生成并投稿上架，获得专属领养码与作者署名。
-
-<p align="center">
-  <strong>🎨 <a href="https://kurocat.org/skins/">打开 KuroCat 皮肤广场免费领养（kurocat.org/skins）→</a></strong> &nbsp;·&nbsp;
-  <a href="https://kurocat.org/skins/?tab=accessories">🎩 饰品库</a> &nbsp;·&nbsp;
-  <a href="https://kurocat.org/skins/?tab=studio">🖌️ 网页捏猫工坊</a> &nbsp;·&nbsp;
-  <a href="https://kurocat.org/skins/?tab=api">✦ AI 捏宠投稿</a>
-</p>
-
----
-
-<a id="fishing"></a>
-
-## ⛵ 全新桌面帆船钓鱼 &amp; 鲜鱼猫条（`v5.1.9` 新玩法）
-
-<a href="https://kurocat.org/#fishing-demo" target="_blank" rel="noopener">
-  <img src="docs/fishing-demo.webp" alt="KuroCat v5.1.9 桌面帆船钓鱼实机演示：自动/手动绿条拉鱼、现钓现喂鲜鱼猫条幸运加持与神秘隐藏彩蛋" width="100%" />
-</a>
-
-- **打字攒竿出海**：日常敲满 **500 下键盘** 自动攒 1 根鱼竿，右键小猫即可开着 **3D / 2D 小帆船** 在桌面扬帆钓鱼（全皮肤通用，含水花与收线实录音效）。
-- **自动挂机 &amp; 手动控竿双模式**：上班可挂机全自动甩竿收鱼；想亲手过瘾也能随时按住控竿，玩「绿条追鱼」拉大鱼上船。
-- **现钓现喂猫条 + 神秘彩蛋**：钓到的鲜鱼直接变身 **三文鱼 / 鲜龙虾猫条**，喂给猫咪抱爪狂炫即触发 **幸运加持（下 3 杆稀有爆率提升）**，还有神秘隐藏道具等你亲自钓出！
-
-<p align="center">
-  <strong>🎬 <a href="https://kurocat.org/media/fishing-v519-18s.mp4">观看 18s 帆船钓鱼 1080P 60fps 含音效原片 →</a></strong> &nbsp;·&nbsp;
-  <a href="https://kurocat.org/#fishing-demo">⛵ 前往官网专题区观看</a>
-</p>
-
----
-
 <a id="mcp"></a>
 
 ## <img src="docs/icon-ai-companion.svg" width="24" height="24" align="absmiddle" alt="" /> AI 编程伴侣 &amp; 一键定制你家毛孩子 &nbsp;[![KuroCat MCP server on Glama](https://glama.ai/mcp/servers/qianyiai/KuroCat/badges/score.svg)](https://glama.ai/mcp/servers/qianyiai/KuroCat)
 
 ### 📡 连接 Agent，桌面实时显示任务进度（零 Token 原生 Hooks）
 
-<img src="docs/ai-companion-demo.webp" alt="KuroCat AI 编程伴侣：连接 Agent 实时显示多会话任务进度" width="100%" />
 
 - **多会话并行堆叠**：猫头正上方最多同时叠显 4 路 Agent 实时进度气泡（`💻 写代码` · `🧠 思考` · `⏳ 等你确认` · `✅ 完工` · `❌ 报错`），绝不遮挡猫咪。
 - **切出 IDE 也不漏审批**：AI 写代码时小猫自动狂敲键盘、跑命令尾巴敲 Enter；需要你点批准或任务完工时立刻亮灯 + 轻快提示音提醒。
@@ -220,6 +154,70 @@
 自定义猫咪配置保存在 `%APPDATA%\kuro-cat-pet\cats.json`（Windows）或 `~/Library/Application Support/kuro-cat-pet/cats.json`（macOS），支持手动编辑热重载。
 
 </details>
+
+---
+
+<a id="skills"></a>
+
+## 🧩 开源技能广场（一键技能码 · 零外网沙箱 · AI 共创）
+
+<a href="https://kurocat.org/skills/" target="_blank" rel="noopener">
+  <img src="docs/skills-demo.webp" alt="KuroCat 开源技能生态实机演示：☕ 猫猫咖啡厅 3D 透明吧台手冲与交互拉花 · 📊 今日打字战绩 24h 效率曲线与专属猫咪战绩图" width="100%" />
+</a>
+
+- **一键技能码安装 · 自动适配你的猫**：客户端右键 **「互动 → 技能」** 粘贴 `KCS-` 技能码即装即用（默认零预装不臃肿），所有技能都会自动用你当前正在养的猫咪（含社区皮肤与饰品）实时展示。
+- **首发两大官方技能**：☕ **猫猫咖啡厅（`KCS-CAT-CAFE`）**（3D 透明吧台挂机手冲、5 款交互手画拉花、3 杯现点现喝）与 📊 **今日打字战绩（`KCS-DAILY-STATS`）**（24h 效率曲线、下班打卡提醒与 1080×1440 专属猫咪战绩图）。
+- **100% 开源 · 纯本地零外网沙箱**：全部技能源码公开、安装强制 SHA-256 校验、运行期锁定 `connect-src 'none'` 零网络请求；输密码自动暂停计数，绝不记录或上传任何按键内容。
+- **AI 一键造技能 · 双渠道共建**：技能广场内置 AI 技能开发提示词，复制给任意 AI 即可快速创作新技能，欢迎通过 [GitHub（`qianyiai/KuroCat-Skills`）](https://github.com/qianyiai/KuroCat-Skills) 或 [腾讯云 CNB](https://cnb.cool/kurocat/KuroCat/-/tree/skills-mirror) 提交 PR 分享给全网用户！
+
+<p align="center">
+  <strong>🎬 <a href="https://kurocat.org/media/skills-v523-18s.mp4">观看 18s 猫猫咖啡厅 &amp; 打字战绩 1080P 原片 →</a></strong> &nbsp;·&nbsp;
+  <strong>🧩 <a href="https://kurocat.org/skills/">打开开源技能广场（kurocat.org/skills）→</a></strong><br />
+  <a href="https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/cat-cafe">☕ 猫猫咖啡厅</a> &nbsp;·&nbsp;
+  <a href="https://github.com/qianyiai/KuroCat-Skills/tree/main/skills/daily-typing-report">📊 今日打字战绩</a> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/skills/">✦ 投稿我的技能</a> &nbsp;·&nbsp;
+  <a href="https://github.com/qianyiai/KuroCat-Skills">📦 技能源码仓</a>
+</p>
+
+---
+
+<a id="skins"></a>
+
+## 🎨 社区皮肤与角色广场（免费领养 · 在线捏猫 · AI 投稿）
+
+<a href="https://kurocat.org/skins/" target="_blank" rel="noopener">
+  <img src="docs/skins-plaza-demo.webp" alt="KuroCat 社区皮肤与角色广场：免费领养 3D/2D 社区桌宠、饰品库、网页捏猫工坊与 AI 零代码投稿" width="100%" />
+</a>
+
+- **不止是猫，全网社区免费领养**：汇聚 **3D / 2D 参数猫** 与 **开放角色**（`sprite_2d` / `procedural_3d` / `glb_3d`，如像素柴犬、机甲猫、二次元形象等），复制 `KC-` 领养码即可在桌面端一键导入上桌。
+- **头饰 / 脸饰 / 颈饰自由叠戴**：内置光环、礼帽、墨镜、蝴蝶结等饰品库，3D 骨骼跟随与 2D 矢量实时同步，并按皮肤独立记忆。
+- **网页在线捏猫工坊 &amp; AI 零代码投稿**：浏览器免安装实时定制毛色、五官与配饰；也能把照片或脑洞发给 `豆包 / DeepSeek / Claude / Cursor`，AI 自动生成并投稿上架，获得专属领养码与作者署名。
+
+<p align="center">
+  <strong>🎨 <a href="https://kurocat.org/skins/">打开 KuroCat 皮肤广场免费领养（kurocat.org/skins）→</a></strong> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/skins/?tab=accessories">🎩 饰品库</a> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/skins/?tab=studio">🖌️ 网页捏猫工坊</a> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/skins/?tab=api">✦ AI 捏宠投稿</a>
+</p>
+
+---
+
+<a id="fishing"></a>
+
+## ⛵ 全新桌面帆船钓鱼 &amp; 鲜鱼猫条（`v5.1.9` 新玩法）
+
+<a href="https://kurocat.org/#fishing-demo" target="_blank" rel="noopener">
+  <img src="docs/fishing-demo.webp" alt="KuroCat v5.1.9 桌面帆船钓鱼实机演示：自动/手动绿条拉鱼、现钓现喂鲜鱼猫条幸运加持与神秘隐藏彩蛋" width="100%" />
+</a>
+
+- **打字攒竿出海**：日常敲满 **500 下键盘** 自动攒 1 根鱼竿，右键小猫即可开着 **3D / 2D 小帆船** 在桌面扬帆钓鱼（全皮肤通用，含水花与收线实录音效）。
+- **自动挂机 &amp; 手动控竿双模式**：上班可挂机全自动甩竿收鱼；想亲手过瘾也能随时按住控竿，玩「绿条追鱼」拉大鱼上船。
+- **现钓现喂猫条 + 神秘彩蛋**：钓到的鲜鱼直接变身 **三文鱼 / 鲜龙虾猫条**，喂给猫咪抱爪狂炫即触发 **幸运加持（下 3 杆稀有爆率提升）**，还有神秘隐藏道具等你亲自钓出！
+
+<p align="center">
+  <strong>🎬 <a href="https://kurocat.org/media/fishing-v519-18s.mp4">观看 18s 帆船钓鱼 1080P 60fps 含音效原片 →</a></strong> &nbsp;·&nbsp;
+  <a href="https://kurocat.org/#fishing-demo">⛵ 前往官网专题区观看</a>
+</p>
 
 ---
 
@@ -420,7 +418,7 @@ gh secret set MACOS_SIGNING_CERT_PASSWORD < /path/outside/repo/kurocat-signing/k
 - **🔐 Windows 代码签名**：免费代码签名由 [SignPath.io](https://signpath.io/) 提供，证书由 [SignPath Foundation](https://signpath.org/) 签发（Free code signing provided by [SignPath.io](https://signpath.io/), certificate by [SignPath Foundation](https://signpath.org/)），详见 [CODE_SIGNING_POLICY.md](CODE_SIGNING_POLICY.md)。
 - **🎨 皮肤广场代码贡献**：特别鸣谢 [@XunYeVicky](https://github.com/XunYeVicky) 对 [KuroCat 皮肤广场](https://kurocat.org/skins/) 及衣橱换装系统的代码贡献（含 #242, #284）。
 - **🛡️ 安全致谢**：特别感谢 [@orshih6](https://github.com/orshih6) 负责任地报告安全问题，协助提升 KuroCat 的安全性。
-- **社区贡献者**：特别感谢 [@XYZliang](https://github.com/XYZliang)、[@CandySunPlus](https://github.com/CandySunPlus)（#51）、[@Jack-GPT](https://github.com/Jack-GPT)（#47, #64）、[@Mangome](https://github.com/Mangome)（#67, #68）、[@Zyred9](https://github.com/Zyred9)（#42, #48）、[@bj-wangxiaoxiao](https://github.com/bj-wangxiaoxiao)（#65, #93）、[@hacksmo](https://github.com/hacksmo)（#45）、[@LiMuhua](https://github.com/LiMuhua)（#75）、[@wte-81](https://github.com/wte-81)（#56, #83, #111）、[@Perfect9s](https://github.com/Perfect9s)（#86, #180）、[@oitsukiii](https://github.com/oitsukiii)（#123）、[@hsm-lv](https://github.com/hsm-lv)（#141）、[@Fav](https://github.com/Fav)（#237）、[@XunYeVicky](https://github.com/XunYeVicky)（#242, #284、皮肤广场）、[@leebro7](https://github.com/leebro7)（#258, #306）、[@Wenliang-CHEN](https://github.com/Wenliang-CHEN)（#267, #275, #319）、[@nmnhut0208](https://github.com/nmnhut0208)（#276）、[@moamen-ui](https://github.com/moamen-ui)（#285，阿拉伯语 `ar-EG` 本地化）、[@mizyukuatu](https://github.com/mizyukuatu)（[KuroCat-Skills#1](https://github.com/qianyiai/KuroCat-Skills/issues/1)、`KCS-SALARY` 今日工资技能）、[@yushuaige](https://github.com/yushuaige)（[KuroCat-Skills#2](https://github.com/qianyiai/KuroCat-Skills/pull/2)、`KCS-WATER-REMIND` / `KCS-POTTY-BUDDY`）、[@Hxc0815](https://github.com/Hxc0815)（[KuroCat-Skills#3](https://github.com/qianyiai/KuroCat-Skills/pull/3)、`KCS-WORK-COUNTDOWN` / `KCS-DAILY-NOTE` / `KCS-KURO-CALC`）、[半夏](https://cnb.cool/banxia.abc)（`KCS-KEY-BADGES` / `KCS-TOMATO-CLOCK` / `KCS-SLACK-COUNTDOWN` / `KCS-TRAVEL-CAT` / `KCS-CAT-VITALS` / `KCS-WORD-TOWER` / `KCS-LUCKY-PAW`）、**YuS.**（`KCS-HYDRATE` 喝水久坐提醒技能）、[@nix18](https://github.com/nix18)（[KuroCat-Skills#6](https://github.com/qianyiai/KuroCat-Skills/pull/6)、`KCS-STARLIGHT-PINBALL` / `KCS-SKYWEAVE-ISLES`）、[@creamJelly](https://github.com/creamJelly)（`KCS-CAT-DIVINATION` / `KCS-CAT-RPS`）、[@IIIDreamer](https://github.com/IIIDreamer)（`KCS-CAT-GACHA`）、[@6htymnkz78-del](https://github.com/6htymnkz78-del)（`KCS-WOODEN-FISH`）、[@THEHSY1](https://github.com/THEHSY1)（`KCS-CAT-RACING`）、[@zhuaibai](https://github.com/zhuaibai)（`KCS-CAT-XMAS-TREE`）、[@weisss](https://github.com/weisss)（`KCS-PAY-TICKER`）、[@mawenshui](https://github.com/mawenshui)（`KCS-LIVE-SPEED` / `KCS-CAT-PROFILE`）、**缥缈**（`KCS-CATCH-DUCK` / `KCS-DUCK-ASK`）、**MM**（`KCS-CAT-GYM`）、**佳佳**（`KCS-TYPING-MOUSE`）、**伟大的Vinkt**（`KCS-CLOCK-OUT`）、**桃子**（`KCS-FIDGET-SPINNER`）、**CJP**（`KCS-CAT-AQUARIUM`）、**珊迪**（`KCS-CAT-MEMO`）、**不喝百事**（`KCS-TOILET-SLACK`）、**鸽鸽**（`KCS-CAT-COOK`）、**长弓玄**（`KCS-MIMI-GARDEN`）、**IOoOI**（`KCS-CAT-FARM`）、**你好**（`KCS-LUCK-DRAW`）、**Loran**（`KCS-IDLE-CAT-QUEST`）、**桃桃**（`KCS-FISH-POND`）、**野渡**（`KCS-CAT-BILLIARDS` / `KCS-CAT-GOMOKU`）、**此间无六耳**（`KCS-CAT-NOTES`）、**bbbbbbo**（`KCS-PIXEL-BREAKER`）、**情歌**（`KCS-SMOKE-LOG`）、**窗边栗子**（`KCS-CAT-BIANZHONG`）、**狼人**（`KCS-KITTY-MEMO`）、**无限进化**（`KCS-CAT-BAND`）、**牛马**（`KCS-SALARY-TICKER`）、**小蛤蟆**（`KCS-CYBER-WOODEN-FISH`）、[@851682852](https://github.com/851682852)（[KuroCat-Skills#33](https://github.com/qianyiai/KuroCat-Skills/pull/33)、`KCS-BI-WEEK-CALC`）、[@YuanXia119](https://github.com/YuanXia119)（#323、`KCS-DUAL-GOMOKU` 双猫五子棋）、[@lvboy1](https://github.com/lvboy1) & **阿洋**（[KuroCat-Skills#36](https://github.com/qianyiai/KuroCat-Skills/issues/36) / [CNB#67](https://cnb.cool/kurocat/KuroCat-Skills/-/issues/67)、`KCS-DUAL-SKETCH` 双猫你画我猜）、**又一冬**（[CNB PR #73](https://cnb.cool/kurocat/KuroCat-Skills/-/pulls/73)、`KCS-DUAL-BILLIARDS` 双猫黑八）、[@jinhuizi0308-tech](https://github.com/jinhuizi0308-tech)（匿名小铲屎官，[KuroCat-Skills#43](https://github.com/qianyiai/KuroCat-Skills/issues/43)、`KCS-CAT-2048` 猫猫 2048）、**鹿台阁**（[CNB Issue #75](https://cnb.cool/kurocat/KuroCat-Skills/-/issues/75)、`KCS-DUAL-XIANGQI` 双猫象棋）、**派小星**（[CNB PR #84](https://cnb.cool/kurocat/KuroCat-Skills/-/pulls/84)、`KCS-DUAL-CHESS` 双猫国际象棋）、**电子芝士（ZekeLin）**（[CNB Issue #99](https://cnb.cool/kurocat/KuroCat-Skills/-/issues/99)、`KCS-MEOW-FRENCH` 喵语法语）、**小曲**（[CNB Issue #87](https://cnb.cool/kurocat/KuroCat-Skills/-/issues/87)、`KCS-SNOWMAN-GUARD` 雪境双猫·雪人保卫战）、**百里**（[CNB Issue #93](https://cnb.cool/kurocat/KuroCat-Skills/-/issues/93)、`KCS-DUAL-JUNGLE` 双猫斗兽棋）、[@DPurple](https://github.com/DPurple)（#338 大肥鱼高清重绘）、[@liran7318-afk](https://github.com/liran7318-afk)（#349, #352 Windows 置顶加固）、[@shinj915](https://github.com/shinj915)（#353 韩语补全, #354 GLB 3D 表情校准）、[@dev-stewie](https://github.com/dev-stewie)（真 3D GLB 引擎适配建议与测试反馈、`KC3D-V5B3FB` 马尔济斯·元宝）。
+- **社区贡献者**：特别感谢 [@XYZliang](https://github.com/XYZliang)、[@CandySunPlus](https://github.com/CandySunPlus)（#51）、[@Jack-GPT](https://github.com/Jack-GPT)（#47, #64）、[@Mangome](https://github.com/Mangome)（#67, #68）、[@Zyred9](https://github.com/Zyred9)（#42, #48）、[@bj-wangxiaoxiao](https://github.com/bj-wangxiaoxiao)（#65, #93）、[@hacksmo](https://github.com/hacksmo)（#45）、[@LiMuhua](https://github.com/LiMuhua)（#75）、[@wte-81](https://github.com/wte-81)（#56, #83, #111）、[@Perfect9s](https://github.com/Perfect9s)（#86, #180）、[@oitsukiii](https://github.com/oitsukiii)（#123）、[@hsm-lv](https://github.com/hsm-lv)（#141）、[@Fav](https://github.com/Fav)（#237）、[@XunYeVicky](https://github.com/XunYeVicky)（#242, #284、皮肤广场）、[@leebro7](https://github.com/leebro7)（#258, #306）、[@Wenliang-CHEN](https://github.com/Wenliang-CHEN)（#267, #275, #319）、[@nmnhut0208](https://github.com/nmnhut0208)（#276）、[@moamen-ui](https://github.com/moamen-ui)（#285，阿拉伯语 `ar-EG` 本地化）、[@mizyukuatu](https://github.com/mizyukuatu)（[KuroCat-Skills#1](https://github.com/qianyiai/KuroCat-Skills/issues/1)、`KCS-SALARY` 今日工资技能）、[@yushuaige](https://github.com/yushuaige)（[KuroCat-Skills#2](https://github.com/qianyiai/KuroCat-Skills/pull/2)、`KCS-WATER-REMIND` / `KCS-POTTY-BUDDY`）、[@Hxc0815](https://github.com/Hxc0815)（[KuroCat-Skills#3](https://github.com/qianyiai/KuroCat-Skills/pull/3)、`KCS-WORK-COUNTDOWN` / `KCS-DAILY-NOTE` / `KCS-KURO-CALC`）、[半夏](https://cnb.cool/banxia.abc)（`KCS-KEY-BADGES` / `KCS-TOMATO-CLOCK` / `KCS-SLACK-COUNTDOWN` / `KCS-TRAVEL-CAT` / `KCS-CAT-VITALS` / `KCS-WORD-TOWER` / `KCS-LUCKY-PAW`）、**YuS.**（`KCS-HYDRATE` 喝水久坐提醒技能）、[@nix18](https://github.com/nix18)（[KuroCat-Skills#6](https://github.com/qianyiai/KuroCat-Skills/pull/6)、`KCS-STARLIGHT-PINBALL` / `KCS-SKYWEAVE-ISLES`）、[@creamJelly](https://github.com/creamJelly)（`KCS-CAT-DIVINATION` / `KCS-CAT-RPS`）、[@IIIDreamer](https://github.com/IIIDreamer)（`KCS-CAT-GACHA`）、[@6htymnkz78-del](https://github.com/6htymnkz78-del)（`KCS-WOODEN-FISH`）、[@THEHSY1](https://github.com/THEHSY1)（`KCS-CAT-RACING`）、[@zhuaibai](https://github.com/zhuaibai)（`KCS-CAT-XMAS-TREE`）、[@weisss](https://github.com/weisss)（`KCS-PAY-TICKER`）、[@mawenshui](https://github.com/mawenshui)（`KCS-LIVE-SPEED` / `KCS-CAT-PROFILE`）、**缥缈**（`KCS-CATCH-DUCK` / `KCS-DUCK-ASK`）、**MM**（`KCS-CAT-GYM`）、**佳佳**（`KCS-TYPING-MOUSE`）、**伟大的Vinkt**（`KCS-CLOCK-OUT`）、**桃子**（`KCS-FIDGET-SPINNER`）、**CJP**（`KCS-CAT-AQUARIUM`）、**珊迪**（`KCS-CAT-MEMO`）、**不喝百事**（`KCS-TOILET-SLACK`）、**鸽鸽**（`KCS-CAT-COOK`）、**长弓玄**（`KCS-MIMI-GARDEN`）、**IOoOI**（`KCS-CAT-FARM`）、**你好**（`KCS-LUCK-DRAW`）、**Loran**（`KCS-IDLE-CAT-QUEST`）、**桃桃**（`KCS-FISH-POND`）、**野渡**（`KCS-CAT-BILLIARDS` / `KCS-CAT-GOMOKU`）、**此间无六耳**（`KCS-CAT-NOTES`）、**bbbbbbo**（`KCS-PIXEL-BREAKER`）、**情歌**（`KCS-SMOKE-LOG`）、**窗边栗子**（`KCS-CAT-BIANZHONG`）、**狼人**（`KCS-KITTY-MEMO`）、**无限进化**（`KCS-CAT-BAND`）、**牛马**（`KCS-SALARY-TICKER`）、**小蛤蟆**（`KCS-CYBER-WOODEN-FISH`）、[@851682852](https://github.com/851682852)（[KuroCat-Skills#33](https://github.com/qianyiai/KuroCat-Skills/pull/33)、`KCS-BI-WEEK-CALC`）、[@YuanXia119](https://github.com/YuanXia119)（#323、`KCS-DUAL-GOMOKU` 双猫五子棋 / [KuroCat-Skills#71](https://github.com/qianyiai/KuroCat-Skills/pull/71) `KCS-MEOW-JINHUA` 喵金花）、[@lvboy1](https://github.com/lvboy1) & **阿洋**（[KuroCat-Skills#36](https://github.com/qianyiai/KuroCat-Skills/issues/36) / [CNB#67](https://cnb.cool/kurocat/KuroCat-Skills/-/issues/67)、`KCS-DUAL-SKETCH` 双猫你画我猜）、**又一冬**（[CNB PR #73](https://cnb.cool/kurocat/KuroCat-Skills/-/pulls/73)、`KCS-DUAL-BILLIARDS` 双猫黑八）、[@jinhuizi0308-tech](https://github.com/jinhuizi0308-tech)（匿名小铲屎官，[KuroCat-Skills#43](https://github.com/qianyiai/KuroCat-Skills/issues/43)、`KCS-CAT-2048` 猫猫 2048）、**鹿台阁**（[CNB Issue #75](https://cnb.cool/kurocat/KuroCat-Skills/-/issues/75)、`KCS-DUAL-XIANGQI` 双猫象棋）、**派小星**（[CNB PR #84](https://cnb.cool/kurocat/KuroCat-Skills/-/pulls/84)、`KCS-DUAL-CHESS` 双猫国际象棋）、**电子芝士（ZekeLin）**（[CNB Issue #99](https://cnb.cool/kurocat/KuroCat-Skills/-/issues/99)、`KCS-MEOW-FRENCH` 喵语法语）、**小曲**（[CNB Issue #87](https://cnb.cool/kurocat/KuroCat-Skills/-/issues/87)、`KCS-SNOWMAN-GUARD` 雪境双猫·雪人保卫战）、**百里**（[CNB Issue #93](https://cnb.cool/kurocat/KuroCat-Skills/-/issues/93)、`KCS-DUAL-JUNGLE` 双猫斗兽棋）、[@DPurple](https://github.com/DPurple)（#338 大肥鱼高清重绘）、[@liran7318-afk](https://github.com/liran7318-afk)（#349, #352 Windows 置顶加固）、[@shinj915](https://github.com/shinj915)（#353 韩语补全, #354 GLB 3D 表情校准）、[@dev-stewie](https://github.com/dev-stewie)（真 3D GLB 引擎适配建议与测试反馈、`KC3D-V5B3FB` 马尔济斯·元宝）。
 
 ---
 
