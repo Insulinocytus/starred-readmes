@@ -35,6 +35,8 @@ Ovis runs on the computer where your agents work, and your phone or any browser 
 
 ## Install
 
+**With the app:** download it for [Mac with Apple silicon](https://ovis.sh/Ovis-mac-arm64.dmg), [Mac with Intel](https://ovis.sh/Ovis-mac-x64.dmg), [Windows](https://ovis.sh/Ovis-win-x64.exe) or Linux ([.deb](https://ovis.sh/Ovis-linux-x64.deb), [AppImage](https://ovis.sh/Ovis-linux-x64.AppImage)), open it and choose **This computer**. It sets Ovis up, and answers your agents from the tray. Where Ovis is installed already, it opens that one. [The desktop app →](docs/guide.md#the-desktop-app)
+
 **In a terminal,** in three steps:
 
 1. **Install:** `curl -fsSL https://ovis.sh/install.sh | sh` on Linux or macOS, or `irm https://ovis.sh/install.ps1 | iex` in PowerShell on Windows.
@@ -92,6 +94,10 @@ Sign in to your Ovis account with GitHub, Google or Apple (your first sign-in ma
 ## Thanks
 
 Built on [herdr](https://github.com/herdrdev/herdr), with inspiration from [chatmux](https://github.com/devswha/chatmux), and powered by [libghostty](https://github.com/ghostty-org/ghostty), [React](https://react.dev), [Bun](https://bun.sh) and [Lucide](https://lucide.dev). Thanks to everyone who has contributed, including [@Yoonwoo-Ha](https://github.com/Yoonwoo-Ha), and to [@sanguneo](https://github.com/sanguneo), who helped design the icon and the website.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org). Ovis is applying for it, so the Windows programs are not signed yet. [The policy](docs/code-signing.md) says what is signed, who approves it and what Ovis sends.
 
 ## License
 

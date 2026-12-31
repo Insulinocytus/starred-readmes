@@ -8,7 +8,7 @@
 
 ScribeCrate is a self-hosted speech-to-text API for transcribing audio, generating subtitles, and translating speech into English. It provides OpenAI-compatible transcription and translation endpoints using [Whisper](https://github.com/openai/whisper) models, powered by [faster-whisper](https://github.com/SYSTRAN/faster-whisper). Deploy with Docker on CPU or an NVIDIA GPU.
 
-> Previously known as `docker-whisper`, maintained by [hwdsl2](https://github.com/hwdsl2). The Docker image name remains `hwdsl2/whisper-server`.
+🎬 **Featured on [Linus Tech Tips](https://www.youtube.com/watch?v=zjON__Yeak0&t=169s)** — See how the LTT team used ScribeCrate to build a self-hosted alternative to a $6,000/year transcription subscription.
 
 **Features:**
 
@@ -25,7 +25,7 @@ ScribeCrate is a self-hosted speech-to-text API for transcribing audio, generati
 
 **Try it online:** [Open in Colab](https://selfhostedaistack.com/scribecrate-notebook) (no Docker or local installation required)
 
-Also available as part of the [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack), which deploys a complete self-hosted AI stack with a single command.
+**Also available:** [ScribeCrate Live](https://github.com/hwdsl2/scribecrate-live) for real-time speech-to-text, [SpeakCrate](https://github.com/hwdsl2/speakcrate) for text-to-speech, and [Self-Hosted AI Stack](https://github.com/hwdsl2/self-hosted-ai-stack) for a complete voice pipeline.
 
 > 📘 **The Self-Hosted AI Builder’s Guide** shows how to configure this service and connect it to other self-hosted AI tools. **Ebook now $0.99** on [Kindle](https://books2read.com/aiguide?store=amazon) and [Google Play](https://books2read.com/aiguide?store=google) · [Paperback](https://books2read.com/aiguide?store=amazon-paperback&format=PAPERBACK)
 
@@ -594,7 +594,7 @@ All server data is stored in the Docker volume (`/var/lib/whisper` inside the co
 
 Back up the Docker volume to preserve downloaded models. Models are large (145 MB – 3 GB) and can take several minutes to download on first start; preserving the volume avoids re-downloading on container recreation.
 
-**Tip:** The `/var/lib/whisper` volume uses the same HuggingFace cache layout as `docker-whisper-live`'s `/var/lib/whisper-live` volume. If you have already downloaded a model with `docker-whisper-live`, you can bind-mount the same volume directory to avoid re-downloading.
+**Tip:** The `/var/lib/whisper` volume uses the same HuggingFace cache layout as ScribeCrate Live's `/var/lib/whisper-live` volume. If you have already downloaded a model with ScribeCrate Live, you can bind-mount the same volume directory to avoid re-downloading.
 
 ## Managing the server
 

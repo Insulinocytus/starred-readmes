@@ -77,9 +77,16 @@ A cached mise older than `min_version` is replaced with the newest release that
 older. A cached mise at or above `min_version` is kept as before. Setting
 `version` to a release older than `min_version` fails the step.
 
+You don't need the input for a
+[`min_version` in `mise.toml`](https://mise.jdx.dev/configuration.html#minimum-mise-version).
+When `version` is not set, the action reads it from the config files in the
+working directory and its parents in the workspace, and uses the newest of those
+and the input. It does not look in `conf.d` directories or included files.
+
 This also lets one release through `minimum_release_age` early. If mise
 2026.12.0 shipped an hour ago, `min_version: 2026.12.0` installs it now, and
-releases after it still wait out the age as usual.
+releases after it still wait out the age as usual. A `min_version` in `mise.toml`
+does the same.
 
 ### Oldest mise without a pinned `version`
 
@@ -615,6 +622,26 @@ What goes into each pull request, and whether it merges by itself, is set by
   allow GitHub Actions to create pull requests in the repository settings. Pull
   requests opened that way do not start your other workflows. To publish with a
   personal access token instead, pass it as `token`.
+- **App without a private key.** An app that an organization owns can log in with
+  GitHub Actions OIDC, so there is no key to store. This is a
+  [GitHub public preview](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/workload-federation-in-github-apps)
+  and may change. An app owned by a personal account still needs its key.
+  1. Make the app installable only on the organization that owns it, and install
+     it on the repository.
+  2. [Add a workload federation policy](https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/creating-a-workload-federation-policy-for-a-github-app)
+     to the app. Each policy names one workflow file in one repository, one
+     branch, and the events. Pick this workflow, the default branch, and the
+     events the workflow uses: `schedule`, `workflow_dispatch`, `push` and
+     `issue_comment` for the one above.
+  3. Add `id-token: write` to the workflow's `permissions`, next to the ones
+     above, and leave out `app_private_key`.
+
+  Any code in the job that can request an OIDC token can act as the app, with
+  all of the app's permissions. The action removes the OIDC variables from the
+  environment of the tools that `mise upgrade --pr` runs, but that does not stop
+  a malicious tool, which can read them from another process. The step before it,
+  which installs the tools in `mise.toml`, still has them. Give the app only the
+  permissions it needs, and add no other steps to the job.
 - **Dependency dashboard.** With `dashboard = true` in `[upgrade_prs]`, mise
   keeps one issue that lists the open, waiting, closed and failed updates. This
   needs a mise release that includes
