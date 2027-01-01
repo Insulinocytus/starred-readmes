@@ -62,6 +62,33 @@ make integration-test    # 先构建 CLI，再运行 4 套件 29 个用例
 make version             # 运行 CLI --version
 ```
 
+### macOS 打开 GUI 提示“无法打开”或“已损坏”
+
+**现象**：从 Release 页面下载 `.dmg`（或自己编译的 `.app`）后，将「深蓝词库转换」拖入「应用程序」，首次双击时 macOS 弹出“无法打开‘深蓝词库转换’，因为无法验证开发者”“Apple 无法检查其是否包含恶意软件”，甚至“已损坏，无法打开”。
+
+**原因**：发布包未使用 Apple Developer 证书签名并经过苹果公证（Notarization）。macOS Gatekeeper 会给从浏览器、聊天软件等渠道下载的文件加上隔离属性（`com.apple.quarantine`），未签名/未公证的应用触发隔离检查后就会被拦截，提示“已损坏”也是这一机制导致的，并不代表文件真的损坏。DMG 内也附带了一份「首次打开说明.txt」。
+
+**解决方法**（三选一）：
+
+1. **终端去隔离（推荐，最直接）**：先确认 App 已拖入「应用程序」，然后在「终端」执行：
+   ```bash
+   xattr -cr "/Applications/深蓝词库转换.app"
+   open "/Applications/深蓝词库转换.app"
+   ```
+
+2. **系统设置放行**：先在「应用程序」中右键（或按住 Control 点击）「深蓝词库转换」→「打开」，确认一次；若仍被拦截，打开「系统设置 → 隐私与安全性」，在“安全性”区域点击「仍要打开」。
+
+3. **重签名后打开**：若去隔离后仍提示签名问题，可做 ad-hoc 重签名：
+   ```bash
+   codesign --force --deep --sign - "/Applications/深蓝词库转换.app"
+   xattr -cr "/Applications/深蓝词库转换.app"
+   open "/Applications/深蓝词库转换.app"
+   ```
+
+> 注意：`xattr -cr` 会绕过 Gatekeeper 隔离检查，请只对从本仓库官方 Release 下载或自己编译的应用执行。
+
+如果是直接运行命令行二进制 `imewlconverter` 遇到同样问题，也可执行 `xattr -cr ./imewlconverter` 去除隔离属性。
+
 ## 支持列表
 
 > 以下按输入法工具归类列出主要支持对象。完整的格式代码、显示名与导入/导出能力以下方「格式代码速查表」为准，也可运行 `--list-formats` 查看当前版本实际注册的格式。
@@ -135,17 +162,17 @@ PC 端：
 
 ### GUI 程序的命令行模式
 
-`imewlconverter-gui` 支持双模式：
+GUI 程序支持双模式（开发构建产物为 `imewlconverter-gui`，Windows 发布 zip 内名为 `深蓝词库转换.exe`）：
 
-- **双击运行**（无参数）：打开 Slint 图形界面
+- **双击运行**（无参数）：以窗口子系统直接打开 Slint 图形界面，**不会弹出黑色控制台窗口**
 - **带参数运行**：委托 `imewl-app` 的 CLI 运行器，输出与退出码和 `imewlconverter` 一致
 
 ```bat
-imewlconverter-gui.exe --help
-imewlconverter-gui.exe -i scel -o qqpy -O output.txt input.scel
+深蓝词库转换.exe --help
+深蓝词库转换.exe -i scel -o qqpy -O output.txt input.scel
 ```
 
-> 注意：Windows 下 GUI 程序为窗口子系统，输出通过附着父控制台（AttachConsole）实现。交互式命令行（cmd、PowerShell、Windows Terminal）下输出可见，但**不支持输出重定向和管道**（`imewlconverter-gui.exe --help > help.txt` 会得到空文件）。需要重定向/管道/脚本调用的场景请使用 `imewlconverter.exe`。
+> 注意：Windows 下 GUI 程序链接为窗口子系统。带参数时通过 `AttachConsole` 附着父控制台输出，管道与文件重定向（如 `深蓝词库转换.exe --help > help.txt`）同样可用；不过在 cmd/PowerShell 交互式终端中 Windows 不会阻塞等待 GUI 子系统进程结束，提示符可能先于输出出现，因此脚本、批处理与自动化场景仍推荐使用原生控制台程序 `imewlconverter.exe`。
 
 ### 基本语法
 
@@ -254,6 +281,16 @@ imewlconverter -i sgpy -o bcd -O output.bcd input.txt
 imewlconverter -i scel -o ggpy -O output.txt file1.scel file2.scel file3.scel
 ```
 
+**合并多个词库，全局去重后按词频降序导出**
+
+```bash
+imewlconverter -i scel -o rime --dedup --sort rank:desc -O output.yaml file1.scel file2.scel
+```
+
+- `--dedup` 默认按词语和转换后的主编码去重，保留同词异码。纯词表（如 `word`）自动按词语去重。可用 `--dedup=word` 或 `--dedup=word-code` 指定规则。重复项保留词频最高的一条，同频取最早出现的一条，位置以该组首次出现为准。
+- `--sort` 可按词语（`word`，Unicode 顺序）、主编码（`code`）或词频（`rank`）排序。默认升序（`:asc`），加 `:desc` 降序。排序值相同的词条保持原有顺序。需要分组或索引的格式仍按格式要求组织数据。
+- 两项可单独使用。合并输出时跨输入文件处理，输出到目录时每个文件独立处理。未指定时不去重，沿用目标格式的默认顺序。
+
 **批量转换到目录**（输出目录以 `/` 结尾）：
 
 ```bash
@@ -287,7 +324,7 @@ imewlconverter -i scel -o gboard --shuangpin xiaohe -O output.txt input.scel
 
 可用方案：`full`（全拼，默认）、`xiaohe`、`ziranma`、`microsoft`/`ms`、`abc`、`ziguang`、`pyjj`、`xingkong`、`daniu`、`xiaolang`，也可直接传 `Shuangpin.txt` 表头的中文名（如 `小鹤双拼`）。Slint GUI 主窗口的「双拼方案」下拉框等价于该选项。
 
-`--shuangpin` 只作用于拼音编码；若 `-t/--code-type` 或目标格式推断出五笔/郑码等非拼音编码，命令会直接报错而不是静默忽略。
+`--shuangpin` 只作用于 `CodeType.Pinyin` 与 `NoCode`；地球拼音、万象拼音虽属拼音类编码，同样与双拼方案冲突。若 `-t/--code-type` 或目标格式推断出五笔/郑码等非拼音编码，命令会直接报错（`invalid-spec`，退出码 1）而不是静默忽略。
 
 注意双拼码不可逆（多个全拼可能映射到同一双拼码），本工具不做无损反解。若需要全拼词库，请从**不带编码**的源重新转换，例如 `-i word`（无拼音纯汉字）配合 `-t pinyin`，或 `-i gboard`（该格式导入的编码被视为用户自定义，管道会按汉字重新生成全拼）。若源格式把编码标为拼音（如 `self`），已有编码会被保留，`-t pinyin` 不会强制覆盖。
 
@@ -372,7 +409,7 @@ cd tests/integration && IMEWL_CLI="$(cd .. && pwd)/target/release/imewlconverter
 
 ## 许可证
 
-项目版权：Copyright (C) 2010-2026 studyzy (深蓝, 曾毅)。
+项目版权：Copyright (C) 2010-2027 studyzy (深蓝, 曾毅)。
 
 本项目采用 **GPLNC-1.0**（GPLv3-Derived Copyleft + NO CLAUDE License，PerryLink edition，修订日期 2026-12-21；`LicenseRef-PerryLink-GPLNC-1.0`）发布。完整条款见 [LICENSE](LICENSE) 与 [NOTICE](NOTICE)，第三方声明、Slint/OpenCC 许可全文与数据来源说明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
 

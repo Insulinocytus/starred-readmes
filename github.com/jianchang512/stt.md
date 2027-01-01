@@ -22,6 +22,8 @@
 
 fast-whisper 开源模型有 tiny/base/small/medium/large-v3, 内置 tiny 模型，tiny->large-v3识别效果越来越好，但所需计算机资源也更多，根据需要可自行下载后解压到 models 目录下即可。
 
+识别中文请选多语言模型，例如 `small` 或 `large-v3`，并把发音语言设为中文。默认列表里的 [`distil-whisper-large-v2`](https://huggingface.co/distil-whisper/distil-large-v2) 和 [`distil-whisper-large-v3`](https://huggingface.co/distil-whisper/distil-large-v3) 虽然没有 `.en` 后缀，官方模型也只支持英语。
+
 
 
 # 视频演示
@@ -45,7 +47,9 @@ https://github.com/jianchang512/stt/assets/3378335/d716acb6-c20c-4174-9620-f574a
 
 4. 点击页面中的上传区域，在弹窗中找到想识别的音频或视频文件，或直接拖拽音频视频文件到上传区域，然后选择发生语言、文本输出格式、所用模型，点击“立即开始识别”，稍等片刻，底部文本框中会以所选格式显示识别结果
 
-5. 如果机器拥有英伟达GPU，并正确配置了CUDA环境，将自动使用CUDA加速
+5. 默认使用 CPU。如果已为 NVIDIA 显卡配置好 CUDA，请打开解压目录中的 `set.ini`（如 `E:/stt/set.ini`），将 `devtype=cpu` 改为 `devtype=cuda`，保存后重启 `start.exe`。
+
+   也可以在网页的「识别设备」里选 CPU 或 CUDA。点击「立即识别」后，同一浏览器会为这个地址记住选择。选「默认」可恢复跟随 `set.ini` 的 `devtype`。网页选择只影响新提交的网页任务，不改配置文件和两个 API 的设置。使用 CUDA 前仍需配置好 NVIDIA 运行环境。
 
 
 # Docker 部署（CPU）
@@ -91,6 +95,12 @@ docker run --rm --name stt-local --cpus=2 -p 127.0.0.1:9977:9977 -v stt-models:/
 
    如果只需要启动服务，在 `set.ini` 中设置 `open_browser=false` 后重启。仍可手动访问 `web_address` 配置的地址。默认值为 `true`。
 
+
+## 纯文字行末标点
+
+在 `set.ini` 中设置 `text_line_punctuation=。` 后重启。网页和两个 API 选择纯文字（`text`）时，如果一行以汉字、字母或数字结尾，就补上指定的标点。例如「明天出发」会变成「明天出发。」，「几点出发？」保持原样。
+
+可选 `。`、`.`、`，` 或 `,`，留空时保留模型原文。此选项按识别片段逐行处理，不判断语义或补充句中标点，不影响 SRT 和 JSON。
 
 ## 可选的字幕切分
 
@@ -161,6 +171,12 @@ subtitle_gap_ms=800
 
 这个选项不会删除以前的文件或网页排队任务。进程被强制终止时临时目录可能残留。
 
+### API 并发
+
+默认 `api_workers=1` 保持原来的处理方式。如需同时处理多个 API 请求，可在 `set.ini` 设置 `api_workers=2` 后重启服务。`/api` 和 `/v1/audio/transcriptions` 共用两个工作线程，同时运行的转码和识别步骤合计最多两个。每个请求仍等待自己的结果，网页识别队列仍串行处理。
+
+并发模式下，`/api` 会给上传文件分配独立文件名，避免同名文件互相覆盖。`cleanup=true` 仍只清理当前请求。每次识别会单独加载模型，请先准备好本地模型，从小并发量开始，根据内存和显存占用调整。资源不足时改回 `1`。
+
 ### 批量上传和长音频
 
 网页可以一次选择多个文件，上传完成后点击「立即开始识别」。`/api` 每次接收一个文件。
@@ -186,6 +202,48 @@ with open("第一段.wav", "rb") as audio:
 response.raise_for_status()
 print(response.json())
 ```
+
+### 在浏览器里用 JavaScript 调用 /api
+
+启动服务后，把下面的代码保存为项目内的 `static/example.html`，从 `http://127.0.0.1:9977/static/example.html` 打开。若改过服务地址，请换成自己的地址。先准备好 `base` 模型，或改用已安装的模型。
+
+```html
+<meta charset="utf-8">
+<input type="file" id="audio" accept="audio/*,video/*">
+<pre id="result"></pre>
+<script>
+const input = document.querySelector("#audio");
+const result = document.querySelector("#result");
+input.onchange = async () => {
+  const file = input.files[0];
+  if (!file) return;
+  const form = new FormData();
+  form.append("file", file);
+  form.append("model", "base");
+  form.append("language", "zh");
+  form.append("response_format", "text");
+  form.append("cleanup", "true");
+  input.disabled = true;
+  result.textContent = "正在识别…";
+  try {
+    const response = await fetch("/api", { method: "POST", body: form });
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    const reply = await response.json();
+    if (reply.code !== 0) throw new Error(reply.msg);
+    result.textContent = reply.data || "未识别到文字";
+  } catch (error) {
+    result.textContent = error.message;
+  } finally {
+    input.value = "";
+    input.disabled = false;
+  }
+};
+</script>
+```
+
+让浏览器为 `FormData` 生成带分隔符的 `Content-Type`。即使选择纯文字，`/api` 仍返回 JSON，文字在 `data` 里。看到临时文件只说明上传已开始，转码和识别结束后才会返回结果。
+
+示例使用同源相对地址。直接双击 HTML 文件或从其他端口打开页面时，请检查浏览器开发者工具中的请求地址和跨域错误。`no-cors` 模式下脚本无法读取响应正文。
 
 # 兼容 openai 语音转文字接口
 

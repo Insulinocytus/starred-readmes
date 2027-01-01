@@ -969,6 +969,7 @@ Hosted skills
 - **[igamingsychov/watch-igaming](https://github.com/igamingsychov/watch-igaming)**: Source for `watch-igaming`.
 - **[imuratalpay/ghost-cursor](https://github.com/imuratalpay/ghost-cursor)**: Source for `ghost-record`.
 - **[imuratalpay/ui-diff](https://github.com/imuratalpay/ui-diff)**: Source for `ui-diff`.
+- **[ivan-magda/mobile-design-skills](https://github.com/ivan-magda/mobile-design-skills)**: Source for `mobile-design-android`.
 - **[jackpan123/architecture-diagram-skill](https://github.com/jackpan123/architecture-diagram-skill)**: Source for `architecture-diagram-svg`.
 - **[jackpas23/pitstop](https://github.com/jackpas23/pitstop)**: Source for `pitstop-queue-review`.
 - **[jcamara-oink/bebee-mcp-docs](https://github.com/jcamara-oink/bebee-mcp-docs)**: Source for `bebee-jobs-salaries`.
@@ -978,6 +979,7 @@ Hosted skills
 - **[jooliperbush/foliyo-mcp](https://github.com/jooliperbush/foliyo-mcp)**: Source for `foliyo`.
 - **[juneyaooo/rea-video](https://github.com/juneyaooo/rea-video)**: Source for `rea-video`.
 - **[justluan1/paper-research](https://github.com/justluan1/paper-research)**: Source for `paper-research`.
+- **[k-dense-ai/scientific-agent-skills](https://github.com/k-dense-ai/scientific-agent-skills)**: Source for `scientific-critical-thinking`.
 - **[keviniscool-boy/onboard](https://github.com/keviniscool-boy/onboard)**: Source for `onboard`.
 - **[kevinmmiddleton/unpaid-intern](https://github.com/kevinmmiddleton/unpaid-intern)**: Source for `unpaid-intern`.
 - **[kirakila7/dsh-oceandive](https://github.com/kirakila7/dsh-oceandive)**: Source for `oceandive`.
@@ -1022,6 +1024,7 @@ Hosted skills
 - **[primitivesystemsdev/examples](https://github.com/primitivesystemsdev/examples)**: Source for `approved-job-receipt`.
 - **[prostoandriuha/skill-savings-tracker](https://github.com/prostoandriuha/skill-savings-tracker)**: Source for `antigravity-transcript-audit`.
 - **[r7lab/pqc-radar](https://github.com/r7lab/pqc-radar)**: Source for `pqc-radar`.
+- **[rajrules21/sre-agent-skills](https://github.com/rajrules21/sre-agent-skills)**: Source for `promql-alert-noise-auditor`.
 - **[reify-engine/reify-agent-skill](https://github.com/reify-engine/reify-agent-skill)**: Source for `reify-deterministic-3d`.
 - **[rhinorescuejason-cpu/ai-video-agent-skills](https://github.com/rhinorescuejason-cpu/ai-video-agent-skills)**: Source for `astra-edl-to-resolve-premiere`, `astra-rendered-draft-av-review`, `astra-video-rough-cut-budget-guard`, `autoclip-mcp-local-clipper`, `editroom-mcp-mac-shorts-workflow`, `faster-whisper-karaoke-silence-cutter`, `ffmpeg-bgm-auto-duck-loop`, `ffmpeg-lufs-voiceover-mastering`, `ffmpeg-screen-recording-zoom-polish`, `instagram-reels-45-loop-packaging`, `local-video-multilang-dub-sync`, `openshorts-local-clip-pipeline`, `podcast-splitscreen-916-reframe`, `shorts-safezone-ass-caption-engine`, `trelis-streaming-tts-voice-clone`, `voxcpm-local-voice-design-clone`, `whisperx-diarized-captions`, `x-phoenix-native-video-packager`, `youtube-shorts-originality-firstframe-audit`.
 - **[rrrrrremy/partspec-mcp](https://github.com/rrrrrremy/partspec-mcp)**: Source for `partspec`.
@@ -1168,6 +1171,7 @@ Hosted skills
 - **[Technology Mapping](https://github.com/AlphaMao1/AlphaMao-technology-mapping)** traces links between research papers, labs and spin-offs and presents them in research maps and slides. This MIT project uses public research APIs and local rendering tools. Submitted by the author, @AlphaMao1.
 - **[MakersMCP](https://github.com/MakersMCP/makersmcp)** provides MIT-licensed tools for product screenshots, launch videos, audio and press kits. Local tools use Node.js and may require Chrome or FFmpeg. The optional hosted service requires an account and offers a paid plan. _Submitted by the maintainer of MakersMCP._
 - **[Remembrancer](https://github.com/DreamArkInc/remembrance-skills)** is an Apache-2.0 entry skill for finding reviewed coding skills through [Remembrance over MCP](https://remembrance.dev/docs/remembrancer#opt-mcp). For example, use the public `web-ui-ux-qa` skill to check the keyboard focus order of a form, and check again after adding a field. A search sends a task description to the hosted Remembrance registry, and the tools can also submit feedback and lessons there. Public lookup needs no account. _Submitted by DreamArk, the maker of Remembrance._
+- **[GPT Review](https://github.com/a47968207-hash/gpt-review)**: MIT-licensed cross-model review and zero-context external reader testing Agent Skill for Claude Code, Codex, Cursor, Antigravity, and OpenCode—packaging user hard constraints, verified local files, and challengeable primary-model assumptions into a 3-part review bundle, running a 2-phase (`intent-check` → live web-search `execute`) independent audit via `@openai/codex-sdk` (Node.js 18+, billed to the user's own signed-in Codex/OpenAI account after Step-0 confirmation; sends bundled files and prompts to OpenAI), plus an optional zero-context reader comprehension pass (`--reader-file`) with web search and shell tools disabled in an isolated temp workspace (the reader document is still sent to OpenAI) (`SKILL.md` in Simplified Chinese/English; English and Chinese READMEs). _Disclosure: submitted by the upstream maintainer (`a47968207-hash`); optionally shares local page snapshots with `idea-landscape`._
 </details>
 
 ## Top Contributors

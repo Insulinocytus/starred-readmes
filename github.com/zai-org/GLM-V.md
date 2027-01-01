@@ -8,11 +8,11 @@
 <p align="center">
     👋 Join our <a href="resources/WECHAT.md" target="_blank">WeChat</a> or <a href="https://discord.gg/Hc5z9bx5Xw" target="_blank">Discord</a> communities.
     <br>
-    📖 Check out the GLM-5.3-Flash <a href="https://z.ai/blog/glm-5.3-flash" target="_blank">blog</a> and the GLM-4.5V & GLM-4.1V <a href="https://arxiv.org/abs/2507.01006" target="_blank">technical report</a>.
+    📖 Check out the GLM-5.4 <a href="https://z.ai/blog/glm-5.4" target="_blank">blog</a> and the GLM-4.5V & GLM-4.1V <a href="https://arxiv.org/abs/2507.01006" target="_blank">technical report</a>.
     <br>
-    📍 Use the GLM-5.3-Flash API service on the <a href="https://docs.bigmodel.cn/cn/guide/models/text/glm-5.3" target="_blank">API platform</a>.
+    📍 Use GLM-5.4 API services on <a href="https://docs.z.ai/guides/llm/glm-5.3">Z.ai API Platform. </a>
     <br>
-    🔜 Try GLM-5.3-Flash on <a href="https://z.ai" target="_blank">z.ai</a> (coming soon).
+    🔜 Try GLM-5.4 at <a href="https://z.ai">z.ai</a>.
 </p>
 
 ## Introduction
@@ -31,7 +31,7 @@ see [Fixed and Remaining Issues](#fixed-and-remaining-issues).
 
 ## Project Updates
 
-- **News**: `2026/09/02`: This repository will no longer be maintained. For questions about GLM-5.3-Flash, please visit the [GLM-5](https://github.com/zai-org/GLM-5) repository for discussion.
+- **News**: `2026/09/02`: This repository will no longer be maintained. For questions about GLM-5 models, please visit the [GLM-5](https://github.com/zai-org/GLM-5) repository for discussion.
 - **News**: `2026/08/26`: We released [GLM-5.3-Flash](https://z.ai/blog/glm-5.3-flash), our first open-source natively multimodal model.
 - **News**: `2026/04/02`: We released [GLM-5V-Turbo](https://docs.z.ai/guides/vlm/glm-5v-turbo) 
   and [GLM-skills](https://github.com/zai-org/GLM-skills).

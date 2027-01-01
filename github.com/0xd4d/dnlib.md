@@ -33,7 +33,9 @@ Read a .NET module from a byte array:
     ModuleDefMD module = ModuleDefMD.Load(data, modCtx);
 ```
 
-You can also pass in a Stream instance. To read the file of a System.Reflection.Module, pass in its file name:
+You can also pass in a Stream instance. The file can also be a Webcil file, eg. an assembly of a published Blazor WebAssembly app (`.wasm`). `Write()` writes it as a normal .NET assembly.
+
+To read the file of a System.Reflection.Module, pass in its file name:
 
 ```C#
     System.Reflection.Module reflectionModule = typeof(void).Module;	// Get mscorlib.dll's module
@@ -55,6 +57,19 @@ If it's an obfuscated Unity/Mono assembly, you need to create a `ModuleCreationO
 
 A module loaded from a file is memory mapped. `module.Dispose()` unmaps it, so don't use the module or anything that came from it after that, eg. a type or resource that you moved to another module, or a `DataReader`. Reading unmapped memory crashes the process, and some reads silently return no data (eg. a resource is written with 0 bytes). You don't have to keep a reference to the module while you use a `DataReader` that you got from it: the file stays mapped until the reader is garbage collected too. A module loaded from a `byte[]` isn't memory mapped: using it after `Dispose()` still gives wrong results, but it can't crash the process.
 
+Editing a module that was read from a file
+------------------------------------------
+
+Most of a module is read when it's needed, eg. a type's custom attributes are read when you use `CustomAttributes` or when the module is written. You can rename, move and remove types and members before that: names and owners in the file are looked up with the original names and owners.
+
+Some data also depends on something else that you can edit. If you change the signature of a custom attribute's constructor, the type (or its size) of a field that has an `InitialValue`, or an enum of another module that the custom attributes of this module use, call `module.LoadEverything()` before the first edit. It reads the whole module, including all method bodies, so it's slower and needs more memory.
+
+```C#
+    ModuleDefMD module = ModuleDefMD.Load(@"C:\path\to\file.exe", modCtx);
+    module.LoadEverything();
+    // Edit the module
+```
+
 Saving a .NET assembly/module
 -----------------------------
 
@@ -64,7 +79,7 @@ Use `module.Write()`. It can save the assembly to a file or a Stream.
     module.Write(@"C:\saved-assembly.dll");
 ```
 
-If it's a C++/CLI assembly, you should use `NativeWrite()`, also if it was compiled with `/clr:pure` and only has IL code: its C++ initializers don't run if it's saved with `Write()` (a warning is logged). `Write()` writes a ReadyToRun assembly (it has IL code and native code compiled from it) as an IL only assembly without the native code.
+If it's a C++/CLI assembly, you should use `NativeWrite()`, also if it was compiled with `/clr:pure` and only has IL code: its C++ initializers don't run if it's saved with `Write()` (a warning is logged). `Write()` writes a ReadyToRun assembly (it has IL code and native code compiled from it) as an IL only assembly without the native code. If the IL code of compiled methods was removed (`ModuleDefMD.HasStrippedILBodies`), those methods can't be executed in the new file (a warning is logged).
 
 ```C#
     module.NativeWrite(@"C:\saved-assembly.dll");
@@ -89,7 +104,7 @@ PDB files
 
 PDB files are read from disk by default. You can change this behaviour by creating a `ModuleCreationOptions` and passing it in to the code that creates a module.
 
-To save a PDB file, create a `ModuleWriterOptions` / `NativeModuleWriterOptions` and set its `WritePdb` property to `true`. By default, it will create a PDB file with the same name as the output assembly but with a `.pdb` extension. You can override this by writing the PDB file name to `PdbFileName` or writing your own stream to `PdbStream`. If `PdbStream` is initialized, `PdbFileName` should also be initialized because the name of the PDB file will be written to the PE file.
+To save a PDB file, create a `ModuleWriterOptions` / `NativeModuleWriterOptions` and set its `WritePdb` property to `true`. You must also write the PDB file name to `PdbFileName` or your own stream to `PdbStream`, unless the PDB is embedded in the module. dnlib doesn't guess the name of the PDB file. If `PdbStream` is initialized, `PdbFileName` should also be initialized because the name of the PDB file will be written to the PE file.
 
 ```C#
     // Create a default assembly resolver and type resolver
@@ -98,7 +113,7 @@ To save a PDB file, create a `ModuleWriterOptions` / `NativeModuleWriterOptions`
     // ...
     var wopts = new dnlib.DotNet.Writer.ModuleWriterOptions(mod);
     wopts.WritePdb = true;
-    // wopts.PdbFileName = @"C:\out2.pdb";	// Set other file name
+    wopts.PdbFileName = @"C:\out.pdb";
     mod.Write(@"C:\out.dll", wopts);
 ```
 
@@ -457,6 +472,8 @@ All assemblies that you yourself open should be added to the assembly resolver c
 
 `AssemblyResolverFactory.Create(filename)` and `CreateForApp(filename)` only differ in the app search: `Create` searches the file's directory for the app it belongs to (eg. a plugin DLL in an app's directory), `CreateForApp` uses the file itself as the app (or its app host's app).
 
+The assemblies of a published Blazor WebAssembly app are Webcil files (`.wasm`). Both resolvers also search for them, but only if the module with the reference is a Webcil file (eg. `System.Linq.z6qijwf690.wasm` in its directory, the .NET SDK adds the fingerprint). Set `SearchWebcilFiles` to `false` to disable it.
+
 A .NET Framework app can have a config file (`app.exe.config`) that redirects assembly references to other versions (`<bindingRedirect>`), tells where an assembly's file is (`<codeBase>`) and adds directories (`<probing>`). `AssemblyResolver` uses the app's directory and its config file for all references if it knows the app: `AssemblyResolverFactory` sets it if the file is a .NET Framework EXE (or with `CreateForApp`), or call `SetApplication()`:
 
 ```C#
@@ -470,7 +487,9 @@ A .NET Framework app can have a config file (`app.exe.config`) that redirects as
     asmResolver.AddToCache(pluginMod);
 ```
 
-Without an app, only the directory of the module that has the reference is searched (and the GAC). A reference without a public key token is a reference to any version of the assembly (the CLR doesn't check the version of an assembly without a strong name). Set `FindExactMatch` if only the assembly that the CLR would load should be found; by default, another version is found if that one doesn't exist.
+Without an app, only the directory of the module that has the reference is searched (and the GAC). A reference without a public key token is a reference to any version of the assembly (the CLR doesn't check the version of an assembly without a strong name). By default, another version is found if the version of the reference doesn't exist. Set `FindExactMatch` to only find an assembly that matches the reference exactly. That's not always the assembly that the CLR would load: the framework redirects are turned off too, so eg. a reference to `System.Net.Http` 4.2.0.0, which the CLR redirects to .NET Framework's 4.0.0.0, isn't found.
+
+If the app is a .NET Framework 4.x app, the references of its .NET Framework 1.x-3.5 libraries resolve to the .NET Framework 4.x assemblies, like in the app's process. The app's file has the CLR version, `<supportedRuntime>` in the config file isn't used: an app that was compiled for .NET Framework 2.0-3.5 is resolved like it runs on .NET Framework 3.5.
 
 Create one assembly resolver per app. The assembly resolver automatically inserts resolved assemblies into its cache. If every assembly gets its own assembly resolver, you'll likely get the same assembly loaded in each assembly resolver and you're wasting memory.
 

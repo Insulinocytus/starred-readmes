@@ -2,6 +2,8 @@
 ### TavernAI is an atmospheric frontend for chat and storywriting, compatible with many backends!
 This is legacy repository. TavernAI 2 is available here [https://github.com/TavernAI/TavernAI](https://github.com/TavernAI/TavernAI)
 
+[CharaCloud](https://github.com/TavernAI/CharaCloud) - a public character library that was used with TavernAI (early 2023 era)
+
 **Screenshots:**
 <br><img src="readme/1.png" height="200" />
 
