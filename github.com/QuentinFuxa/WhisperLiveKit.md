@@ -1,11 +1,17 @@
 <p align="center">
-  <img width="330" alt="wlk" src="https://raw.githubusercontent.com/QuentinFuxa/WhisperLiveKit/refs/heads/main/wlk.png" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/QuentinFuxa/WhisperLiveKit/refs/heads/main/docs/images/logo-dark.svg" />
+    <img width="330" alt="WLK" src="https://raw.githubusercontent.com/QuentinFuxa/WhisperLiveKit/refs/heads/main/docs/images/logo.svg" />
+  </picture>
 </p>
 <p align="center"><b>WLK: Ultra-low-latency, self-hosted speech-to-text pipeline</b></p>
 
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/QuentinFuxa/WhisperLiveKit/refs/heads/main/demo.png" alt="WhisperLiveKit Demo" width="730">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/QuentinFuxa/WhisperLiveKit/refs/heads/main/docs/images/demo-dark.webp" />
+    <img width="730" alt="Two people talk in English: each sentence appears as it is spoken, with its speaker and its French translation" src="https://raw.githubusercontent.com/QuentinFuxa/WhisperLiveKit/refs/heads/main/docs/images/demo.webp" />
+  </picture>
 </p>
 
 
@@ -421,9 +427,9 @@ async def websocket_endpoint(websocket: WebSocket):
 | `--translation-backend` | `nllb` (in-process, CPU-friendly) or `alignatt`: streaming LLM translation through an [Alignatt4LLM](https://github.com/QuentinFuxa/Alignatt4LLM) sidecar, with attention-gated append-only commits. See [docs/translation-alignatt.md](docs/translation-alignatt.md). | `nllb` |
 | `--diarization` | Enable speaker identification | `False` |
 | `--backend-policy` | Streaming strategy: `1`/`simulstreaming` uses AlignAtt SimulStreaming, `2`/`localagreement` uses the LocalAgreement policy | `simulstreaming` |
-| `--backend` | ASR backend selector. `auto` picks MLX on macOS (if installed), otherwise Faster-Whisper, otherwise vanilla Whisper. Options: `mlx-whisper`, `faster-whisper`, `whisper`, `openai-api` (LocalAgreement only), `funasr` (SenseVoiceSmall, LocalAgreement only), `cohere` (Transcribe 2, LocalAgreement), `voxtral-mlx` (Apple Silicon), `voxtral` (HuggingFace), `qwen3-vllm`, `qwen3-vllm-metal` (Apple Silicon), `qwen3-streaming` (HuggingFace, CUDA/MPS/CPU), `canary` (NeMo, CUDA/CPU, LocalAgreement only) | `auto` |
+| `--backend` | ASR backend selector. `auto` picks MLX on macOS (if installed), otherwise Faster-Whisper, otherwise vanilla Whisper. Options: `mlx-whisper`, `faster-whisper`, `whisper`, `openai-api` (LocalAgreement only), `funasr` (SenseVoiceSmall, LocalAgreement only), `cohere` (Transcribe 2, LocalAgreement), `voxtral-mlx` (Apple Silicon), `voxtral` (HuggingFace), `qwen3-vllm`, `qwen3-vllm-metal` (Apple Silicon), `qwen3-streaming` (HuggingFace, CUDA/MPS/CPU), `canary` (NeMo, CUDA/CPU, LocalAgreement only), `nemotron-onnx` ([Nemotron Unified](docs/backends.md#nemotron-unified) on any CPU, 25 European languages) | `auto` |
 | `--pause-segmentation-seconds` | Create a stable transcript boundary when a VAD pause is longer than this many seconds. Use `0` to disable pause-based segmentation. | `5.0` |
-| `--vocabulary` | File of phrases to expect, one per line. Clients can change theirs while they stream. Nemotron models only. See [Live Vocabulary](docs/API.md#live-vocabulary). | `None` |
+| `--vocabulary` | File of phrases to expect, one per line. Clients can change theirs while they stream. Nemotron models and TinyASR. See [Live Vocabulary](docs/API.md#live-vocabulary). | `None` |
 | `--asr-coalesce-min-s` | Defer an ASR call until this much new audio has accrued. Trades update cadence for fewer encoder passes; use `0` to disable. | `0` |
 | `--no-vac` | Disable Voice Activity Controller. With LocalAgreement and `faster-whisper`, the VAD filter of `faster-whisper` then skips non-speech instead. NOT ADVISED | `False` |
 | `--no-vad` | With `--no-vac`, also disable that VAD filter, so all audio reaches the model (LocalAgreement with `faster-whisper` only). No effect while the VAC is enabled. NOT ADVISED | `False` |

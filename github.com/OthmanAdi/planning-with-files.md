@@ -23,7 +23,7 @@ This open-source planning skill helps **Claude Code, Codex and Cursor** avoid **
 </p>
 
 <p align="center">
-  <a href="https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.4"><img src="https://img.shields.io/badge/release-v3.37.4-176b55" alt="Release v3.37.4"></a> · <a href="#keep-the-final-reply-in-the-plan">Keep the final reply in the plan</a> · <a href="docs/tracked-stop.md">Check a goal at Stop</a>
+  <a href="https://github.com/OthmanAdi/planning-with-files/releases/tag/v3.37.5"><img src="https://img.shields.io/badge/release-v3.37.5-176b55" alt="Release v3.37.5"></a> · <a href="#keep-the-final-reply-in-the-plan">Keep the final reply in the plan</a> · <a href="docs/tracked-stop.md">Check a goal at Stop</a>
 </p>
 
 <hr>
@@ -35,38 +35,42 @@ This open-source planning skill helps **Claude Code, Codex and Cursor** avoid **
 <tr>
 <!-- sponsor:88api:start -->
 <td colspan="2" width="100%" align="center" valign="top"><a name="88api"></a>
-<a href="https://88api.net/sign-up?aff=W61C"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/88api-wide.png" width="223" alt="88API"></a><br>
-<strong><a href="https://88api.net/sign-up?aff=W61C">88API Token Aggregation Platform</a></strong><br>
-<sub>Sponsored · <a href="https://api.88api.net">API endpoint</a></sub>
+<a href="https://88api.net/sign-up?aff=W61C"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/88api-wide.png" width="174" alt="88API"></a><br>
+<sub><strong><a href="https://88api.net/sign-up?aff=W61C">88API Token Aggregation Platform</a></strong> ·&nbsp;Sponsored · <a href="https://api.88api.net">API&nbsp;endpoint</a></sub>
 <details><summary><sub>Sponsor message</sub></summary><sub>Thanks to 88API Token Aggregation Platform for sponsoring this project! 88API is a one-stop multi-model API platform operated by a Hong Kong company, mainly serving developers, creators and AI application users. Through a unified interface it connects text, image, voice and video models, covering common workflows such as AI coding, intelligent translation, content creation, dubbing, image generation and video generation. Providers can be freely added and switched, major international payment methods are supported, invoices are available, and enterprise-grade stable service is provided.</sub></details></td>
 <!-- sponsor:88api:end -->
 </tr>
 <tr>
 <!-- sponsor:rapidproxy:start -->
 <td width="50%" align="center" valign="top"><a name="rapidproxy"></a>
-<a href="https://www.rapidproxy.io/?ref=hma"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/rapidproxy-sponsor.webp" width="276" alt="RapidProxy residential proxies"></a><br>
-<strong>RapidProxy</strong><br>
-<sub>90M+ residential IPs across 195+ countries,<br>with sticky and rotating sessions, HTTP(S)/SOCKS5,<br>flexible geo-targeting, and non-expiring traffic.<br>
+<a href="https://www.rapidproxy.io/?ref=hma"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/rapidproxy-sponsor.webp" width="216" alt="RapidProxy residential proxies"></a><br>
+<sub><strong>RapidProxy</strong> · 90M+ residential IPs across 195+ countries, with sticky and rotating sessions, HTTP(S)/SOCKS5, flexible geo-targeting, and non-expiring&nbsp;traffic.<br>
 <a href="https://www.rapidproxy.io/?ref=hma">Try RapidProxy</a> with code <strong>RAPID10</strong> for 10% off.</sub></td>
 <!-- sponsor:rapidproxy:end -->
 <!-- sponsor:byteful:start -->
 <td width="50%" align="center" valign="top"><a name="byteful"></a>
-<a href="https://byteful.com/?utm_source=github&amp;utm_medium=github-sponsor&amp;utm_campaign=planning_with_files_github_sponsorship"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/byteful-sponsor.png" width="307" alt="Byteful proxy services"></a><br>
-<strong><a href="https://byteful.com/?utm_source=github&amp;utm_medium=github-sponsor&amp;utm_campaign=planning_with_files_github_sponsorship">Byteful</a></strong><br>
-<sub>Ethical residential, mobile, ISP, and datacenter proxies,<br>plus scraping and AI automation tools.<br>
-<br>Use code <strong>PWF10</strong>: 10% off residential proxies.</sub></td>
+<a href="https://byteful.com/?utm_source=github&amp;utm_medium=github-sponsor&amp;utm_campaign=planning_with_files_github_sponsorship"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/byteful-sponsor.png" width="240" alt="Byteful proxy services"></a><br>
+<sub><strong><a href="https://byteful.com/?utm_source=github&amp;utm_medium=github-sponsor&amp;utm_campaign=planning_with_files_github_sponsorship">Byteful</a></strong> · Ethical residential, mobile, ISP, and datacenter proxies, plus scraping and AI automation tools.<br>
+Use code <strong>PWF10</strong>: 10% off residential proxies.</sub></td>
 <!-- sponsor:byteful:end -->
+</tr>
+<tr>
+<!-- sponsor:ip2location:start -->
+<td colspan="2" width="100%" align="center" valign="middle"><a name="ip2location"></a>
+<a href="https://www.ip2location.io" rel="sponsored"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/ip2location-dark.svg"><img src="https://cdn.ip2location.io/assets/img/logo-sm.png" alt="IP2Location.io" width="160"></picture></a><br>
+<strong>IP2Location.io</strong> · Fast, reliable IP geolocation, proxy detection, and domain WHOIS APIs built for developers and AI agents. Includes an official MCP server, multi-language SDKs, and a free tier to get started in minutes. <strong><a href="https://www.ip2location.io" rel="sponsored">Try&nbsp;IP2Location.io</a></strong> <sub>·&nbsp;Sponsored</sub></td>
+<!-- sponsor:ip2location:end -->
 </tr>
 <tr>
 <!-- oss-support:neon:start -->
 <td width="50%" align="center" valign="middle">
-<a href="https://neon.com"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/neon-logo.svg" alt="Neon" width="72"></a><br>
+<a href="https://neon.com"><img src="https://raw.githubusercontent.com/OthmanAdi/planning-with-files/master/media/neon-logo.svg" alt="Neon" width="56"></a><br>
 <sub>Infrastructure credits from the Neon Open Source Program.</sub></td>
 <!-- oss-support:neon:end -->
 <!-- oss-support:coderabbit:start -->
 <td width="50%" align="center" valign="middle">
-<strong>CodeRabbit</strong><br>
-<sub>OSS code review support: <a href="https://www.coderabbit.ai/oss">CodeRabbit’s open-source program</a>.</sub></td>
+<sub><strong>CodeRabbit</strong><br>
+OSS code review support: <a href="https://www.coderabbit.ai/oss">CodeRabbit’s open-source program</a>.</sub></td>
 <!-- oss-support:coderabbit:end -->
 </tr>
 </tbody>
@@ -101,7 +105,7 @@ The skill works across 60+ agents through the Agent Skills standard. Native inte
   <a href="#readme-nav-long-running">Long-running tasks</a> ·
   <a href="#readme-nav-hosts">First-class hosts</a> ·
   <a href="docs/installation.md">Full installation guide</a> ·
-  <a href="https://github.com/OthmanAdi/planning-with-files/releases/latest">Latest release (v3.37.4)</a> ·
+  <a href="https://github.com/OthmanAdi/planning-with-files/releases/latest">Latest release (v3.37.5)</a> ·
   <a href="https://github.com/OthmanAdi/planning-with-files/pulls?q=is%3Apr+is%3Amerged">Merged pull requests</a>
 </p>
 
@@ -111,6 +115,7 @@ Code, documentation, and issue contributors. Select a portrait to open a GitHub 
 
 <!-- contributor-portraits:start -->
 <p align="center">
+  <a href="https://github.com/Maremic" title="@Maremic"><img src="https://github.com/Maremic.png?size=56" width="48" height="48" alt="@Maremic"></a>
   <a href="https://github.com/Marcello00921" title="@Marcello00921"><img src="https://github.com/Marcello00921.png?size=56" width="48" height="48" alt="@Marcello00921"></a>
   <a href="https://github.com/fireheartjerry" title="@fireheartjerry"><img src="https://github.com/fireheartjerry.png?size=56" width="48" height="48" alt="@fireheartjerry"></a>
   <a href="https://github.com/iskhakovzak" title="@iskhakovzak"><img src="https://github.com/iskhakovzak.png?size=56" width="48" height="48" alt="@iskhakovzak"></a>
@@ -543,6 +548,7 @@ Full list of everyone who made this project better: [CONTRIBUTORS.md](./CONTRIBU
 
 | Version | Highlights |
 |---------|------------|
+| **v3.37.5** | Session catch-up keeps messages after failed planning edits and preserves text around tool calls. The Claude Code plugin runs untracked Stop checks faster on Windows. |
 | **v3.37.4** | New plan IDs keep the base letters in accented names. Starting `Résumé` and `Resume` on the same day keeps both plans separate. Existing IDs stay valid. |
 | **v3.37.3** | Pi respects cancellation. Hermes keeps named plans separate. Codex and Hermes honor root policy. Phase updates preserve notes, status readers skip hidden labels, and OpenCode recovers entries with matching timestamps. Shell hooks find Python behind WindowsApps aliases. |
 | **v3.37.2** | Copilot resumes the selected plan. Shell status updates preserve shared permissions. A lone backtick no longer exposes old statuses in HTML comments to the Pi, OpenCode and DeepSeek Harness readers. |

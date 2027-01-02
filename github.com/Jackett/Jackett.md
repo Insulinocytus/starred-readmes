@@ -321,6 +321,7 @@ Prior versions of Jackett are no longer supported.
  * CapybaraBR
  * Carpathians
  * CarPT
+ * Cathode-Ray.Tube (CRT)
  * CeskeForum
  * CGPeers [![(invite needed)][inviteneeded]](#)
  * CHDBits [![(invite needed)][inviteneeded]](#)
@@ -680,6 +681,7 @@ Prior versions of Jackett are no longer supported.
  * XWTorrents (XWT)
  * YemaPT (野马) [![(invite needed)][inviteneeded]](#)
  * YggReborn
+ * YoruYuki
  * YUSCENE
  * Zappateers
  * Zenith [![(invite needed)][inviteneeded]](#)

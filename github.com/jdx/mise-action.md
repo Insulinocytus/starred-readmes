@@ -636,12 +636,11 @@ What goes into each pull request, and whether it merges by itself, is set by
   3. Add `id-token: write` to the workflow's `permissions`, next to the ones
      above, and leave out `app_private_key`.
 
-  Any code in the job that can request an OIDC token can act as the app, with
-  all of the app's permissions. The action removes the OIDC variables from the
-  environment of the tools that `mise upgrade --pr` runs, but that does not stop
-  a malicious tool, which can read them from another process. The step before it,
-  which installs the tools in `mise.toml`, still has them. Give the app only the
-  permissions it needs, and add no other steps to the job.
+  The upgrade action removes the job's OIDC request variables before installing
+  tools and running `mise upgrade --pr`, including when another step supplied
+  the publishing token. A malicious process running as the same user could
+  still read them from a parent process. Use trusted tools, grant the app only
+  the permissions it needs and keep unrelated steps out of the job.
 - **Dependency dashboard.** With `dashboard = true` in `[upgrade_prs]`, mise
   keeps one issue that lists the open, waiting, closed and failed updates. This
   needs a mise release that includes
@@ -674,11 +673,13 @@ What goes into each pull request, and whether it merges by itself, is set by
 - **Merge conflicts.** On a push to the default branch, the action asks GitHub
   whether any upgrade pull request has merge conflicts, and redoes those with
   `mise upgrade --pr --pr-conflicts`, which needs mise 2026.12.21 or
-  newer. These runs replace an older cached mise, and fail when `version` pins
+  newer. These runs replace an older installed mise, and fail when `version` pins
   an older one. When none has any, the run ends after its first step. Use your
   default branch's name in the trigger if it is not `main`.
 - **Installed tools.** The action installs the tools in `mise.toml` first,
-  because dependency upgrades run package managers such as npm or cargo.
+  because dependency upgrades run package managers such as npm or cargo. It does
+  not restore or save the mise cache, because the job holds the token that
+  publishes: see [the warning about release jobs](#release-workflows).
 
 The action runs on `schedule`, `workflow_dispatch`, `issue_comment` and `push`,
 and fails on other events. It is not available on GitHub Enterprise Server.

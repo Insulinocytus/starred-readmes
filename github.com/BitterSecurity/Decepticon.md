@@ -93,6 +93,17 @@ decepticon
 
 `decepticon onboard` sets up your model and API key. See the [setup guide](docs/setup-guide.md) for manual installation. [Latest release](https://github.com/BitterSecurity/Decepticon/releases/latest) · [CLI reference](docs/cli-reference.md)
 
+### Lower resource usage in v3.0.0
+
+| Metric | v2.2.2 | v3.0.0 | Reduction |
+| --- | ---: | ---: | ---: |
+| Agent image download size | 148.90 MB | 72.03 MB | **51.6%** |
+| Agent idle memory after conversation resume | 508.6 MiB | 59.6 MiB | **88.3%** |
+| Agent memory during questions, median sampled peak | 561.1 MiB | 66.7 MiB | **88.1%** |
+| Agent CPU time per completed question, median | 1.922 CPU-s | 0.320 CPU-s | **83.4%** |
+
+[Measurement details](benchmark/oss-v3-resource-comparison.md).
+
 <p align="center">
 <a href="docs/models.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-models-compact.webp"><img align="top" src="assets/readme/decepticon-models.webp" width="100%" alt="Works with Anthropic, OpenAI, Google Gemini, DeepSeek, xAI, Mistral, MiniMax, OpenRouter, Nvidia NIM and Ollama"></picture></a>
 </p>
@@ -175,7 +186,7 @@ The "AI + hacking" space is full of demos that run nmap and print a report. That
 | How it works | [Architecture](docs/architecture.md) · [Agents](docs/agents.md) · [Knowledge graph](docs/knowledge-graph.md) · [Engagement workflow](docs/engagement-workflow.md) |
 | Configuration | [Models and providers](docs/models.md) · [Skills](docs/skills.md) · [Extensions](docs/design/extension-contract.md) · [Coding agents](skills/decepticon/SKILL.md) |
 | Features | [REA and Ghidra](docs/features/rea-reversing.md) · [Blue Cell](docs/features/blue-cell.md) · [Offensive Vaccine](docs/offensive-vaccine.md) |
-| Project | [All docs](docs/README.md) · [Roadmap](docs/v3-parity.md) · [Changelog](CHAGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) |
+| Project | [All docs](docs/README.md) · [Roadmap](docs/v3-parity.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) |
 
 <p align="center">
 <a href="CONTRIBUTING.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-contribute-compact.webp"><img align="top" src="assets/readme/decepticon-contribute.webp" width="32%" alt="Contribute"></picture></a>
@@ -200,7 +211,7 @@ Every Red engagement starts with an operator-approved target and RoE. Optional P
 <details>
 <summary><strong>Release and source differences</strong></summary>
 
-**What you can install:** The [latest final OSS release](https://github.com/BitterSecurity/Decepticon/releases/latest) provides the terminal CLI and its Docker Compose stack. Published `v2.2.2` also includes an optional [web dashboard](https://github.com/BitterSecurity/Decepticon/blob/v2.2.2/docs/web-dashboard.md), started with `/web`; current `main` has removed it ([#1172](https://github.com/BitterSecurity/Decepticon/pull/1172)). Published `v2.2.2` Compose uses `decepticon-langgraph` and `langgraph dev`. Live source Compose starts `decepticon-quantum-agent` and execs `decepticon-quantum-server`. The desktop app is not released, and there is no mobile app. Neither is part of the current OSS installer.
+**What you can install:** The [latest final OSS release](https://github.com/BitterSecurity/Decepticon/releases/latest) is `v3.0.0` and provides the terminal CLI and its Docker Compose stack with the Quantum Agent. The earlier `v2.2.2` release included an optional [web dashboard](https://github.com/BitterSecurity/Decepticon/blob/v2.2.2/docs/web-dashboard.md), started with `/web`; v3.0.0 has neither the dashboard nor that command ([#1172](https://github.com/BitterSecurity/Decepticon/pull/1172)). The desktop app is not released, and there is no mobile app. Neither is part of the current OSS installer.
 
 </details>
 
@@ -232,7 +243,7 @@ arguments.
 
 The new shortcuts and slash conveniences above describe current `main`, including
 unreleased changes. A source merge does not update installed images. See
-[version history](CHAGELOG.md), the [complete CLI reference](docs/cli-reference.md#slash-commands)
+[version history](CHANGELOG.md), the [complete CLI reference](docs/cli-reference.md#slash-commands)
 and [upgrade behavior](docs/cli-experience.md#upgrade-behavior).
 
 </details>
@@ -311,7 +322,7 @@ In priority order, with progress tracked in the [public scoreboard](docs/v3-pari
 - [ ] Integrate [AutoBot](https://github.com/BitterSecurity/AutoBot) for the [Offensive Vaccine](docs/offensive-vaccine.md) workflow
 
 1. **Port Decepticon to Rust.** In progress. The installable release is still the Python CLI and Compose stack. Live source Compose starts the Quantum image.
-2. **Migrate the agent runtime to Quantum Agent.** The same cutover as the Rust port, not a second rewrite. Tracked as the [v3.0.0 parity gate](https://github.com/BitterSecurity/Decepticon/issues/1254). Live source Compose starts `decepticon-quantum-agent` and execs `decepticon-quantum-server`. Published `v2.2.2` still uses `decepticon-langgraph` and `langgraph dev`. The [public scoreboard](docs/v3-parity.md) stays open until every gate is met.
+2. **Migrate the agent runtime to Quantum Agent.** The same cutover as the Rust port, not a second rewrite. Live source Compose starts `decepticon-quantum-agent` and execs `decepticon-quantum-server`. Published `v2.2.2` still uses `decepticon-langgraph` and `langgraph dev`. The [public parity scoreboard](docs/v3-parity.md) tracks remaining v2 behavior and data migration separately from a new-install v3.0.0 release. Existing v2 data is not yet a supported v3 upgrade; see the [installation boundary](docs/migration/v2-to-v3.md).
 3. **Release the desktop app.** Desktop development is private. Only packaged installers are intended for public distribution. The Rust work service remains open source.
 4. **Release the mobile app.** Not started in the public tree. There is no `clients/mobile` directory and no mobile repository.
 5. **Integrate Decepticon and AutoBot.** A non-human, AI-native security system. The mechanism is continuous offensive and defensive interaction, not a one-shot report. [AutoBot](https://github.com/BitterSecurity/AutoBot) is a separate pre-release project. The Quantum image registers graph `autobot` only when `DECEPTICON_ENABLE_BLUE=1` and a Blue model name is set. Live source Compose starts that Quantum image and does not install `bs-autobot`. Published `v2.2.2` still installs `bs-autobot` on the Python path when Blue is enabled. A measured Blue model turn remains open ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
